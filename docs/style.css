@@ -196,3 +196,8 @@ blockquote {
     word-wrap: break-word;
   }
 }
+
+.practice-check { margin: 2em 0; padding: 1em 1.25em; border: 1px solid #829db1; border-left: 5px solid #397493; border-radius: 4px; }
+.practice-check summary { cursor: pointer; text-decoration: underline; }
+.practice-check summary:focus-visible { outline: 3px solid currentColor; }
+.book .book-body .page-wrapper .page-inner section.normal pre { overflow-x: auto; }

@@ -1,35 +1,29 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="en" xml:lang="en">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 6 Correlation and Relationships | Applied Sport Analytics with R</title>
-  <meta name="description" content="<p>A comprehensive guide to sport analytics using R, with integrated AI tools
-and real-world applications. This textbook accompanies SPM 4705 at the
-University of North Florida.</p>" />
-  <meta name="generator" content="bookdown 0.33 and GitBook 2.6.7" />
+  <meta name="description" content="Sport analytics with R for SPM 4705 at the University of North Florida. Learn to analyze, validate and communicate results." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 6 Correlation and Relationships | Applied Sport Analytics with R" />
   <meta property="og:type" content="book" />
   <meta property="og:image" content="https://sdav-lab.github.io/asarbook/images/cover.png" />
-  <meta property="og:description" content="<p>A comprehensive guide to sport analytics using R, with integrated AI tools
-and real-world applications. This textbook accompanies SPM 4705 at the
-University of North Florida.</p>" />
+  <meta property="og:description" content="Sport analytics with R for SPM 4705 at the University of North Florida. Learn to analyze, validate and communicate results." />
   <meta name="github-repo" content="sdav-lab/asarbook" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 6 Correlation and Relationships | Applied Sport Analytics with R" />
   
-  <meta name="twitter:description" content="<p>A comprehensive guide to sport analytics using R, with integrated AI tools
-and real-world applications. This textbook accompanies SPM 4705 at the
-University of North Florida.</p>" />
+  <meta name="twitter:description" content="Sport analytics with R for SPM 4705 at the University of North Florida. Learn to analyze, validate and communicate results." />
   <meta name="twitter:image" content="https://sdav-lab.github.io/asarbook/images/cover.png" />
 
 <meta name="author" content="Dr. Sean Davis" />
 
 
-<meta name="date" content="2026-07-30" />
+<meta name="date" content="2026-12-22" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -134,6 +128,10 @@ code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
 
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
 </head>
@@ -158,7 +156,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#who-this-book-is-for"><i class="fa fa-check"></i>Who This Book Is For</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-youll-learn"><i class="fa fa-check"></i>What You’ll Learn</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#how-this-book-is-organized"><i class="fa fa-check"></i>How This Book Is Organized</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#ai-integration"><i class="fa fa-check"></i>AI Integration</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#learning-with-ai"><i class="fa fa-check"></i>Learning with AI</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#using-this-book"><i class="fa fa-check"></i>Using This Book</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#required-software"><i class="fa fa-check"></i>Required Software</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#datasets"><i class="fa fa-check"></i>Datasets</a></li>
@@ -596,7 +594,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.8" data-path="correlation.html"><a href="correlation.html#effect-size-for-correlations"><i class="fa fa-check"></i><b>6.8</b> Effect Size for Correlations</a>
 <ul>
 <li class="chapter" data-level="6.8.1" data-path="correlation.html"><a href="correlation.html#cohens-guidelines-for-r"><i class="fa fa-check"></i><b>6.8.1</b> Cohen’s Guidelines for r</a></li>
-<li class="chapter" data-level="6.8.2" data-path="06-correlation.html"><a href="#coefficient-of-determination-r%C2%B2"><i class="fa fa-check"></i><b>6.8.2</b> Coefficient of Determination (R²)</a></li>
+<li class="chapter" data-level="6.8.2" data-path="correlation.html"><a href="correlation.html#correlation-r-squared"><i class="fa fa-check"></i><b>6.8.2</b> Coefficient of Determination (R²)</a></li>
 </ul></li>
 <li class="chapter" data-level="6.9" data-path="correlation.html"><a href="correlation.html#checking-assumptions"><i class="fa fa-check"></i><b>6.9</b> Checking Assumptions</a>
 <ul>
@@ -891,7 +889,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="10.10.1" data-path="storytelling.html"><a href="storytelling.html#using-ai-for-narrative-generation"><i class="fa fa-check"></i><b>10.10.1</b> Using AI for Narrative Generation</a></li>
 <li class="chapter" data-level="10.10.2" data-path="storytelling.html"><a href="storytelling.html#ai-workflow-for-report-creation"><i class="fa fa-check"></i><b>10.10.2</b> AI Workflow for Report Creation</a></li>
-<li class="chapter" data-level="10.10.3" data-path="storytelling.html"><a href="storytelling.html#ai-tool-comparison-for-storytelling"><i class="fa fa-check"></i><b>10.10.3</b> AI Tool Comparison for Storytelling</a></li>
+<li class="chapter" data-level="10.10.3" data-path="storytelling.html"><a href="storytelling.html#review-a-draft-for-a-specific-audience"><i class="fa fa-check"></i><b>10.10.3</b> Review a draft for a specific audience</a></li>
 </ul></li>
 <li class="chapter" data-level="10.11" data-path="storytelling.html"><a href="storytelling.html#case-study-complete-data-story"><i class="fa fa-check"></i><b>10.11</b> Case Study: Complete Data Story</a>
 <ul>
@@ -1212,14 +1210,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="14.9.1" data-path="machine-learning.html"><a href="machine-learning.html#the-cluster-then-predict-workflow"><i class="fa fa-check"></i><b>14.9.1</b> The Cluster-Then-Predict Workflow</a></li>
 <li class="chapter" data-level="14.9.2" data-path="machine-learning.html"><a href="machine-learning.html#implementation"><i class="fa fa-check"></i><b>14.9.2</b> Implementation</a></li>
-<li class="chapter" data-level="14.9.3" data-path="machine-learning.html"><a href="machine-learning.html#why-it-works"><i class="fa fa-check"></i><b>14.9.3</b> Why It Works</a></li>
+<li class="chapter" data-level="14.9.3" data-path="machine-learning.html"><a href="machine-learning.html#interpreting-differences"><i class="fa fa-check"></i><b>14.9.3</b> Interpreting differences</a></li>
 <li class="chapter" data-level="14.9.4" data-path="machine-learning.html"><a href="machine-learning.html#applications"><i class="fa fa-check"></i><b>14.9.4</b> Applications</a></li>
 </ul></li>
 <li class="chapter" data-level="14.10" data-path="machine-learning.html"><a href="machine-learning.html#part-viii-practical-applications"><i class="fa fa-check"></i><b>14.10</b> Part VIII: Practical Applications</a>
 <ul>
 <li class="chapter" data-level="14.10.1" data-path="machine-learning.html"><a href="machine-learning.html#application-1-win-probability-model"><i class="fa fa-check"></i><b>14.10.1</b> Application 1: Win Probability Model</a></li>
-<li class="chapter" data-level="14.10.2" data-path="machine-learning.html"><a href="machine-learning.html#application-2-injury-risk-prediction"><i class="fa fa-check"></i><b>14.10.2</b> Application 2: Injury Risk Prediction</a></li>
-<li class="chapter" data-level="14.10.3" data-path="machine-learning.html"><a href="machine-learning.html#application-3-dynamic-pricing"><i class="fa fa-check"></i><b>14.10.3</b> Application 3: Dynamic Pricing</a></li>
+<li class="chapter" data-level="14.10.2" data-path="machine-learning.html"><a href="machine-learning.html#application-2-injury-risk-and-human-review"><i class="fa fa-check"></i><b>14.10.2</b> Application 2: Injury risk and human review</a></li>
+<li class="chapter" data-level="14.10.3" data-path="machine-learning.html"><a href="machine-learning.html#application-3-ticket-pricing"><i class="fa fa-check"></i><b>14.10.3</b> Application 3: Ticket pricing</a></li>
 </ul></li>
 <li class="chapter" data-level="14.11" data-path="machine-learning.html"><a href="machine-learning.html#summary-choosing-the-right-method"><i class="fa fa-check"></i><b>14.11</b> Summary: Choosing the Right Method</a>
 <ul>
@@ -1242,7 +1240,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="15.1" data-path="case-studies.html"><a href="case-studies.html#chapter-overview-9"><i class="fa fa-check"></i><b>15.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="15.2" data-path="case-studies.html"><a href="case-studies.html#learning-objectives-5"><i class="fa fa-check"></i><b>15.2</b> Learning Objectives</a></li>
-<li class="chapter" data-level="15.3" data-path="case-studies.html"><a href="case-studies.html#case-study-1-unf-basketball-attendance-analysis"><i class="fa fa-check"></i><b>15.3</b> Case Study 1: UNF Basketball Attendance Analysis</a>
+<li class="chapter" data-level="15.3" data-path="case-studies.html"><a href="case-studies.html#case-study-1-simulated-unf-basketball-attendance"><i class="fa fa-check"></i><b>15.3</b> Case Study 1: Simulated UNF Basketball Attendance</a>
 <ul>
 <li class="chapter" data-level="15.3.1" data-path="case-studies.html"><a href="case-studies.html#problem-definition"><i class="fa fa-check"></i><b>15.3.1</b> Problem Definition</a></li>
 <li class="chapter" data-level="15.3.2" data-path="case-studies.html"><a href="case-studies.html#data-collection-and-import"><i class="fa fa-check"></i><b>15.3.2</b> Data Collection and Import</a></li>
@@ -1260,16 +1258,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="15.4.3" data-path="case-studies.html"><a href="case-studies.html#exploratory-analysis"><i class="fa fa-check"></i><b>15.4.3</b> Exploratory Analysis</a></li>
 <li class="chapter" data-level="15.4.4" data-path="case-studies.html"><a href="case-studies.html#clustering-analysis"><i class="fa fa-check"></i><b>15.4.4</b> Clustering Analysis</a></li>
 <li class="chapter" data-level="15.4.5" data-path="case-studies.html"><a href="case-studies.html#characterizing-each-segment"><i class="fa fa-check"></i><b>15.4.5</b> Characterizing Each Segment</a></li>
-<li class="chapter" data-level="15.4.6" data-path="case-studies.html"><a href="case-studies.html#statistical-validation"><i class="fa fa-check"></i><b>15.4.6</b> Statistical Validation</a></li>
+<li class="chapter" data-level="15.4.6" data-path="case-studies.html"><a href="case-studies.html#describing-between-group-variation"><i class="fa fa-check"></i><b>15.4.6</b> Describing between-group variation</a></li>
 <li class="chapter" data-level="15.4.7" data-path="case-studies.html"><a href="case-studies.html#recommendations-for-coaching-staff"><i class="fa fa-check"></i><b>15.4.7</b> Recommendations for Coaching Staff</a></li>
 </ul></li>
-<li class="chapter" data-level="15.5" data-path="case-studies.html"><a href="case-studies.html#case-study-3-integrated-championship-analysis"><i class="fa fa-check"></i><b>15.5</b> Case Study 3: Integrated Championship Analysis</a>
+<li class="chapter" data-level="15.5" data-path="case-studies.html"><a href="case-studies.html#case-study-3-reviewing-a-completed-season"><i class="fa fa-check"></i><b>15.5</b> Case Study 3: Reviewing a Completed Season</a>
 <ul>
 <li class="chapter" data-level="15.5.1" data-path="case-studies.html"><a href="case-studies.html#problem-definition-2"><i class="fa fa-check"></i><b>15.5.1</b> Problem Definition</a></li>
 <li class="chapter" data-level="15.5.2" data-path="case-studies.html"><a href="case-studies.html#complete-workflow"><i class="fa fa-check"></i><b>15.5.2</b> Complete Workflow</a></li>
 <li class="chapter" data-level="15.5.3" data-path="case-studies.html"><a href="case-studies.html#phase-1-exploratory-analysis"><i class="fa fa-check"></i><b>15.5.3</b> Phase 1: Exploratory Analysis</a></li>
 <li class="chapter" data-level="15.5.4" data-path="case-studies.html"><a href="case-studies.html#phase-2-statistical-analysis"><i class="fa fa-check"></i><b>15.5.4</b> Phase 2: Statistical Analysis</a></li>
-<li class="chapter" data-level="15.5.5" data-path="case-studies.html"><a href="case-studies.html#phase-3-predictive-model"><i class="fa fa-check"></i><b>15.5.5</b> Phase 3: Predictive Model</a></li>
+<li class="chapter" data-level="15.5.5" data-path="case-studies.html"><a href="case-studies.html#phase-3-retrospective-classification"><i class="fa fa-check"></i><b>15.5.5</b> Phase 3: Retrospective classification</a></li>
 <li class="chapter" data-level="15.5.6" data-path="case-studies.html"><a href="case-studies.html#phase-4-strategic-recommendations"><i class="fa fa-check"></i><b>15.5.6</b> Phase 4: Strategic Recommendations</a></li>
 </ul></li>
 <li class="chapter" data-level="15.6" data-path="case-studies.html"><a href="case-studies.html#using-ai-to-enhance-your-case-studies"><i class="fa fa-check"></i><b>15.6</b> Using AI to Enhance Your Case Studies</a>
@@ -1281,7 +1279,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="15.7.1" data-path="case-studies.html"><a href="case-studies.html#exercise-1-extended-attendance-analysis"><i class="fa fa-check"></i><b>15.7.1</b> Exercise 1: Extended Attendance Analysis</a></li>
 <li class="chapter" data-level="15.7.2" data-path="case-studies.html"><a href="case-studies.html#exercise-2-player-clustering-validation"><i class="fa fa-check"></i><b>15.7.2</b> Exercise 2: Player Clustering Validation</a></li>
-<li class="chapter" data-level="15.7.3" data-path="case-studies.html"><a href="case-studies.html#exercise-3-win-prediction-enhancement"><i class="fa fa-check"></i><b>15.7.3</b> Exercise 3: Win Prediction Enhancement</a></li>
+<li class="chapter" data-level="15.7.3" data-path="case-studies.html"><a href="case-studies.html#exercise-3-completed-game-classification"><i class="fa fa-check"></i><b>15.7.3</b> Exercise 3: Completed Game Classification</a></li>
 <li class="chapter" data-level="15.7.4" data-path="case-studies.html"><a href="case-studies.html#exercise-4-integrated-analysis"><i class="fa fa-check"></i><b>15.7.4</b> Exercise 4: Integrated Analysis</a></li>
 <li class="chapter" data-level="15.7.5" data-path="case-studies.html"><a href="case-studies.html#exercise-5-real-data-application"><i class="fa fa-check"></i><b>15.7.5</b> Exercise 5: Real Data Application</a></li>
 </ul></li>
@@ -1289,27 +1287,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="15.8.1" data-path="case-studies.html"><a href="case-studies.html#solution-1-extended-attendance-analysis"><i class="fa fa-check"></i><b>15.8.1</b> Solution 1: Extended Attendance Analysis</a></li>
 <li class="chapter" data-level="15.8.2" data-path="case-studies.html"><a href="case-studies.html#solution-2-player-clustering-validation"><i class="fa fa-check"></i><b>15.8.2</b> Solution 2: Player Clustering Validation</a></li>
-<li class="chapter" data-level="15.8.3" data-path="case-studies.html"><a href="case-studies.html#solution-3-win-prediction-enhancement"><i class="fa fa-check"></i><b>15.8.3</b> Solution 3: Win Prediction Enhancement</a></li>
+<li class="chapter" data-level="15.8.3" data-path="case-studies.html"><a href="case-studies.html#solution-3-completed-game-classification"><i class="fa fa-check"></i><b>15.8.3</b> Solution 3: Completed Game Classification</a></li>
 <li class="chapter" data-level="15.8.4" data-path="case-studies.html"><a href="case-studies.html#solution-4-integrated-analysis"><i class="fa fa-check"></i><b>15.8.4</b> Solution 4: Integrated Analysis</a></li>
 <li class="chapter" data-level="15.8.5" data-path="case-studies.html"><a href="case-studies.html#solution-5-real-data-application"><i class="fa fa-check"></i><b>15.8.5</b> Solution 5: Real Data Application</a></li>
 </ul></li>
 <li class="chapter" data-level="15.9" data-path="case-studies.html"><a href="case-studies.html#chapter-summary-14"><i class="fa fa-check"></i><b>15.9</b> Chapter Summary</a></li>
 </ul></li>
-<li class="chapter" data-level="16" data-path="index.html"><a href="index.html#ai-integration"><i class="fa fa-check"></i><b>16</b> AI Tools Integration Guide</a>
+<li class="chapter" data-level="16" data-path="ai-integration.html"><a href="ai-integration.html"><i class="fa fa-check"></i><b>16</b> AI Tools Integration Guide</a>
 <ul>
-<li class="chapter" data-level="16.1" data-path="ai-integration.html"><a href="ai-integration.html"><i class="fa fa-check"></i><b>16.1</b> Chapter Overview</a></li>
+<li class="chapter" data-level="16.1" data-path="ai-integration.html"><a href="ai-integration.html#chapter-overview-10"><i class="fa fa-check"></i><b>16.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="16.2" data-path="ai-integration.html"><a href="ai-integration.html#learning-objectives-6"><i class="fa fa-check"></i><b>16.2</b> Learning Objectives</a></li>
 <li class="chapter" data-level="16.3" data-path="ai-integration.html"><a href="ai-integration.html#why-ai-for-sport-analytics"><i class="fa fa-check"></i><b>16.3</b> Why AI for Sport Analytics?</a>
 <ul>
 <li class="chapter" data-level="16.3.1" data-path="ai-integration.html"><a href="ai-integration.html#benefits-of-ai-integration"><i class="fa fa-check"></i><b>16.3.1</b> Benefits of AI Integration</a></li>
 <li class="chapter" data-level="16.3.2" data-path="ai-integration.html"><a href="ai-integration.html#important-limitations"><i class="fa fa-check"></i><b>16.3.2</b> Important Limitations</a></li>
 </ul></li>
-<li class="chapter" data-level="16.4" data-path="ai-integration.html"><a href="ai-integration.html#platform-comparison"><i class="fa fa-check"></i><b>16.4</b> Platform Comparison</a>
+<li class="chapter" data-level="16.4" data-path="ai-integration.html"><a href="ai-integration.html#platform-comparison"><i class="fa fa-check"></i><b>16.4</b> Choose a tool by task</a>
 <ul>
-<li class="chapter" data-level="16.4.1" data-path="ai-integration.html"><a href="ai-integration.html#chatgpt-openai"><i class="fa fa-check"></i><b>16.4.1</b> ChatGPT (OpenAI)</a></li>
-<li class="chapter" data-level="16.4.2" data-path="ai-integration.html"><a href="ai-integration.html#claude-anthropic"><i class="fa fa-check"></i><b>16.4.2</b> Claude (Anthropic)</a></li>
-<li class="chapter" data-level="16.4.3" data-path="ai-integration.html"><a href="ai-integration.html#github-copilot"><i class="fa fa-check"></i><b>16.4.3</b> GitHub Copilot</a></li>
-<li class="chapter" data-level="16.4.4" data-path="ai-integration.html"><a href="ai-integration.html#microsoft-copilot"><i class="fa fa-check"></i><b>16.4.4</b> Microsoft Copilot</a></li>
+<li class="chapter" data-level="16.4.1" data-path="ai-integration.html"><a href="ai-integration.html#working-with-a-project-agent"><i class="fa fa-check"></i><b>16.4.1</b> Working with a project agent</a></li>
 </ul></li>
 <li class="chapter" data-level="16.5" data-path="ai-integration.html"><a href="ai-integration.html#best-practices-for-effective-prompts"><i class="fa fa-check"></i><b>16.5</b> Best Practices for Effective Prompts</a>
 <ul>
@@ -1330,10 +1325,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="16.8.1" data-path="ai-integration.html"><a href="ai-integration.html#academic-integrity"><i class="fa fa-check"></i><b>16.8.1</b> Academic Integrity</a></li>
 <li class="chapter" data-level="16.8.2" data-path="ai-integration.html"><a href="ai-integration.html#professional-ethics"><i class="fa fa-check"></i><b>16.8.2</b> Professional Ethics</a></li>
 <li class="chapter" data-level="16.8.3" data-path="ai-integration.html"><a href="ai-integration.html#bias-and-fairness"><i class="fa fa-check"></i><b>16.8.3</b> Bias and Fairness</a></li>
+<li class="chapter" data-level="16.8.4" data-path="ai-integration.html"><a href="ai-integration.html#athlete-data-and-consent"><i class="fa fa-check"></i><b>16.8.4</b> Athlete data and consent</a></li>
+<li class="chapter" data-level="16.8.5" data-path="ai-integration.html"><a href="ai-integration.html#a-model-card-for-the-team"><i class="fa fa-check"></i><b>16.8.5</b> A model card for the team</a></li>
 </ul></li>
 <li class="chapter" data-level="16.9" data-path="ai-integration.html"><a href="ai-integration.html#documentation-and-reproducibility"><i class="fa fa-check"></i><b>16.9</b> Documentation and Reproducibility</a>
 <ul>
 <li class="chapter" data-level="16.9.1" data-path="ai-integration.html"><a href="ai-integration.html#ai-workflow-log"><i class="fa fa-check"></i><b>16.9.1</b> AI Workflow Log</a></li>
+<li class="chapter" data-level="16.9.2" data-path="ai-integration.html"><a href="ai-integration.html#version-control-with-ai"><i class="fa fa-check"></i><b>16.9.2</b> Version Control with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="16.10" data-path="ai-integration.html"><a href="ai-integration.html#real-world-workflow-examples"><i class="fa fa-check"></i><b>16.10</b> Real-World Workflow Examples</a>
 <ul>
@@ -1351,7 +1349,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="16.12" data-path="ai-integration.html"><a href="ai-integration.html#advanced-ai-techniques"><i class="fa fa-check"></i><b>16.12</b> Advanced AI Techniques</a>
 <ul>
-<li class="chapter" data-level="16.12.1" data-path="ai-integration.html"><a href="ai-integration.html#chain-of-thought-prompting"><i class="fa fa-check"></i><b>16.12.1</b> Chain-of-Thought Prompting</a></li>
+<li class="chapter" data-level="16.12.1" data-path="ai-integration.html"><a href="ai-integration.html#requesting-an-explanation"><i class="fa fa-check"></i><b>16.12.1</b> Requesting an explanation</a></li>
 <li class="chapter" data-level="16.12.2" data-path="ai-integration.html"><a href="ai-integration.html#comparative-analysis"><i class="fa fa-check"></i><b>16.12.2</b> Comparative Analysis</a></li>
 <li class="chapter" data-level="16.12.3" data-path="ai-integration.html"><a href="ai-integration.html#iterative-refinement"><i class="fa fa-check"></i><b>16.12.3</b> Iterative Refinement</a></li>
 </ul></li>
@@ -1362,7 +1360,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="16.14" data-path="ai-integration.html"><a href="ai-integration.html#staying-current"><i class="fa fa-check"></i><b>16.14</b> Staying Current</a>
 <ul>
-<li class="chapter" data-level="16.14.1" data-path="ai-integration.html"><a href="ai-integration.html#ai-tools-evolution"><i class="fa fa-check"></i><b>16.14.1</b> AI Tools Evolution</a></li>
+<li class="chapter" data-level="16.14.1" data-path="ai-integration.html"><a href="ai-integration.html#tool-examples"><i class="fa fa-check"></i><b>16.14.1</b> Tool examples</a></li>
 <li class="chapter" data-level="16.14.2" data-path="ai-integration.html"><a href="ai-integration.html#r-and-package-updates"><i class="fa fa-check"></i><b>16.14.2</b> R and Package Updates</a></li>
 </ul></li>
 <li class="chapter" data-level="16.15" data-path="ai-integration.html"><a href="ai-integration.html#exercises-7"><i class="fa fa-check"></i><b>16.15</b> Exercises</a>
@@ -1372,6 +1370,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="16.15.3" data-path="ai-integration.html"><a href="ai-integration.html#exercise-3-verification-practice"><i class="fa fa-check"></i><b>16.15.3</b> Exercise 3: Verification Practice</a></li>
 <li class="chapter" data-level="16.15.4" data-path="ai-integration.html"><a href="ai-integration.html#exercise-4-workflow-documentation"><i class="fa fa-check"></i><b>16.15.4</b> Exercise 4: Workflow Documentation</a></li>
 <li class="chapter" data-level="16.15.5" data-path="ai-integration.html"><a href="ai-integration.html#exercise-5-ethical-scenario"><i class="fa fa-check"></i><b>16.15.5</b> Exercise 5: Ethical Scenario</a></li>
+<li class="chapter" data-level="16.15.6" data-path="ai-integration.html"><a href="ai-integration.html#exercise-6-compare-two-answers"><i class="fa fa-check"></i><b>16.15.6</b> Exercise 6: Compare two answers</a></li>
+<li class="chapter" data-level="16.15.7" data-path="ai-integration.html"><a href="ai-integration.html#exercise-7-review-one-file-change"><i class="fa fa-check"></i><b>16.15.7</b> Exercise 7: Review one file change</a></li>
 </ul></li>
 <li class="chapter" data-level="16.16" data-path="ai-integration.html"><a href="ai-integration.html#exercise-solutions-5"><i class="fa fa-check"></i><b>16.16</b> Exercise Solutions</a>
 <ul>
@@ -1379,8 +1379,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="16.16.2" data-path="ai-integration.html"><a href="ai-integration.html#solution-2-code-review"><i class="fa fa-check"></i><b>16.16.2</b> Solution 2: Code Review</a></li>
 <li class="chapter" data-level="16.16.3" data-path="ai-integration.html"><a href="ai-integration.html#solution-3-verification-practice"><i class="fa fa-check"></i><b>16.16.3</b> Solution 3: Verification Practice</a></li>
 <li class="chapter" data-level="16.16.4" data-path="ai-integration.html"><a href="ai-integration.html#solution-4-workflow-documentation"><i class="fa fa-check"></i><b>16.16.4</b> Solution 4: Workflow Documentation</a></li>
-<li class="chapter" data-level="16.16.5" data-path="ai-integration.html"><a href="ai-integration.html#query-3-interpretation-help"><i class="fa fa-check"></i><b>16.16.5</b> Query 3: Interpretation Help</a></li>
-<li class="chapter" data-level="16.16.6" data-path="ai-integration.html"><a href="ai-integration.html#lessons-learned"><i class="fa fa-check"></i><b>16.16.6</b> Lessons Learned:</a></li>
+<li class="chapter" data-level="16.16.5" data-path="ai-integration.html"><a href="ai-integration.html#solution-5-ethical-scenario"><i class="fa fa-check"></i><b>16.16.5</b> Solution 5: Ethical Scenario</a></li>
+<li class="chapter" data-level="16.16.6" data-path="ai-integration.html"><a href="ai-integration.html#solution-6-compare-two-answers"><i class="fa fa-check"></i><b>16.16.6</b> Solution 6: Compare two answers</a></li>
+<li class="chapter" data-level="16.16.7" data-path="ai-integration.html"><a href="ai-integration.html#solution-7-file-review-log"><i class="fa fa-check"></i><b>16.16.7</b> Solution 7: File review log</a></li>
 </ul></li>
 <li class="chapter" data-level="16.17" data-path="ai-integration.html"><a href="ai-integration.html#chapter-summary-15"><i class="fa fa-check"></i><b>16.17</b> Chapter Summary</a></li>
 </ul></li>
@@ -1538,6 +1539,30 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.34" data-path="references.html"><a href="references.html#updates-and-errata"><i class="fa fa-check"></i><b>18.34</b> Updates and Errata</a></li>
 <li class="chapter" data-level="18.35" data-path="references.html"><a href="references.html#colophon"><i class="fa fa-check"></i><b>18.35</b> Colophon</a></li>
 </ul></li>
+<li class="appendix"><span><b>Appendices</b></span></li>
+<li class="chapter" data-level="A" data-path="language-models.html"><a href="language-models.html"><i class="fa fa-check"></i><b>A</b> How language models work</a>
+<ul>
+<li class="chapter" data-level="A.1" data-path="language-models.html"><a href="language-models.html#predict-the-next-token"><i class="fa fa-check"></i><b>A.1</b> Predict the next token</a></li>
+<li class="chapter" data-level="A.2" data-path="language-models.html"><a href="language-models.html#tokens-and-ids"><i class="fa fa-check"></i><b>A.2</b> Tokens and IDs</a></li>
+<li class="chapter" data-level="A.3" data-path="language-models.html"><a href="language-models.html#counting-to-learn"><i class="fa fa-check"></i><b>A.3</b> Counting to learn</a></li>
+<li class="chapter" data-level="A.4" data-path="language-models.html"><a href="language-models.html#scores-softmax-and-temperature"><i class="fa fa-check"></i><b>A.4</b> Scores, softmax and temperature</a></li>
+<li class="chapter" data-level="A.5" data-path="language-models.html"><a href="language-models.html#words-as-vectors"><i class="fa fa-check"></i><b>A.5</b> Words as vectors</a></li>
+<li class="chapter" data-level="A.6" data-path="language-models.html"><a href="language-models.html#attention"><i class="fa fa-check"></i><b>A.6</b> Attention</a></li>
+<li class="chapter" data-level="A.7" data-path="language-models.html"><a href="language-models.html#learning-from-errors"><i class="fa fa-check"></i><b>A.7</b> Learning from errors</a></li>
+<li class="chapter" data-level="A.8" data-path="language-models.html"><a href="language-models.html#from-tiny-to-large"><i class="fa fa-check"></i><b>A.8</b> From tiny to large</a></li>
+<li class="chapter" data-level="A.9" data-path="language-models.html"><a href="language-models.html#why-plausible-answers-can-be-wrong"><i class="fa fa-check"></i><b>A.9</b> Why plausible answers can be wrong</a></li>
+<li class="chapter" data-level="A.10" data-path="language-models.html"><a href="language-models.html#practice"><i class="fa fa-check"></i><b>A.10</b> Practice</a></li>
+</ul></li>
+<li class="chapter" data-level="B" data-path="performance-testing.html"><a href="performance-testing.html"><i class="fa fa-check"></i><b>B</b> Performance testing with force plates</a>
+<ul>
+<li class="chapter" data-level="B.1" data-path="performance-testing.html"><a href="performance-testing.html#what-a-force-plate-records"><i class="fa fa-check"></i><b>B.1</b> What a force plate records</a></li>
+<li class="chapter" data-level="B.2" data-path="performance-testing.html"><a href="performance-testing.html#read-a-jump-report"><i class="fa fa-check"></i><b>B.2</b> Read a jump report</a></li>
+<li class="chapter" data-level="B.3" data-path="performance-testing.html"><a href="performance-testing.html#can-we-distinguish-a-change-from-noise"><i class="fa fa-check"></i><b>B.3</b> Can we distinguish a change from noise?</a></li>
+<li class="chapter" data-level="B.4" data-path="performance-testing.html"><a href="performance-testing.html#pair-the-observations"><i class="fa fa-check"></i><b>B.4</b> Pair the observations</a></li>
+<li class="chapter" data-level="B.5" data-path="performance-testing.html"><a href="performance-testing.html#monitor-an-athlete-over-time"><i class="fa fa-check"></i><b>B.5</b> Monitor an athlete over time</a></li>
+<li class="chapter" data-level="B.6" data-path="performance-testing.html"><a href="performance-testing.html#consent-and-decisions"><i class="fa fa-check"></i><b>B.6</b> Consent and decisions</a></li>
+<li class="chapter" data-level="B.7" data-path="performance-testing.html"><a href="performance-testing.html#lab-practice"><i class="fa fa-check"></i><b>B.7</b> Lab practice</a></li>
+</ul></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -1560,6 +1585,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="correlation" class="section level1 hasAnchor" number="6">
 <h1><span class="header-section-number">Chapter 6</span> Correlation and Relationships<a href="correlation.html#correlation" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<blockquote>
+<p>The sports examples use simulated or constructed data. Treat team names as illustrations. Run the code in order, starting with the packages below.</p>
+</blockquote>
+<div class="sourceCode" id="cb708"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb708-1"><a href="correlation.html#cb708-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb708-2"><a href="correlation.html#cb708-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb708-3"><a href="correlation.html#cb708-3" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span></code></pre></div>
 <div id="chapter-overview-5" class="section level2 hasAnchor" number="6.1">
 <h2><span class="header-section-number">6.1</span> Chapter Overview<a href="correlation.html#chapter-overview-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Understanding relationships between variables is fundamental to sport analytics. Does spending more money lead to more wins? Are player salaries related to performance metrics? Does attendance correlate with team success? Correlation analysis helps us answer these questions.</p>
@@ -1654,24 +1685,26 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>The <strong>Pearson correlation coefficient</strong> measures the linear relationship between two continuous variables.</p>
 <div id="when-to-use-pearson-correlation" class="section level3 hasAnchor" number="6.3.1">
 <h3><span class="header-section-number">6.3.1</span> When to Use Pearson Correlation<a href="correlation.html#when-to-use-pearson-correlation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Use Pearson when:
-- Both variables are continuous (interval or ratio scale)
-- Relationship is linear
-- Data is approximately normally distributed
-- No major outliers</p>
+<p>Use Pearson when:</p>
+<ul>
+<li>Both variables are continuous (interval or ratio scale)</li>
+<li>Relationship is linear</li>
+<li>For the usual exact test, independent observations from a bivariate normal population</li>
+<li>No major outliers</li>
+</ul>
 </div>
 <div id="example-team-expenses-and-wins" class="section level3 hasAnchor" number="6.3.2">
 <h3><span class="header-section-number">6.3.2</span> Example: Team Expenses and Wins<a href="correlation.html#example-team-expenses-and-wins" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Let’s examine if teams that spend more money win more games.</p>
-<div class="sourceCode" id="cb692"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb692-1"><a href="correlation.html#cb692-1" tabindex="-1"></a><span class="co"># Team data</span></span>
-<span id="cb692-2"><a href="correlation.html#cb692-2" tabindex="-1"></a>expenses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">120</span>, <span class="dv">110</span>, <span class="dv">140</span>, <span class="dv">130</span>, <span class="dv">150</span>, <span class="dv">125</span>, <span class="dv">135</span>, <span class="dv">145</span>, <span class="dv">115</span>)  <span class="co"># in millions</span></span>
-<span id="cb692-3"><a href="correlation.html#cb692-3" tabindex="-1"></a>wins <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">16</span>, <span class="dv">22</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">23</span>, <span class="dv">17</span>)</span>
-<span id="cb692-4"><a href="correlation.html#cb692-4" tabindex="-1"></a></span>
-<span id="cb692-5"><a href="correlation.html#cb692-5" tabindex="-1"></a><span class="co"># Calculate Pearson correlation</span></span>
-<span id="cb692-6"><a href="correlation.html#cb692-6" tabindex="-1"></a><span class="fu">cor</span>(expenses, wins)</span></code></pre></div>
+<div class="sourceCode" id="cb709"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb709-1"><a href="correlation.html#cb709-1" tabindex="-1"></a><span class="co"># Team data</span></span>
+<span id="cb709-2"><a href="correlation.html#cb709-2" tabindex="-1"></a>expenses <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">120</span>, <span class="dv">110</span>, <span class="dv">140</span>, <span class="dv">130</span>, <span class="dv">150</span>, <span class="dv">125</span>, <span class="dv">135</span>, <span class="dv">145</span>, <span class="dv">115</span>)  <span class="co"># in millions</span></span>
+<span id="cb709-3"><a href="correlation.html#cb709-3" tabindex="-1"></a>wins <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">16</span>, <span class="dv">22</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">23</span>, <span class="dv">17</span>)</span>
+<span id="cb709-4"><a href="correlation.html#cb709-4" tabindex="-1"></a></span>
+<span id="cb709-5"><a href="correlation.html#cb709-5" tabindex="-1"></a><span class="co"># Calculate Pearson correlation</span></span>
+<span id="cb709-6"><a href="correlation.html#cb709-6" tabindex="-1"></a><span class="fu">cor</span>(expenses, wins)</span></code></pre></div>
 <pre><code>## [1] 0.9964518</code></pre>
-<div class="sourceCode" id="cb694"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb694-1"><a href="correlation.html#cb694-1" tabindex="-1"></a><span class="co"># Statistical test</span></span>
-<span id="cb694-2"><a href="correlation.html#cb694-2" tabindex="-1"></a><span class="fu">cor.test</span>(expenses, wins)</span></code></pre></div>
+<div class="sourceCode" id="cb711"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb711-1"><a href="correlation.html#cb711-1" tabindex="-1"></a><span class="co"># Statistical test</span></span>
+<span id="cb711-2"><a href="correlation.html#cb711-2" tabindex="-1"></a><span class="fu">cor.test</span>(expenses, wins)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s product-moment correlation
 ## 
@@ -1686,16 +1719,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="interpreting-the-output" class="section level3 hasAnchor" number="6.3.3">
 <h3><span class="header-section-number">6.3.3</span> Interpreting the Output<a href="correlation.html#interpreting-the-output" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb696"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb696-1"><a href="correlation.html#cb696-1" tabindex="-1"></a><span class="co"># Store the result</span></span>
-<span id="cb696-2"><a href="correlation.html#cb696-2" tabindex="-1"></a>cor_result <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(expenses, wins)</span>
-<span id="cb696-3"><a href="correlation.html#cb696-3" tabindex="-1"></a></span>
-<span id="cb696-4"><a href="correlation.html#cb696-4" tabindex="-1"></a><span class="co"># Extract components</span></span>
-<span id="cb696-5"><a href="correlation.html#cb696-5" tabindex="-1"></a>cor_result<span class="sc">$</span>estimate      <span class="co"># Correlation coefficient</span></span></code></pre></div>
+<div class="sourceCode" id="cb713"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb713-1"><a href="correlation.html#cb713-1" tabindex="-1"></a><span class="co"># Store the result</span></span>
+<span id="cb713-2"><a href="correlation.html#cb713-2" tabindex="-1"></a>cor_result <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(expenses, wins)</span>
+<span id="cb713-3"><a href="correlation.html#cb713-3" tabindex="-1"></a></span>
+<span id="cb713-4"><a href="correlation.html#cb713-4" tabindex="-1"></a><span class="co"># Extract components</span></span>
+<span id="cb713-5"><a href="correlation.html#cb713-5" tabindex="-1"></a>cor_result<span class="sc">$</span>estimate      <span class="co"># Correlation coefficient</span></span></code></pre></div>
 <pre><code>##       cor 
 ## 0.9964518</code></pre>
-<div class="sourceCode" id="cb698"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb698-1"><a href="correlation.html#cb698-1" tabindex="-1"></a>cor_result<span class="sc">$</span>p.value       <span class="co"># P-value</span></span></code></pre></div>
+<div class="sourceCode" id="cb715"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb715-1"><a href="correlation.html#cb715-1" tabindex="-1"></a>cor_result<span class="sc">$</span>p.value       <span class="co"># P-value</span></span></code></pre></div>
 <pre><code>## [1] 6.905001e-10</code></pre>
-<div class="sourceCode" id="cb700"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb700-1"><a href="correlation.html#cb700-1" tabindex="-1"></a>cor_result<span class="sc">$</span>conf.int      <span class="co"># Confidence interval</span></span></code></pre></div>
+<div class="sourceCode" id="cb717"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb717-1"><a href="correlation.html#cb717-1" tabindex="-1"></a>cor_result<span class="sc">$</span>conf.int      <span class="co"># Confidence interval</span></span></code></pre></div>
 <pre><code>## [1] 0.9844817 0.9991925
 ## attr(,&quot;conf.level&quot;)
 ## [1] 0.95</code></pre>
@@ -1704,62 +1737,62 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="visualizing-correlations-with-scatterplots" class="section level3 hasAnchor" number="6.3.4">
 <h3><span class="header-section-number">6.3.4</span> Visualizing Correlations with Scatterplots<a href="correlation.html#visualizing-correlations-with-scatterplots" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Always visualize your data before calculating correlations!</p>
-<div class="sourceCode" id="cb702"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb702-1"><a href="correlation.html#cb702-1" tabindex="-1"></a><span class="co"># Basic scatterplot</span></span>
-<span id="cb702-2"><a href="correlation.html#cb702-2" tabindex="-1"></a><span class="fu">plot</span>(expenses, wins,</span>
-<span id="cb702-3"><a href="correlation.html#cb702-3" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Team Expenses vs. Wins&quot;</span>,</span>
-<span id="cb702-4"><a href="correlation.html#cb702-4" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Expenses ($ millions)&quot;</span>,</span>
-<span id="cb702-5"><a href="correlation.html#cb702-5" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Wins&quot;</span>,</span>
-<span id="cb702-6"><a href="correlation.html#cb702-6" tabindex="-1"></a>     <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb702-7"><a href="correlation.html#cb702-7" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb702-8"><a href="correlation.html#cb702-8" tabindex="-1"></a></span>
-<span id="cb702-9"><a href="correlation.html#cb702-9" tabindex="-1"></a><span class="co"># Add regression line</span></span>
-<span id="cb702-10"><a href="correlation.html#cb702-10" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(wins <span class="sc">~</span> expenses), <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb702-11"><a href="correlation.html#cb702-11" tabindex="-1"></a></span>
-<span id="cb702-12"><a href="correlation.html#cb702-12" tabindex="-1"></a><span class="co"># Add correlation to plot</span></span>
-<span id="cb702-13"><a href="correlation.html#cb702-13" tabindex="-1"></a><span class="fu">text</span>(<span class="dv">105</span>, <span class="dv">23</span>, <span class="fu">paste</span>(<span class="st">&quot;r =&quot;</span>, <span class="fu">round</span>(<span class="fu">cor</span>(expenses, wins), <span class="dv">2</span>)), <span class="at">pos =</span> <span class="dv">4</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-173-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb719"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb719-1"><a href="correlation.html#cb719-1" tabindex="-1"></a><span class="co"># Basic scatterplot</span></span>
+<span id="cb719-2"><a href="correlation.html#cb719-2" tabindex="-1"></a><span class="fu">plot</span>(expenses, wins,</span>
+<span id="cb719-3"><a href="correlation.html#cb719-3" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">&quot;Team Expenses vs. Wins&quot;</span>,</span>
+<span id="cb719-4"><a href="correlation.html#cb719-4" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">&quot;Expenses ($ millions)&quot;</span>,</span>
+<span id="cb719-5"><a href="correlation.html#cb719-5" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">&quot;Wins&quot;</span>,</span>
+<span id="cb719-6"><a href="correlation.html#cb719-6" tabindex="-1"></a>     <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb719-7"><a href="correlation.html#cb719-7" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb719-8"><a href="correlation.html#cb719-8" tabindex="-1"></a></span>
+<span id="cb719-9"><a href="correlation.html#cb719-9" tabindex="-1"></a><span class="co"># Add regression line</span></span>
+<span id="cb719-10"><a href="correlation.html#cb719-10" tabindex="-1"></a><span class="fu">abline</span>(<span class="fu">lm</span>(wins <span class="sc">~</span> expenses), <span class="at">col =</span> <span class="st">&quot;red&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb719-11"><a href="correlation.html#cb719-11" tabindex="-1"></a></span>
+<span id="cb719-12"><a href="correlation.html#cb719-12" tabindex="-1"></a><span class="co"># Add correlation to plot</span></span>
+<span id="cb719-13"><a href="correlation.html#cb719-13" tabindex="-1"></a><span class="fu">text</span>(<span class="dv">105</span>, <span class="dv">23</span>, <span class="fu">paste</span>(<span class="st">&quot;r =&quot;</span>, <span class="fu">round</span>(<span class="fu">cor</span>(expenses, wins), <span class="dv">3</span>)), <span class="at">pos =</span> <span class="dv">4</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-172-1.png" alt="Team expenses and wins rise together in this sample." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="scatterplots-with-ggplot2" class="section level3 hasAnchor" number="6.3.5">
 <h3><span class="header-section-number">6.3.5</span> Scatterplots with ggplot2<a href="correlation.html#scatterplots-with-ggplot2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>For publication-quality plots, use ggplot2:</p>
-<div class="sourceCode" id="cb703"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb703-1"><a href="correlation.html#cb703-1" tabindex="-1"></a><span class="co"># Create data frame</span></span>
-<span id="cb703-2"><a href="correlation.html#cb703-2" tabindex="-1"></a>team_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb703-3"><a href="correlation.html#cb703-3" tabindex="-1"></a>  <span class="at">expenses =</span> expenses,</span>
-<span id="cb703-4"><a href="correlation.html#cb703-4" tabindex="-1"></a>  <span class="at">wins =</span> wins</span>
-<span id="cb703-5"><a href="correlation.html#cb703-5" tabindex="-1"></a>)</span>
-<span id="cb703-6"><a href="correlation.html#cb703-6" tabindex="-1"></a></span>
-<span id="cb703-7"><a href="correlation.html#cb703-7" tabindex="-1"></a><span class="co"># Create scatterplot</span></span>
-<span id="cb703-8"><a href="correlation.html#cb703-8" tabindex="-1"></a><span class="fu">ggplot</span>(team_data, <span class="fu">aes</span>(<span class="at">x =</span> expenses, <span class="at">y =</span> wins)) <span class="sc">+</span></span>
-<span id="cb703-9"><a href="correlation.html#cb703-9" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">&quot;steelblue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb703-10"><a href="correlation.html#cb703-10" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb703-11"><a href="correlation.html#cb703-11" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Team Expenses vs. Wins&quot;</span>,</span>
-<span id="cb703-12"><a href="correlation.html#cb703-12" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;Pearson r =&quot;</span>, <span class="fu">round</span>(<span class="fu">cor</span>(expenses, wins), <span class="dv">3</span>)),</span>
-<span id="cb703-13"><a href="correlation.html#cb703-13" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Total Expenses ($ millions)&quot;</span>,</span>
-<span id="cb703-14"><a href="correlation.html#cb703-14" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Number of Wins&quot;</span>) <span class="sc">+</span></span>
-<span id="cb703-15"><a href="correlation.html#cb703-15" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb703-16"><a href="correlation.html#cb703-16" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">&quot;bold&quot;</span>, <span class="at">size =</span> <span class="dv">14</span>))</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-174-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb720"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb720-1"><a href="correlation.html#cb720-1" tabindex="-1"></a><span class="co"># Create data frame</span></span>
+<span id="cb720-2"><a href="correlation.html#cb720-2" tabindex="-1"></a>team_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb720-3"><a href="correlation.html#cb720-3" tabindex="-1"></a>  <span class="at">expenses =</span> expenses,</span>
+<span id="cb720-4"><a href="correlation.html#cb720-4" tabindex="-1"></a>  <span class="at">wins =</span> wins</span>
+<span id="cb720-5"><a href="correlation.html#cb720-5" tabindex="-1"></a>)</span>
+<span id="cb720-6"><a href="correlation.html#cb720-6" tabindex="-1"></a></span>
+<span id="cb720-7"><a href="correlation.html#cb720-7" tabindex="-1"></a><span class="co"># Create scatterplot</span></span>
+<span id="cb720-8"><a href="correlation.html#cb720-8" tabindex="-1"></a><span class="fu">ggplot</span>(team_data, <span class="fu">aes</span>(<span class="at">x =</span> expenses, <span class="at">y =</span> wins)) <span class="sc">+</span></span>
+<span id="cb720-9"><a href="correlation.html#cb720-9" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">&quot;steelblue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb720-10"><a href="correlation.html#cb720-10" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb720-11"><a href="correlation.html#cb720-11" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Team Expenses vs. Wins&quot;</span>,</span>
+<span id="cb720-12"><a href="correlation.html#cb720-12" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;Pearson r =&quot;</span>, <span class="fu">round</span>(<span class="fu">cor</span>(expenses, wins), <span class="dv">3</span>)),</span>
+<span id="cb720-13"><a href="correlation.html#cb720-13" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Total Expenses ($ millions)&quot;</span>,</span>
+<span id="cb720-14"><a href="correlation.html#cb720-14" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Number of Wins&quot;</span>) <span class="sc">+</span></span>
+<span id="cb720-15"><a href="correlation.html#cb720-15" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb720-16"><a href="correlation.html#cb720-16" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">&quot;bold&quot;</span>, <span class="at">size =</span> <span class="dv">14</span>))</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-173-1.png" alt="A fitted line summarizes the expense and win association." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="multiple-scatterplots" class="section level3 hasAnchor" number="6.3.6">
 <h3><span class="header-section-number">6.3.6</span> Multiple Scatterplots<a href="correlation.html#multiple-scatterplots" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Compare several relationships at once:</p>
-<div class="sourceCode" id="cb704"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb704-1"><a href="correlation.html#cb704-1" tabindex="-1"></a><span class="co"># Additional variables</span></span>
-<span id="cb704-2"><a href="correlation.html#cb704-2" tabindex="-1"></a>attendance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12000</span>, <span class="dv">14500</span>, <span class="dv">13000</span>, <span class="dv">16800</span>, <span class="dv">15200</span>, <span class="dv">17500</span>, <span class="dv">14000</span>, <span class="dv">15800</span>, <span class="dv">16500</span>, <span class="dv">13500</span>)</span>
-<span id="cb704-3"><a href="correlation.html#cb704-3" tabindex="-1"></a>revenue <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">58</span>, <span class="dv">50</span>, <span class="dv">72</span>, <span class="dv">65</span>, <span class="dv">80</span>, <span class="dv">60</span>, <span class="dv">68</span>, <span class="dv">75</span>, <span class="dv">52</span>)</span>
-<span id="cb704-4"><a href="correlation.html#cb704-4" tabindex="-1"></a></span>
-<span id="cb704-5"><a href="correlation.html#cb704-5" tabindex="-1"></a><span class="co"># Combine into data frame</span></span>
-<span id="cb704-6"><a href="correlation.html#cb704-6" tabindex="-1"></a>team_full <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb704-7"><a href="correlation.html#cb704-7" tabindex="-1"></a>  <span class="at">expenses =</span> expenses,</span>
-<span id="cb704-8"><a href="correlation.html#cb704-8" tabindex="-1"></a>  <span class="at">wins =</span> wins,</span>
-<span id="cb704-9"><a href="correlation.html#cb704-9" tabindex="-1"></a>  <span class="at">attendance =</span> attendance,</span>
-<span id="cb704-10"><a href="correlation.html#cb704-10" tabindex="-1"></a>  <span class="at">revenue =</span> revenue</span>
-<span id="cb704-11"><a href="correlation.html#cb704-11" tabindex="-1"></a>)</span>
-<span id="cb704-12"><a href="correlation.html#cb704-12" tabindex="-1"></a></span>
-<span id="cb704-13"><a href="correlation.html#cb704-13" tabindex="-1"></a><span class="co"># Create multiple scatterplots</span></span>
-<span id="cb704-14"><a href="correlation.html#cb704-14" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
-<span id="cb704-15"><a href="correlation.html#cb704-15" tabindex="-1"></a><span class="fu">ggpairs</span>(team_full,</span>
-<span id="cb704-16"><a href="correlation.html#cb704-16" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">&quot;Team Performance Metrics Relationships&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-175-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb721"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb721-1"><a href="correlation.html#cb721-1" tabindex="-1"></a><span class="co"># Additional variables</span></span>
+<span id="cb721-2"><a href="correlation.html#cb721-2" tabindex="-1"></a>attendance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12000</span>, <span class="dv">14500</span>, <span class="dv">13000</span>, <span class="dv">16800</span>, <span class="dv">15200</span>, <span class="dv">17500</span>, <span class="dv">14000</span>, <span class="dv">15800</span>, <span class="dv">16500</span>, <span class="dv">13500</span>)</span>
+<span id="cb721-3"><a href="correlation.html#cb721-3" tabindex="-1"></a>revenue <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">58</span>, <span class="dv">50</span>, <span class="dv">72</span>, <span class="dv">65</span>, <span class="dv">80</span>, <span class="dv">60</span>, <span class="dv">68</span>, <span class="dv">75</span>, <span class="dv">52</span>)</span>
+<span id="cb721-4"><a href="correlation.html#cb721-4" tabindex="-1"></a></span>
+<span id="cb721-5"><a href="correlation.html#cb721-5" tabindex="-1"></a><span class="co"># Combine into data frame</span></span>
+<span id="cb721-6"><a href="correlation.html#cb721-6" tabindex="-1"></a>team_full <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb721-7"><a href="correlation.html#cb721-7" tabindex="-1"></a>  <span class="at">expenses =</span> expenses,</span>
+<span id="cb721-8"><a href="correlation.html#cb721-8" tabindex="-1"></a>  <span class="at">wins =</span> wins,</span>
+<span id="cb721-9"><a href="correlation.html#cb721-9" tabindex="-1"></a>  <span class="at">attendance =</span> attendance,</span>
+<span id="cb721-10"><a href="correlation.html#cb721-10" tabindex="-1"></a>  <span class="at">revenue =</span> revenue</span>
+<span id="cb721-11"><a href="correlation.html#cb721-11" tabindex="-1"></a>)</span>
+<span id="cb721-12"><a href="correlation.html#cb721-12" tabindex="-1"></a></span>
+<span id="cb721-13"><a href="correlation.html#cb721-13" tabindex="-1"></a><span class="co"># Create multiple scatterplots</span></span>
+<span id="cb721-14"><a href="correlation.html#cb721-14" tabindex="-1"></a><span class="fu">library</span>(GGally)</span>
+<span id="cb721-15"><a href="correlation.html#cb721-15" tabindex="-1"></a><span class="fu">ggpairs</span>(team_full,</span>
+<span id="cb721-16"><a href="correlation.html#cb721-16" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">&quot;Team Performance Metrics Relationships&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-174-1.png" alt="A matrix compares team performance variables in pairs." width="672" style="display: block; margin: auto;" /></p>
 <hr />
 </div>
 </div>
@@ -1769,12 +1802,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="common-mistakes" class="section level3 hasAnchor" number="6.4.1">
 <h3><span class="header-section-number">6.4.1</span> Common Mistakes<a href="correlation.html#common-mistakes" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Just because two variables are correlated doesn’t mean one causes the other.</p>
-<p><strong>Example 1</strong>: Ice cream sales and drowning deaths are positively correlated. Does ice cream cause drowning?
-- <strong>No!</strong> Both are caused by a third variable: warm weather</p>
-<p><strong>Example 2</strong>: In sport analytics, we might find that teams with higher attendance have more wins.
-- Does attendance cause wins? (Fans energize the team?)
-- Do wins cause attendance? (People want to watch winning teams?)
-- Or both? (A feedback loop?)</p>
+<p><strong>Example 1</strong>: Ice cream sales and drowning deaths are positively correlated. Does ice cream cause drowning?</p>
+<ul>
+<li><strong>No!</strong> Both are caused by a third variable: warm weather</li>
+</ul>
+<p><strong>Example 2</strong>: In sport analytics, we might find that teams with higher attendance have more wins.</p>
+<ul>
+<li>Does attendance cause wins? (Fans energize the team?)</li>
+<li>Do wins cause attendance? (People want to watch winning teams?)</li>
+<li>Or both? (A feedback loop?)</li>
+</ul>
 </div>
 <div id="three-possible-explanations-for-correlation" class="section level3 hasAnchor" number="6.4.2">
 <h3><span class="header-section-number">6.4.2</span> Three Possible Explanations for Correlation<a href="correlation.html#three-possible-explanations-for-correlation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1790,10 +1827,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="spurious-correlations" class="section level3 hasAnchor" number="6.4.3">
 <h3><span class="header-section-number">6.4.3</span> Spurious Correlations<a href="correlation.html#spurious-correlations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Sometimes correlations are purely coincidental. Always ask: “Does this relationship make theoretical sense?”</p>
-<div class="sourceCode" id="cb705"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb705-1"><a href="correlation.html#cb705-1" tabindex="-1"></a><span class="co"># Example of checking if correlation makes sense</span></span>
-<span id="cb705-2"><a href="correlation.html#cb705-2" tabindex="-1"></a><span class="co"># Number of wins vs. jersey numbers (should be random!)</span></span>
-<span id="cb705-3"><a href="correlation.html#cb705-3" tabindex="-1"></a>jersey_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">33</span>, <span class="dv">15</span>, <span class="dv">44</span>, <span class="dv">8</span>, <span class="dv">21</span>, <span class="dv">3</span>, <span class="dv">10</span>)</span>
-<span id="cb705-4"><a href="correlation.html#cb705-4" tabindex="-1"></a><span class="fu">cor.test</span>(jersey_numbers, wins)</span></code></pre></div>
+<div class="sourceCode" id="cb722"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb722-1"><a href="correlation.html#cb722-1" tabindex="-1"></a><span class="co"># Example of checking if correlation makes sense</span></span>
+<span id="cb722-2"><a href="correlation.html#cb722-2" tabindex="-1"></a><span class="co"># Number of wins vs. jersey numbers (should be random!)</span></span>
+<span id="cb722-3"><a href="correlation.html#cb722-3" tabindex="-1"></a>jersey_numbers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">33</span>, <span class="dv">15</span>, <span class="dv">44</span>, <span class="dv">8</span>, <span class="dv">21</span>, <span class="dv">3</span>, <span class="dv">10</span>)</span>
+<span id="cb722-4"><a href="correlation.html#cb722-4" tabindex="-1"></a><span class="fu">cor.test</span>(jersey_numbers, wins)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s product-moment correlation
 ## 
@@ -1813,11 +1850,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Spearman’s rank correlation</strong> measures monotonic relationships (not just linear).</p>
 <div id="when-to-use-spearman" class="section level3 hasAnchor" number="6.5.1">
 <h3><span class="header-section-number">6.5.1</span> When to Use Spearman<a href="correlation.html#when-to-use-spearman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Use Spearman when:
-- Data is ordinal (ranked)
-- Relationship is non-linear but monotonic
-- Data has outliers
-- Normality assumption is violated</p>
+<p>Use Spearman when:</p>
+<ul>
+<li>Data is ordinal (ranked)</li>
+<li>Relationship is non-linear but monotonic</li>
+<li>Data has outliers</li>
+<li>Normality assumption is violated</li>
+</ul>
 </div>
 <div id="pearson-vs.-spearman" class="section level3 hasAnchor" number="6.5.2">
 <h3><span class="header-section-number">6.5.2</span> Pearson vs. Spearman<a href="correlation.html#pearson-vs.-spearman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1825,13 +1864,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><strong>Pearson</strong>: Measures linear relationships</li>
 <li><strong>Spearman</strong>: Measures monotonic relationships (consistently increasing or decreasing)</li>
 </ul>
-<div class="sourceCode" id="cb707"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb707-1"><a href="correlation.html#cb707-1" tabindex="-1"></a><span class="co"># Example: Player ranking vs. salary</span></span>
-<span id="cb707-2"><a href="correlation.html#cb707-2" tabindex="-1"></a><span class="co"># Lower rank = better player (1 is best)</span></span>
-<span id="cb707-3"><a href="correlation.html#cb707-3" tabindex="-1"></a>player_rank <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>)</span>
-<span id="cb707-4"><a href="correlation.html#cb707-4" tabindex="-1"></a>salary <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">12.5</span>, <span class="fl">11.2</span>, <span class="fl">9.8</span>, <span class="fl">8.5</span>, <span class="fl">7.2</span>, <span class="fl">6.0</span>, <span class="fl">4.8</span>, <span class="fl">3.5</span>, <span class="fl">2.1</span>, <span class="fl">1.0</span>)  <span class="co"># in millions</span></span>
-<span id="cb707-5"><a href="correlation.html#cb707-5" tabindex="-1"></a></span>
-<span id="cb707-6"><a href="correlation.html#cb707-6" tabindex="-1"></a><span class="co"># Pearson correlation</span></span>
-<span id="cb707-7"><a href="correlation.html#cb707-7" tabindex="-1"></a><span class="fu">cor.test</span>(player_rank, salary, <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb724"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb724-1"><a href="correlation.html#cb724-1" tabindex="-1"></a><span class="co"># Example: Player ranking vs. salary</span></span>
+<span id="cb724-2"><a href="correlation.html#cb724-2" tabindex="-1"></a><span class="co"># Lower rank = better player (1 is best)</span></span>
+<span id="cb724-3"><a href="correlation.html#cb724-3" tabindex="-1"></a>player_rank <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>)</span>
+<span id="cb724-4"><a href="correlation.html#cb724-4" tabindex="-1"></a>salary <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">12.5</span>, <span class="fl">11.2</span>, <span class="fl">9.8</span>, <span class="fl">8.5</span>, <span class="fl">7.2</span>, <span class="fl">6.0</span>, <span class="fl">4.8</span>, <span class="fl">3.5</span>, <span class="fl">2.1</span>, <span class="fl">1.0</span>)  <span class="co"># in millions</span></span>
+<span id="cb724-5"><a href="correlation.html#cb724-5" tabindex="-1"></a></span>
+<span id="cb724-6"><a href="correlation.html#cb724-6" tabindex="-1"></a><span class="co"># Pearson correlation</span></span>
+<span id="cb724-7"><a href="correlation.html#cb724-7" tabindex="-1"></a><span class="fu">cor.test</span>(player_rank, salary, <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s product-moment correlation
 ## 
@@ -1843,8 +1882,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ##        cor 
 ## -0.9998078</code></pre>
-<div class="sourceCode" id="cb709"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb709-1"><a href="correlation.html#cb709-1" tabindex="-1"></a><span class="co"># Spearman correlation</span></span>
-<span id="cb709-2"><a href="correlation.html#cb709-2" tabindex="-1"></a><span class="fu">cor.test</span>(player_rank, salary, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb726"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb726-1"><a href="correlation.html#cb726-1" tabindex="-1"></a><span class="co"># Spearman correlation</span></span>
+<span id="cb726-2"><a href="correlation.html#cb726-2" tabindex="-1"></a><span class="fu">cor.test</span>(player_rank, salary, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Spearman&#39;s rank correlation rho
 ## 
@@ -1857,27 +1896,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="visualizing-non-linear-relationships" class="section level3 hasAnchor" number="6.5.3">
 <h3><span class="header-section-number">6.5.3</span> Visualizing Non-Linear Relationships<a href="correlation.html#visualizing-non-linear-relationships" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb711"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb711-1"><a href="correlation.html#cb711-1" tabindex="-1"></a><span class="co"># Example: Diminishing returns</span></span>
-<span id="cb711-2"><a href="correlation.html#cb711-2" tabindex="-1"></a>training_hours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">35</span>, <span class="dv">40</span>, <span class="dv">45</span>, <span class="dv">50</span>)</span>
-<span id="cb711-3"><a href="correlation.html#cb711-3" tabindex="-1"></a>performance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">70</span>, <span class="dv">77</span>, <span class="dv">82</span>, <span class="dv">85</span>, <span class="dv">87</span>, <span class="dv">88</span>, <span class="fl">88.5</span>, <span class="fl">88.7</span>, <span class="fl">88.8</span>)</span>
-<span id="cb711-4"><a href="correlation.html#cb711-4" tabindex="-1"></a></span>
-<span id="cb711-5"><a href="correlation.html#cb711-5" tabindex="-1"></a><span class="co"># Calculate both correlations</span></span>
-<span id="cb711-6"><a href="correlation.html#cb711-6" tabindex="-1"></a>pearson_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(training_hours, performance, <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span>)</span>
-<span id="cb711-7"><a href="correlation.html#cb711-7" tabindex="-1"></a>spearman_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(training_hours, performance, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span>
-<span id="cb711-8"><a href="correlation.html#cb711-8" tabindex="-1"></a></span>
-<span id="cb711-9"><a href="correlation.html#cb711-9" tabindex="-1"></a><span class="co"># Plot</span></span>
-<span id="cb711-10"><a href="correlation.html#cb711-10" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(training_hours, performance),</span>
-<span id="cb711-11"><a href="correlation.html#cb711-11" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> training_hours, <span class="at">y =</span> performance)) <span class="sc">+</span></span>
-<span id="cb711-12"><a href="correlation.html#cb711-12" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb711-13"><a href="correlation.html#cb711-13" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb711-14"><a href="correlation.html#cb711-14" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb711-15"><a href="correlation.html#cb711-15" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Training Hours vs. Performance (Diminishing Returns)&quot;</span>,</span>
-<span id="cb711-16"><a href="correlation.html#cb711-16" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;Pearson r =&quot;</span>, <span class="fu">round</span>(pearson_r, <span class="dv">3</span>),</span>
-<span id="cb711-17"><a href="correlation.html#cb711-17" tabindex="-1"></a>                       <span class="st">&quot;| Spearman ρ =&quot;</span>, <span class="fu">round</span>(spearman_r, <span class="dv">3</span>)),</span>
-<span id="cb711-18"><a href="correlation.html#cb711-18" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Training Hours per Week&quot;</span>,</span>
-<span id="cb711-19"><a href="correlation.html#cb711-19" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Performance Score&quot;</span>) <span class="sc">+</span></span>
-<span id="cb711-20"><a href="correlation.html#cb711-20" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-178-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb728"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb728-1"><a href="correlation.html#cb728-1" tabindex="-1"></a><span class="co"># Example: Diminishing returns</span></span>
+<span id="cb728-2"><a href="correlation.html#cb728-2" tabindex="-1"></a>training_hours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">30</span>, <span class="dv">35</span>, <span class="dv">40</span>, <span class="dv">45</span>, <span class="dv">50</span>)</span>
+<span id="cb728-3"><a href="correlation.html#cb728-3" tabindex="-1"></a>performance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">70</span>, <span class="dv">77</span>, <span class="dv">82</span>, <span class="dv">85</span>, <span class="dv">87</span>, <span class="dv">88</span>, <span class="fl">88.5</span>, <span class="fl">88.7</span>, <span class="fl">88.8</span>)</span>
+<span id="cb728-4"><a href="correlation.html#cb728-4" tabindex="-1"></a></span>
+<span id="cb728-5"><a href="correlation.html#cb728-5" tabindex="-1"></a><span class="co"># Calculate both correlations</span></span>
+<span id="cb728-6"><a href="correlation.html#cb728-6" tabindex="-1"></a>pearson_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(training_hours, performance, <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span>)</span>
+<span id="cb728-7"><a href="correlation.html#cb728-7" tabindex="-1"></a>spearman_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(training_hours, performance, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span>
+<span id="cb728-8"><a href="correlation.html#cb728-8" tabindex="-1"></a></span>
+<span id="cb728-9"><a href="correlation.html#cb728-9" tabindex="-1"></a><span class="co"># Plot</span></span>
+<span id="cb728-10"><a href="correlation.html#cb728-10" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(training_hours, performance),</span>
+<span id="cb728-11"><a href="correlation.html#cb728-11" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> training_hours, <span class="at">y =</span> performance)) <span class="sc">+</span></span>
+<span id="cb728-12"><a href="correlation.html#cb728-12" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb728-13"><a href="correlation.html#cb728-13" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb728-14"><a href="correlation.html#cb728-14" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb728-15"><a href="correlation.html#cb728-15" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Training Hours vs. Performance (Diminishing Returns)&quot;</span>,</span>
+<span id="cb728-16"><a href="correlation.html#cb728-16" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;Pearson r =&quot;</span>, <span class="fu">round</span>(pearson_r, <span class="dv">3</span>),</span>
+<span id="cb728-17"><a href="correlation.html#cb728-17" tabindex="-1"></a>                       <span class="st">&quot;| Spearman ρ =&quot;</span>, <span class="fu">round</span>(spearman_r, <span class="dv">3</span>)),</span>
+<span id="cb728-18"><a href="correlation.html#cb728-18" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Training Hours per Week&quot;</span>,</span>
+<span id="cb728-19"><a href="correlation.html#cb728-19" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Performance Score&quot;</span>) <span class="sc">+</span></span>
+<span id="cb728-20"><a href="correlation.html#cb728-20" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-177-1.png" alt="Performance increases more slowly at higher training volumes." width="672" style="display: block; margin: auto;" /></p>
 <p><strong>Interpretation</strong>: Spearman correlation (ρ = 1.00) is higher than Pearson (r = 0.88) because the relationship is perfectly monotonic but not perfectly linear (diminishing returns).</p>
 <hr />
 </div>
@@ -1887,27 +1926,27 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>When you have many variables, create a <strong>correlation matrix</strong> to see all pairwise correlations.</p>
 <div id="creating-correlation-matrices" class="section level3 hasAnchor" number="6.6.1">
 <h3><span class="header-section-number">6.6.1</span> Creating Correlation Matrices<a href="correlation.html#creating-correlation-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb712"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb712-1"><a href="correlation.html#cb712-1" tabindex="-1"></a><span class="co"># Create larger dataset</span></span>
-<span id="cb712-2"><a href="correlation.html#cb712-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb712-3"><a href="correlation.html#cb712-3" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb712-4"><a href="correlation.html#cb712-4" tabindex="-1"></a>  <span class="at">wins =</span> <span class="fu">c</span>(<span class="dv">13</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">18</span>, <span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">21</span>, <span class="dv">22</span>, <span class="dv">23</span>, <span class="dv">23</span>, <span class="dv">28</span>),</span>
-<span id="cb712-5"><a href="correlation.html#cb712-5" tabindex="-1"></a>  <span class="at">expenses =</span> <span class="fu">c</span>(<span class="dv">119</span>, <span class="dv">113</span>, <span class="dv">96</span>, <span class="dv">112</span>, <span class="dv">103</span>, <span class="dv">121</span>, <span class="dv">112</span>, <span class="dv">120</span>, <span class="dv">111</span>, <span class="dv">116</span>, <span class="dv">134</span>, <span class="dv">121</span>),</span>
-<span id="cb712-6"><a href="correlation.html#cb712-6" tabindex="-1"></a>  <span class="at">attendance =</span> <span class="fu">c</span>(<span class="dv">11557</span>, <span class="dv">11598</span>, <span class="dv">11023</span>, <span class="dv">11771</span>, <span class="dv">9819</span>, <span class="dv">12147</span>, <span class="dv">10625</span>, <span class="dv">14694</span>, <span class="dv">12272</span>, <span class="dv">13991</span>, <span class="dv">15442</span>, <span class="dv">14502</span>),</span>
-<span id="cb712-7"><a href="correlation.html#cb712-7" tabindex="-1"></a>  <span class="at">points_per_game =</span> <span class="fu">c</span>(<span class="dv">73</span>, <span class="dv">76</span>, <span class="dv">79</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">80</span>, <span class="dv">79</span>, <span class="dv">82</span>, <span class="dv">85</span>, <span class="dv">87</span>, <span class="dv">88</span>, <span class="dv">91</span>),</span>
-<span id="cb712-8"><a href="correlation.html#cb712-8" tabindex="-1"></a>  <span class="at">defense_rating =</span> <span class="fu">c</span>(<span class="dv">105</span>, <span class="dv">102</span>, <span class="dv">103</span>, <span class="dv">99</span>, <span class="dv">98</span>, <span class="dv">103</span>, <span class="dv">96</span>, <span class="dv">99</span>, <span class="dv">94</span>, <span class="dv">99</span>, <span class="dv">96</span>, <span class="dv">93</span>)</span>
-<span id="cb712-9"><a href="correlation.html#cb712-9" tabindex="-1"></a>)</span>
-<span id="cb712-10"><a href="correlation.html#cb712-10" tabindex="-1"></a></span>
-<span id="cb712-11"><a href="correlation.html#cb712-11" tabindex="-1"></a><span class="co"># Calculate correlation matrix</span></span>
-<span id="cb712-12"><a href="correlation.html#cb712-12" tabindex="-1"></a>cor_matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(team_stats)</span>
-<span id="cb712-13"><a href="correlation.html#cb712-13" tabindex="-1"></a>cor_matrix</span></code></pre></div>
+<div class="sourceCode" id="cb729"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb729-1"><a href="correlation.html#cb729-1" tabindex="-1"></a><span class="co"># Create larger dataset</span></span>
+<span id="cb729-2"><a href="correlation.html#cb729-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb729-3"><a href="correlation.html#cb729-3" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb729-4"><a href="correlation.html#cb729-4" tabindex="-1"></a>  <span class="at">wins =</span> <span class="fu">c</span>(<span class="dv">13</span>, <span class="dv">13</span>, <span class="dv">12</span>, <span class="dv">18</span>, <span class="dv">18</span>, <span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">21</span>, <span class="dv">22</span>, <span class="dv">23</span>, <span class="dv">23</span>, <span class="dv">28</span>),</span>
+<span id="cb729-5"><a href="correlation.html#cb729-5" tabindex="-1"></a>  <span class="at">expenses =</span> <span class="fu">c</span>(<span class="dv">119</span>, <span class="dv">113</span>, <span class="dv">96</span>, <span class="dv">112</span>, <span class="dv">103</span>, <span class="dv">121</span>, <span class="dv">112</span>, <span class="dv">120</span>, <span class="dv">111</span>, <span class="dv">116</span>, <span class="dv">134</span>, <span class="dv">121</span>),</span>
+<span id="cb729-6"><a href="correlation.html#cb729-6" tabindex="-1"></a>  <span class="at">attendance =</span> <span class="fu">c</span>(<span class="dv">11557</span>, <span class="dv">11598</span>, <span class="dv">11023</span>, <span class="dv">11771</span>, <span class="dv">9819</span>, <span class="dv">12147</span>, <span class="dv">10625</span>, <span class="dv">14694</span>, <span class="dv">12272</span>, <span class="dv">13991</span>, <span class="dv">15442</span>, <span class="dv">14502</span>),</span>
+<span id="cb729-7"><a href="correlation.html#cb729-7" tabindex="-1"></a>  <span class="at">points_per_game =</span> <span class="fu">c</span>(<span class="dv">73</span>, <span class="dv">76</span>, <span class="dv">79</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">80</span>, <span class="dv">79</span>, <span class="dv">82</span>, <span class="dv">85</span>, <span class="dv">87</span>, <span class="dv">88</span>, <span class="dv">91</span>),</span>
+<span id="cb729-8"><a href="correlation.html#cb729-8" tabindex="-1"></a>  <span class="at">defense_rating =</span> <span class="fu">c</span>(<span class="dv">105</span>, <span class="dv">102</span>, <span class="dv">103</span>, <span class="dv">99</span>, <span class="dv">98</span>, <span class="dv">103</span>, <span class="dv">96</span>, <span class="dv">99</span>, <span class="dv">94</span>, <span class="dv">99</span>, <span class="dv">96</span>, <span class="dv">93</span>)</span>
+<span id="cb729-9"><a href="correlation.html#cb729-9" tabindex="-1"></a>)</span>
+<span id="cb729-10"><a href="correlation.html#cb729-10" tabindex="-1"></a></span>
+<span id="cb729-11"><a href="correlation.html#cb729-11" tabindex="-1"></a><span class="co"># Calculate correlation matrix</span></span>
+<span id="cb729-12"><a href="correlation.html#cb729-12" tabindex="-1"></a>cor_matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(team_stats)</span>
+<span id="cb729-13"><a href="correlation.html#cb729-13" tabindex="-1"></a>cor_matrix</span></code></pre></div>
 <pre><code>##                       wins   expenses attendance points_per_game defense_rating
 ## wins             1.0000000  0.5091034  0.7088318       0.9097885     -0.8378831
 ## expenses         0.5091034  1.0000000  0.7694314       0.4226149     -0.2156264
 ## attendance       0.7088318  0.7694314  1.0000000       0.7428427     -0.3661421
 ## points_per_game  0.9097885  0.4226149  0.7428427       1.0000000     -0.7497973
 ## defense_rating  -0.8378831 -0.2156264 -0.3661421      -0.7497973      1.0000000</code></pre>
-<div class="sourceCode" id="cb714"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb714-1"><a href="correlation.html#cb714-1" tabindex="-1"></a><span class="co"># Round for readability</span></span>
-<span id="cb714-2"><a href="correlation.html#cb714-2" tabindex="-1"></a><span class="fu">round</span>(cor_matrix, <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb731"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb731-1"><a href="correlation.html#cb731-1" tabindex="-1"></a><span class="co"># Round for readability</span></span>
+<span id="cb731-2"><a href="correlation.html#cb731-2" tabindex="-1"></a><span class="fu">round</span>(cor_matrix, <span class="dv">2</span>)</span></code></pre></div>
 <pre><code>##                  wins expenses attendance points_per_game defense_rating
 ## wins             1.00     0.51       0.71            0.91          -0.84
 ## expenses         0.51     1.00       0.77            0.42          -0.22
@@ -1917,82 +1956,84 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="visualizing-correlation-matrices" class="section level3 hasAnchor" number="6.6.2">
 <h3><span class="header-section-number">6.6.2</span> Visualizing Correlation Matrices<a href="correlation.html#visualizing-correlation-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb716"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb716-1"><a href="correlation.html#cb716-1" tabindex="-1"></a><span class="co"># Using corrplot package</span></span>
-<span id="cb716-2"><a href="correlation.html#cb716-2" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
-<span id="cb716-3"><a href="correlation.html#cb716-3" tabindex="-1"></a></span>
-<span id="cb716-4"><a href="correlation.html#cb716-4" tabindex="-1"></a><span class="co"># Method 1: Circle plot</span></span>
-<span id="cb716-5"><a href="correlation.html#cb716-5" tabindex="-1"></a><span class="fu">corrplot</span>(cor_matrix,</span>
-<span id="cb716-6"><a href="correlation.html#cb716-6" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">&quot;circle&quot;</span>,</span>
-<span id="cb716-7"><a href="correlation.html#cb716-7" tabindex="-1"></a>         <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
-<span id="cb716-8"><a href="correlation.html#cb716-8" tabindex="-1"></a>         <span class="at">tl.col =</span> <span class="st">&quot;black&quot;</span>,</span>
-<span id="cb716-9"><a href="correlation.html#cb716-9" tabindex="-1"></a>         <span class="at">tl.srt =</span> <span class="dv">45</span>,</span>
-<span id="cb716-10"><a href="correlation.html#cb716-10" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>,</span>
-<span id="cb716-11"><a href="correlation.html#cb716-11" tabindex="-1"></a>         <span class="at">number.cex =</span> <span class="fl">0.7</span>,</span>
-<span id="cb716-12"><a href="correlation.html#cb716-12" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">&quot;Team Statistics Correlation Matrix&quot;</span>,</span>
-<span id="cb716-13"><a href="correlation.html#cb716-13" tabindex="-1"></a>         <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>))</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-180-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb717"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb717-1"><a href="correlation.html#cb717-1" tabindex="-1"></a><span class="co"># Method 2: Color plot with values</span></span>
-<span id="cb717-2"><a href="correlation.html#cb717-2" tabindex="-1"></a><span class="fu">corrplot</span>(cor_matrix,</span>
-<span id="cb717-3"><a href="correlation.html#cb717-3" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">&quot;color&quot;</span>,</span>
-<span id="cb717-4"><a href="correlation.html#cb717-4" tabindex="-1"></a>         <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
-<span id="cb717-5"><a href="correlation.html#cb717-5" tabindex="-1"></a>         <span class="at">order =</span> <span class="st">&quot;hclust&quot;</span>,</span>
-<span id="cb717-6"><a href="correlation.html#cb717-6" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">&quot;white&quot;</span>,</span>
-<span id="cb717-7"><a href="correlation.html#cb717-7" tabindex="-1"></a>         <span class="at">tl.col =</span> <span class="st">&quot;black&quot;</span>,</span>
-<span id="cb717-8"><a href="correlation.html#cb717-8" tabindex="-1"></a>         <span class="at">tl.srt =</span> <span class="dv">45</span>,</span>
-<span id="cb717-9"><a href="correlation.html#cb717-9" tabindex="-1"></a>         <span class="at">number.cex =</span> <span class="fl">0.8</span>,</span>
-<span id="cb717-10"><a href="correlation.html#cb717-10" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">&quot;Correlation Matrix (Hierarchical Clustering)&quot;</span>,</span>
-<span id="cb717-11"><a href="correlation.html#cb717-11" tabindex="-1"></a>         <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">0</span>))</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-180-2.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb733"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb733-1"><a href="correlation.html#cb733-1" tabindex="-1"></a><span class="co"># Using corrplot package</span></span>
+<span id="cb733-2"><a href="correlation.html#cb733-2" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb733-3"><a href="correlation.html#cb733-3" tabindex="-1"></a></span>
+<span id="cb733-4"><a href="correlation.html#cb733-4" tabindex="-1"></a><span class="co"># Method 1: Circle plot</span></span>
+<span id="cb733-5"><a href="correlation.html#cb733-5" tabindex="-1"></a><span class="fu">corrplot</span>(cor_matrix,</span>
+<span id="cb733-6"><a href="correlation.html#cb733-6" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">&quot;circle&quot;</span>,</span>
+<span id="cb733-7"><a href="correlation.html#cb733-7" tabindex="-1"></a>         <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
+<span id="cb733-8"><a href="correlation.html#cb733-8" tabindex="-1"></a>         <span class="at">tl.col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb733-9"><a href="correlation.html#cb733-9" tabindex="-1"></a>         <span class="at">tl.srt =</span> <span class="dv">45</span>,</span>
+<span id="cb733-10"><a href="correlation.html#cb733-10" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb733-11"><a href="correlation.html#cb733-11" tabindex="-1"></a>         <span class="at">number.cex =</span> <span class="fl">0.7</span>,</span>
+<span id="cb733-12"><a href="correlation.html#cb733-12" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">&quot;Team Statistics Correlation Matrix&quot;</span>,</span>
+<span id="cb733-13"><a href="correlation.html#cb733-13" tabindex="-1"></a>         <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>))</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-179-1.png" alt="Colors show the direction and strength of team statistic correlations." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb734"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb734-1"><a href="correlation.html#cb734-1" tabindex="-1"></a><span class="co"># Method 2: Color plot with values</span></span>
+<span id="cb734-2"><a href="correlation.html#cb734-2" tabindex="-1"></a><span class="fu">corrplot</span>(cor_matrix,</span>
+<span id="cb734-3"><a href="correlation.html#cb734-3" tabindex="-1"></a>         <span class="at">method =</span> <span class="st">&quot;color&quot;</span>,</span>
+<span id="cb734-4"><a href="correlation.html#cb734-4" tabindex="-1"></a>         <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
+<span id="cb734-5"><a href="correlation.html#cb734-5" tabindex="-1"></a>         <span class="at">order =</span> <span class="st">&quot;hclust&quot;</span>,</span>
+<span id="cb734-6"><a href="correlation.html#cb734-6" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb734-7"><a href="correlation.html#cb734-7" tabindex="-1"></a>         <span class="at">tl.col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb734-8"><a href="correlation.html#cb734-8" tabindex="-1"></a>         <span class="at">tl.srt =</span> <span class="dv">45</span>,</span>
+<span id="cb734-9"><a href="correlation.html#cb734-9" tabindex="-1"></a>         <span class="at">number.cex =</span> <span class="fl">0.8</span>,</span>
+<span id="cb734-10"><a href="correlation.html#cb734-10" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">&quot;Correlation Matrix (Hierarchical Clustering)&quot;</span>,</span>
+<span id="cb734-11"><a href="correlation.html#cb734-11" tabindex="-1"></a>         <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">0</span>))</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-179-2.png" alt="Reordering the matrix groups similarly correlated variables." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="using-ggplot2-for-correlation-heatmaps" class="section level3 hasAnchor" number="6.6.3">
 <h3><span class="header-section-number">6.6.3</span> Using ggplot2 for Correlation Heatmaps<a href="correlation.html#using-ggplot2-for-correlation-heatmaps" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb718"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb718-1"><a href="correlation.html#cb718-1" tabindex="-1"></a><span class="co"># Reshape correlation matrix for ggplot2</span></span>
-<span id="cb718-2"><a href="correlation.html#cb718-2" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
-<span id="cb718-3"><a href="correlation.html#cb718-3" tabindex="-1"></a>cor_melted <span class="ot">&lt;-</span> <span class="fu">melt</span>(cor_matrix)</span>
-<span id="cb718-4"><a href="correlation.html#cb718-4" tabindex="-1"></a></span>
-<span id="cb718-5"><a href="correlation.html#cb718-5" tabindex="-1"></a><span class="co"># Create heatmap</span></span>
-<span id="cb718-6"><a href="correlation.html#cb718-6" tabindex="-1"></a><span class="fu">ggplot</span>(cor_melted, <span class="fu">aes</span>(<span class="at">x =</span> Var1, <span class="at">y =</span> Var2, <span class="at">fill =</span> value)) <span class="sc">+</span></span>
-<span id="cb718-7"><a href="correlation.html#cb718-7" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
-<span id="cb718-8"><a href="correlation.html#cb718-8" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">high =</span> <span class="st">&quot;red&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>,</span>
-<span id="cb718-9"><a href="correlation.html#cb718-9" tabindex="-1"></a>                       <span class="at">midpoint =</span> <span class="dv">0</span>, <span class="at">limit =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
-<span id="cb718-10"><a href="correlation.html#cb718-10" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">&quot;Correlation&quot;</span>) <span class="sc">+</span></span>
-<span id="cb718-11"><a href="correlation.html#cb718-11" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">round</span>(value, <span class="dv">2</span>)), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb718-12"><a href="correlation.html#cb718-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb718-13"><a href="correlation.html#cb718-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb718-14"><a href="correlation.html#cb718-14" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Team Statistics Correlation Heatmap&quot;</span>,</span>
-<span id="cb718-15"><a href="correlation.html#cb718-15" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;&quot;</span>, <span class="at">y =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-181-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb735"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb735-1"><a href="correlation.html#cb735-1" tabindex="-1"></a><span class="co"># Reshape correlation matrix for ggplot2</span></span>
+<span id="cb735-2"><a href="correlation.html#cb735-2" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
+<span id="cb735-3"><a href="correlation.html#cb735-3" tabindex="-1"></a>cor_melted <span class="ot">&lt;-</span> <span class="fu">melt</span>(cor_matrix)</span>
+<span id="cb735-4"><a href="correlation.html#cb735-4" tabindex="-1"></a></span>
+<span id="cb735-5"><a href="correlation.html#cb735-5" tabindex="-1"></a><span class="co"># Create heatmap</span></span>
+<span id="cb735-6"><a href="correlation.html#cb735-6" tabindex="-1"></a><span class="fu">ggplot</span>(cor_melted, <span class="fu">aes</span>(<span class="at">x =</span> Var1, <span class="at">y =</span> Var2, <span class="at">fill =</span> value)) <span class="sc">+</span></span>
+<span id="cb735-7"><a href="correlation.html#cb735-7" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb735-8"><a href="correlation.html#cb735-8" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">high =</span> <span class="st">&quot;red&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb735-9"><a href="correlation.html#cb735-9" tabindex="-1"></a>                       <span class="at">midpoint =</span> <span class="dv">0</span>, <span class="at">limit =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb735-10"><a href="correlation.html#cb735-10" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">&quot;Correlation&quot;</span>) <span class="sc">+</span></span>
+<span id="cb735-11"><a href="correlation.html#cb735-11" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">round</span>(value, <span class="dv">2</span>)), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb735-12"><a href="correlation.html#cb735-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb735-13"><a href="correlation.html#cb735-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb735-14"><a href="correlation.html#cb735-14" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Team Statistics Correlation Heatmap&quot;</span>,</span>
+<span id="cb735-15"><a href="correlation.html#cb735-15" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;&quot;</span>, <span class="at">y =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-180-1.png" alt="Tiles show the signed correlations for team metrics." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="interpreting-correlation-matrices" class="section level3 hasAnchor" number="6.6.4">
 <h3><span class="header-section-number">6.6.4</span> Interpreting Correlation Matrices<a href="correlation.html#interpreting-correlation-matrices" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>From our matrix, we can see a realistic mix of strengths:
-- <strong>Very strong positive</strong>: Wins &amp; Points per game (r = 0.91) - scoring drives winning
-- <strong>Strong negative</strong>: Defense rating &amp; Wins (r = -0.84) - lower defensive rating is better!
-- <strong>Moderate–strong positive</strong>: Attendance &amp; Wins (r = 0.71) - fans turn out for winners
-- <strong>Moderate positive</strong>: Expenses &amp; Wins (r = 0.51) - spending helps, but isn’t everything</p>
+<p>From our matrix, we can see a realistic mix of strengths:</p>
+<ul>
+<li>Wins and scoring have a strong positive association (r = 0.91).</li>
+<li><strong>Strong negative</strong>: Defense rating &amp; Wins (r = -0.84) - lower defensive rating is better!</li>
+<li><strong>Moderate–strong positive</strong>: Attendance &amp; Wins (r = 0.71) - fans turn out for winners</li>
+<li>Team expenses and wins have a moderate positive association (r = 0.51).</li>
+</ul>
 <hr />
 </div>
 </div>
 <div id="testing-multiple-correlations" class="section level2 hasAnchor" number="6.7">
 <h2><span class="header-section-number">6.7</span> Testing Multiple Correlations<a href="correlation.html#testing-multiple-correlations" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>When testing many correlations, adjust for multiple comparisons:</p>
-<div class="sourceCode" id="cb719"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb719-1"><a href="correlation.html#cb719-1" tabindex="-1"></a><span class="co"># Test all pairwise correlations</span></span>
-<span id="cb719-2"><a href="correlation.html#cb719-2" tabindex="-1"></a><span class="co"># install.packages(&quot;Hmisc&quot;)  # Run once if needed</span></span>
-<span id="cb719-3"><a href="correlation.html#cb719-3" tabindex="-1"></a><span class="fu">library</span>(Hmisc)</span>
-<span id="cb719-4"><a href="correlation.html#cb719-4" tabindex="-1"></a></span>
-<span id="cb719-5"><a href="correlation.html#cb719-5" tabindex="-1"></a><span class="co"># Calculate correlations with p-values</span></span>
-<span id="cb719-6"><a href="correlation.html#cb719-6" tabindex="-1"></a>cor_results <span class="ot">&lt;-</span> <span class="fu">rcorr</span>(<span class="fu">as.matrix</span>(team_stats))</span>
-<span id="cb719-7"><a href="correlation.html#cb719-7" tabindex="-1"></a></span>
-<span id="cb719-8"><a href="correlation.html#cb719-8" tabindex="-1"></a><span class="co"># Correlation coefficients</span></span>
-<span id="cb719-9"><a href="correlation.html#cb719-9" tabindex="-1"></a>cor_results<span class="sc">$</span>r</span></code></pre></div>
+<div class="sourceCode" id="cb736"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb736-1"><a href="correlation.html#cb736-1" tabindex="-1"></a><span class="co"># Test all pairwise correlations</span></span>
+<span id="cb736-2"><a href="correlation.html#cb736-2" tabindex="-1"></a><span class="co"># install.packages(&quot;Hmisc&quot;)  # Run once if needed</span></span>
+<span id="cb736-3"><a href="correlation.html#cb736-3" tabindex="-1"></a><span class="fu">library</span>(Hmisc)</span>
+<span id="cb736-4"><a href="correlation.html#cb736-4" tabindex="-1"></a></span>
+<span id="cb736-5"><a href="correlation.html#cb736-5" tabindex="-1"></a><span class="co"># Calculate correlations with p-values</span></span>
+<span id="cb736-6"><a href="correlation.html#cb736-6" tabindex="-1"></a>cor_results <span class="ot">&lt;-</span> <span class="fu">rcorr</span>(<span class="fu">as.matrix</span>(team_stats))</span>
+<span id="cb736-7"><a href="correlation.html#cb736-7" tabindex="-1"></a></span>
+<span id="cb736-8"><a href="correlation.html#cb736-8" tabindex="-1"></a><span class="co"># Correlation coefficients</span></span>
+<span id="cb736-9"><a href="correlation.html#cb736-9" tabindex="-1"></a>cor_results<span class="sc">$</span>r</span></code></pre></div>
 <pre><code>##                       wins   expenses attendance points_per_game defense_rating
 ## wins             1.0000000  0.5091034  0.7088318       0.9097885     -0.8378831
 ## expenses         0.5091034  1.0000000  0.7694314       0.4226149     -0.2156264
 ## attendance       0.7088318  0.7694314  1.0000000       0.7428427     -0.3661421
 ## points_per_game  0.9097885  0.4226149  0.7428427       1.0000000     -0.7497973
 ## defense_rating  -0.8378831 -0.2156264 -0.3661421      -0.7497973      1.0000000</code></pre>
-<div class="sourceCode" id="cb721"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb721-1"><a href="correlation.html#cb721-1" tabindex="-1"></a><span class="co"># P-values</span></span>
-<span id="cb721-2"><a href="correlation.html#cb721-2" tabindex="-1"></a>cor_results<span class="sc">$</span>P</span></code></pre></div>
+<div class="sourceCode" id="cb738"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb738-1"><a href="correlation.html#cb738-1" tabindex="-1"></a><span class="co"># P-values</span></span>
+<span id="cb738-2"><a href="correlation.html#cb738-2" tabindex="-1"></a>cor_results<span class="sc">$</span>P</span></code></pre></div>
 <pre><code>##                         wins    expenses  attendance points_per_game
 ## wins                      NA 0.090937220 0.009856818    0.0000403755
 ## expenses        0.0909372195          NA 0.003432753    0.1710983594
@@ -2005,9 +2046,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## attendance        0.2417830652
 ## points_per_game   0.0049828607
 ## defense_rating              NA</code></pre>
-<div class="sourceCode" id="cb723"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb723-1"><a href="correlation.html#cb723-1" tabindex="-1"></a><span class="co"># Extract significant correlations (p &lt; 0.05)</span></span>
-<span id="cb723-2"><a href="correlation.html#cb723-2" tabindex="-1"></a>sig_corr <span class="ot">&lt;-</span> cor_results<span class="sc">$</span>P <span class="sc">&lt;</span> <span class="fl">0.05</span></span>
-<span id="cb723-3"><a href="correlation.html#cb723-3" tabindex="-1"></a>sig_corr</span></code></pre></div>
+<div class="sourceCode" id="cb740"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb740-1"><a href="correlation.html#cb740-1" tabindex="-1"></a><span class="co"># Extract significant correlations (p &lt; 0.05)</span></span>
+<span id="cb740-2"><a href="correlation.html#cb740-2" tabindex="-1"></a>sig_corr <span class="ot">&lt;-</span> cor_results<span class="sc">$</span>P <span class="sc">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb740-3"><a href="correlation.html#cb740-3" tabindex="-1"></a>sig_corr</span></code></pre></div>
 <pre><code>##                  wins expenses attendance points_per_game defense_rating
 ## wins               NA    FALSE       TRUE            TRUE           TRUE
 ## expenses        FALSE       NA       TRUE           FALSE          FALSE
@@ -2017,16 +2058,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="bonferroni-correction" class="section level3 hasAnchor" number="6.7.1">
 <h3><span class="header-section-number">6.7.1</span> Bonferroni Correction<a href="correlation.html#bonferroni-correction" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>When testing multiple correlations, use Bonferroni correction:</p>
-<div class="sourceCode" id="cb725"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb725-1"><a href="correlation.html#cb725-1" tabindex="-1"></a><span class="co"># Number of tests</span></span>
-<span id="cb725-2"><a href="correlation.html#cb725-2" tabindex="-1"></a>n_tests <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">upper.tri</span>(cor_results<span class="sc">$</span>P))</span>
-<span id="cb725-3"><a href="correlation.html#cb725-3" tabindex="-1"></a>n_tests</span></code></pre></div>
+<div class="sourceCode" id="cb742"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb742-1"><a href="correlation.html#cb742-1" tabindex="-1"></a><span class="co"># Number of tests</span></span>
+<span id="cb742-2"><a href="correlation.html#cb742-2" tabindex="-1"></a>n_tests <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">upper.tri</span>(cor_results<span class="sc">$</span>P))</span>
+<span id="cb742-3"><a href="correlation.html#cb742-3" tabindex="-1"></a>n_tests</span></code></pre></div>
 <pre><code>## [1] 10</code></pre>
-<div class="sourceCode" id="cb727"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb727-1"><a href="correlation.html#cb727-1" tabindex="-1"></a><span class="co"># Adjusted alpha level</span></span>
-<span id="cb727-2"><a href="correlation.html#cb727-2" tabindex="-1"></a>alpha_adjusted <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">/</span> n_tests</span>
-<span id="cb727-3"><a href="correlation.html#cb727-3" tabindex="-1"></a>alpha_adjusted</span></code></pre></div>
+<div class="sourceCode" id="cb744"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb744-1"><a href="correlation.html#cb744-1" tabindex="-1"></a><span class="co"># Adjusted alpha level</span></span>
+<span id="cb744-2"><a href="correlation.html#cb744-2" tabindex="-1"></a>alpha_adjusted <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">/</span> n_tests</span>
+<span id="cb744-3"><a href="correlation.html#cb744-3" tabindex="-1"></a>alpha_adjusted</span></code></pre></div>
 <pre><code>## [1] 0.005</code></pre>
-<div class="sourceCode" id="cb729"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb729-1"><a href="correlation.html#cb729-1" tabindex="-1"></a><span class="co"># Compare p-values to adjusted alpha</span></span>
-<span id="cb729-2"><a href="correlation.html#cb729-2" tabindex="-1"></a>cor_results<span class="sc">$</span>P <span class="sc">&lt;</span> alpha_adjusted</span></code></pre></div>
+<div class="sourceCode" id="cb746"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb746-1"><a href="correlation.html#cb746-1" tabindex="-1"></a><span class="co"># Compare p-values to adjusted alpha</span></span>
+<span id="cb746-2"><a href="correlation.html#cb746-2" tabindex="-1"></a>cor_results<span class="sc">$</span>P <span class="sc">&lt;</span> alpha_adjusted</span></code></pre></div>
 <pre><code>##                  wins expenses attendance points_per_game defense_rating
 ## wins               NA    FALSE      FALSE            TRUE           TRUE
 ## expenses        FALSE       NA       TRUE           FALSE          FALSE
@@ -2047,22 +2088,22 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><strong>r = 0.50</strong>: Large effect</li>
 </ul>
 </div>
-<div id="coefficient-of-determination-r²" class="section level3 hasAnchor" number="6.8.2">
-<h3><span class="header-section-number">6.8.2</span> Coefficient of Determination (R²)<a href="#coefficient-of-determination-r%C2%B2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="correlation-r-squared" class="section level3 hasAnchor" number="6.8.2">
+<h3><span class="header-section-number">6.8.2</span> Coefficient of Determination (R²)<a href="correlation.html#correlation-r-squared" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>R²</strong> tells you the proportion of variance in Y explained by X:</p>
-<div class="sourceCode" id="cb731"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb731-1"><a href="correlation.html#cb731-1" tabindex="-1"></a><span class="co"># Correlation between expenses and wins</span></span>
-<span id="cb731-2"><a href="correlation.html#cb731-2" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">cor</span>(team_stats<span class="sc">$</span>expenses, team_stats<span class="sc">$</span>wins)</span>
-<span id="cb731-3"><a href="correlation.html#cb731-3" tabindex="-1"></a>r</span></code></pre></div>
+<div class="sourceCode" id="cb748"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb748-1"><a href="correlation.html#cb748-1" tabindex="-1"></a><span class="co"># Correlation between expenses and wins</span></span>
+<span id="cb748-2"><a href="correlation.html#cb748-2" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">cor</span>(team_stats<span class="sc">$</span>expenses, team_stats<span class="sc">$</span>wins)</span>
+<span id="cb748-3"><a href="correlation.html#cb748-3" tabindex="-1"></a>r</span></code></pre></div>
 <pre><code>## [1] 0.5091034</code></pre>
-<div class="sourceCode" id="cb733"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb733-1"><a href="correlation.html#cb733-1" tabindex="-1"></a><span class="co"># R-squared</span></span>
-<span id="cb733-2"><a href="correlation.html#cb733-2" tabindex="-1"></a>r_squared <span class="ot">&lt;-</span> r<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb733-3"><a href="correlation.html#cb733-3" tabindex="-1"></a>r_squared</span></code></pre></div>
+<div class="sourceCode" id="cb750"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb750-1"><a href="correlation.html#cb750-1" tabindex="-1"></a><span class="co"># R-squared</span></span>
+<span id="cb750-2"><a href="correlation.html#cb750-2" tabindex="-1"></a>r_squared <span class="ot">&lt;-</span> r<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb750-3"><a href="correlation.html#cb750-3" tabindex="-1"></a>r_squared</span></code></pre></div>
 <pre><code>## [1] 0.2591863</code></pre>
-<div class="sourceCode" id="cb735"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb735-1"><a href="correlation.html#cb735-1" tabindex="-1"></a><span class="co"># Percentage of variance explained</span></span>
-<span id="cb735-2"><a href="correlation.html#cb735-2" tabindex="-1"></a>percent_explained <span class="ot">&lt;-</span> r_squared <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb735-3"><a href="correlation.html#cb735-3" tabindex="-1"></a>percent_explained</span></code></pre></div>
+<div class="sourceCode" id="cb752"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb752-1"><a href="correlation.html#cb752-1" tabindex="-1"></a><span class="co"># Percentage of variance explained</span></span>
+<span id="cb752-2"><a href="correlation.html#cb752-2" tabindex="-1"></a>percent_explained <span class="ot">&lt;-</span> r_squared <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb752-3"><a href="correlation.html#cb752-3" tabindex="-1"></a>percent_explained</span></code></pre></div>
 <pre><code>## [1] 25.91863</code></pre>
-<p><strong>Interpretation</strong>: Expenses explain about 26% of the variance in wins (R² = 0.26). Spending is associated with winning, but roughly three-quarters of the variation in wins is explained by other factors.</p>
+<p>The fitted line accounts for about 26% of the sample variation in wins. The residual variation can reflect omitted variables, noise and model limitations. This analysis cannot establish the effect of increasing a budget.</p>
 <hr />
 </div>
 </div>
@@ -2071,35 +2112,35 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="assumption-1-linearity" class="section level3 hasAnchor" number="6.9.1">
 <h3><span class="header-section-number">6.9.1</span> Assumption 1: Linearity<a href="correlation.html#assumption-1-linearity" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The relationship should be linear for Pearson correlation.</p>
-<div class="sourceCode" id="cb737"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb737-1"><a href="correlation.html#cb737-1" tabindex="-1"></a><span class="co"># Check with scatterplot</span></span>
-<span id="cb737-2"><a href="correlation.html#cb737-2" tabindex="-1"></a><span class="fu">ggplot</span>(team_stats, <span class="fu">aes</span>(<span class="at">x =</span> expenses, <span class="at">y =</span> wins)) <span class="sc">+</span></span>
-<span id="cb737-3"><a href="correlation.html#cb737-3" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb737-4"><a href="correlation.html#cb737-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb737-5"><a href="correlation.html#cb737-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb737-6"><a href="correlation.html#cb737-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Checking Linearity: Linear (blue) vs. Loess (red)&quot;</span>,</span>
-<span id="cb737-7"><a href="correlation.html#cb737-7" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Expenses&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Wins&quot;</span>) <span class="sc">+</span></span>
-<span id="cb737-8"><a href="correlation.html#cb737-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-185-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb754"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb754-1"><a href="correlation.html#cb754-1" tabindex="-1"></a><span class="co"># Check with scatterplot</span></span>
+<span id="cb754-2"><a href="correlation.html#cb754-2" tabindex="-1"></a><span class="fu">ggplot</span>(team_stats, <span class="fu">aes</span>(<span class="at">x =</span> expenses, <span class="at">y =</span> wins)) <span class="sc">+</span></span>
+<span id="cb754-3"><a href="correlation.html#cb754-3" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb754-4"><a href="correlation.html#cb754-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb754-5"><a href="correlation.html#cb754-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb754-6"><a href="correlation.html#cb754-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Checking Linearity: Linear (blue) vs. Loess (red)&quot;</span>,</span>
+<span id="cb754-7"><a href="correlation.html#cb754-7" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Expenses&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Wins&quot;</span>) <span class="sc">+</span></span>
+<span id="cb754-8"><a href="correlation.html#cb754-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-184-1.png" alt="The linear fit and local smooth reveal possible curvature." width="672" style="display: block; margin: auto;" /></p>
 <p>If red and blue lines differ substantially, consider Spearman or transformation.</p>
 </div>
 <div id="assumption-2-normality" class="section level3 hasAnchor" number="6.9.2">
 <h3><span class="header-section-number">6.9.2</span> Assumption 2: Normality<a href="correlation.html#assumption-2-normality" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Both variables should be approximately normal for Pearson.</p>
-<div class="sourceCode" id="cb738"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb738-1"><a href="correlation.html#cb738-1" tabindex="-1"></a><span class="co"># Check normality visually</span></span>
-<span id="cb738-2"><a href="correlation.html#cb738-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb738-3"><a href="correlation.html#cb738-3" tabindex="-1"></a><span class="fu">hist</span>(team_stats<span class="sc">$</span>expenses, <span class="at">main =</span> <span class="st">&quot;Expenses Distribution&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Expenses&quot;</span>)</span>
-<span id="cb738-4"><a href="correlation.html#cb738-4" tabindex="-1"></a><span class="fu">hist</span>(team_stats<span class="sc">$</span>wins, <span class="at">main =</span> <span class="st">&quot;Wins Distribution&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Wins&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-186-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb739"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb739-1"><a href="correlation.html#cb739-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb739-2"><a href="correlation.html#cb739-2" tabindex="-1"></a></span>
-<span id="cb739-3"><a href="correlation.html#cb739-3" tabindex="-1"></a><span class="co"># Statistical test</span></span>
-<span id="cb739-4"><a href="correlation.html#cb739-4" tabindex="-1"></a><span class="fu">shapiro.test</span>(team_stats<span class="sc">$</span>expenses)</span></code></pre></div>
+<p>Computing Pearson’s r requires nonconstant numerical variables. The usual exact inference under zero correlation assumes independent pairs from a bivariate normal population. Two marginal histograms alone cannot confirm that.</p>
+<div class="sourceCode" id="cb755"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb755-1"><a href="correlation.html#cb755-1" tabindex="-1"></a><span class="co"># Check normality visually</span></span>
+<span id="cb755-2"><a href="correlation.html#cb755-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb755-3"><a href="correlation.html#cb755-3" tabindex="-1"></a><span class="fu">hist</span>(team_stats<span class="sc">$</span>expenses, <span class="at">main =</span> <span class="st">&quot;Expenses Distribution&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Expenses&quot;</span>)</span>
+<span id="cb755-4"><a href="correlation.html#cb755-4" tabindex="-1"></a><span class="fu">hist</span>(team_stats<span class="sc">$</span>wins, <span class="at">main =</span> <span class="st">&quot;Wins Distribution&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Wins&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-185-1.png" alt="Distributions of team expenses and wins." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb756"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb756-1"><a href="correlation.html#cb756-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb756-2"><a href="correlation.html#cb756-2" tabindex="-1"></a></span>
+<span id="cb756-3"><a href="correlation.html#cb756-3" tabindex="-1"></a><span class="co"># Statistical test</span></span>
+<span id="cb756-4"><a href="correlation.html#cb756-4" tabindex="-1"></a><span class="fu">shapiro.test</span>(team_stats<span class="sc">$</span>expenses)</span></code></pre></div>
 <pre><code>## 
 ##  Shapiro-Wilk normality test
 ## 
 ## data:  team_stats$expenses
 ## W = 0.95306, p-value = 0.682</code></pre>
-<div class="sourceCode" id="cb741"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb741-1"><a href="correlation.html#cb741-1" tabindex="-1"></a><span class="fu">shapiro.test</span>(team_stats<span class="sc">$</span>wins)</span></code></pre></div>
+<div class="sourceCode" id="cb758"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb758-1"><a href="correlation.html#cb758-1" tabindex="-1"></a><span class="fu">shapiro.test</span>(team_stats<span class="sc">$</span>wins)</span></code></pre></div>
 <pre><code>## 
 ##  Shapiro-Wilk normality test
 ## 
@@ -2109,24 +2150,32 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="assumption-3-no-major-outliers" class="section level3 hasAnchor" number="6.9.3">
 <h3><span class="header-section-number">6.9.3</span> Assumption 3: No Major Outliers<a href="correlation.html#assumption-3-no-major-outliers" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Outliers can distort correlations.</p>
-<div class="sourceCode" id="cb743"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb743-1"><a href="correlation.html#cb743-1" tabindex="-1"></a><span class="co"># Identify potential outliers</span></span>
-<span id="cb743-2"><a href="correlation.html#cb743-2" tabindex="-1"></a><span class="fu">ggplot</span>(team_stats, <span class="fu">aes</span>(<span class="at">x =</span> expenses, <span class="at">y =</span> wins)) <span class="sc">+</span></span>
-<span id="cb743-3"><a href="correlation.html#cb743-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb743-4"><a href="correlation.html#cb743-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
-<span id="cb743-5"><a href="correlation.html#cb743-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Checking for Outliers&quot;</span>) <span class="sc">+</span></span>
-<span id="cb743-6"><a href="correlation.html#cb743-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-187-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb744"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb744-1"><a href="correlation.html#cb744-1" tabindex="-1"></a><span class="co"># Calculate standardized residuals</span></span>
-<span id="cb744-2"><a href="correlation.html#cb744-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(wins <span class="sc">~</span> expenses, <span class="at">data =</span> team_stats)</span>
-<span id="cb744-3"><a href="correlation.html#cb744-3" tabindex="-1"></a>team_stats<span class="sc">$</span>std_resid <span class="ot">&lt;-</span> <span class="fu">rstandard</span>(model)</span>
-<span id="cb744-4"><a href="correlation.html#cb744-4" tabindex="-1"></a></span>
-<span id="cb744-5"><a href="correlation.html#cb744-5" tabindex="-1"></a><span class="co"># Flag outliers (|z| &gt; 2)</span></span>
-<span id="cb744-6"><a href="correlation.html#cb744-6" tabindex="-1"></a>outliers <span class="ot">&lt;-</span> <span class="fu">abs</span>(team_stats<span class="sc">$</span>std_resid) <span class="sc">&gt;</span> <span class="dv">2</span></span>
-<span id="cb744-7"><a href="correlation.html#cb744-7" tabindex="-1"></a>team_stats[outliers, ]</span></code></pre></div>
+<div class="sourceCode" id="cb760"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb760-1"><a href="correlation.html#cb760-1" tabindex="-1"></a><span class="co"># Identify potential outliers</span></span>
+<span id="cb760-2"><a href="correlation.html#cb760-2" tabindex="-1"></a><span class="fu">ggplot</span>(team_stats, <span class="fu">aes</span>(<span class="at">x =</span> expenses, <span class="at">y =</span> wins)) <span class="sc">+</span></span>
+<span id="cb760-3"><a href="correlation.html#cb760-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb760-4"><a href="correlation.html#cb760-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
+<span id="cb760-5"><a href="correlation.html#cb760-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Checking for Outliers&quot;</span>) <span class="sc">+</span></span>
+<span id="cb760-6"><a href="correlation.html#cb760-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-186-1.png" alt="Scatterplot highlighting observations far from the overall pattern." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb761"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb761-1"><a href="correlation.html#cb761-1" tabindex="-1"></a><span class="co"># Calculate standardized residuals</span></span>
+<span id="cb761-2"><a href="correlation.html#cb761-2" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(wins <span class="sc">~</span> expenses, <span class="at">data =</span> team_stats)</span>
+<span id="cb761-3"><a href="correlation.html#cb761-3" tabindex="-1"></a>team_stats<span class="sc">$</span>std_resid <span class="ot">&lt;-</span> <span class="fu">rstandard</span>(model)</span>
+<span id="cb761-4"><a href="correlation.html#cb761-4" tabindex="-1"></a></span>
+<span id="cb761-5"><a href="correlation.html#cb761-5" tabindex="-1"></a><span class="co"># Flag outliers (|z| &gt; 2)</span></span>
+<span id="cb761-6"><a href="correlation.html#cb761-6" tabindex="-1"></a>outliers <span class="ot">&lt;-</span> <span class="fu">abs</span>(team_stats<span class="sc">$</span>std_resid) <span class="sc">&gt;</span> <span class="dv">2</span></span>
+<span id="cb761-7"><a href="correlation.html#cb761-7" tabindex="-1"></a>team_stats[outliers, ]</span></code></pre></div>
 <pre><code>## [1] wins            expenses        attendance      points_per_game
 ## [5] defense_rating  std_resid      
 ## &lt;0 rows&gt; (or 0-length row.names)</code></pre>
 <hr />
+<p><strong>Restricted range.</strong> Scouts might see a much smaller association after selecting only the most experienced players. Try the same calculation before and after selection.</p>
+<div class="sourceCode" id="cb763"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb763-1"><a href="correlation.html#cb763-1" tabindex="-1"></a>experience <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span></span>
+<span id="cb763-2"><a href="correlation.html#cb763-2" tabindex="-1"></a>minutes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">14</span>, <span class="dv">10</span>, <span class="dv">17</span>, <span class="dv">20</span>, <span class="dv">19</span>, <span class="dv">24</span>, <span class="dv">26</span>, <span class="dv">29</span>, <span class="dv">27</span>, <span class="dv">31</span>, <span class="dv">28</span>)</span>
+<span id="cb763-3"><a href="correlation.html#cb763-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">all_players =</span> <span class="fu">cor</span>(experience, minutes),</span>
+<span id="cb763-4"><a href="correlation.html#cb763-4" tabindex="-1"></a>  <span class="at">veterans =</span> <span class="fu">cor</span>(experience[<span class="dv">9</span><span class="sc">:</span><span class="dv">12</span>], minutes[<span class="dv">9</span><span class="sc">:</span><span class="dv">12</span>]))</span></code></pre></div>
+<pre><code>## all_players    veterans 
+##  0.94818371  0.07559289</code></pre>
+<p>The veterans cover fewer years and only four observations. Neither estimate describes the effect of assigning more minutes.</p>
 </div>
 </div>
 <div id="partial-correlation" class="section level2 hasAnchor" number="6.10">
@@ -2134,16 +2183,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Partial correlation</strong> measures the relationship between X and Y while controlling for a third variable Z.</p>
 <div id="example-controlling-for-expenses" class="section level3 hasAnchor" number="6.10.1">
 <h3><span class="header-section-number">6.10.1</span> Example: Controlling for Expenses<a href="correlation.html#example-controlling-for-expenses" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb746"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb746-1"><a href="correlation.html#cb746-1" tabindex="-1"></a><span class="co"># Install and load package</span></span>
-<span id="cb746-2"><a href="correlation.html#cb746-2" tabindex="-1"></a><span class="co"># install.packages(&quot;ppcor&quot;)</span></span>
-<span id="cb746-3"><a href="correlation.html#cb746-3" tabindex="-1"></a><span class="fu">library</span>(ppcor)</span>
-<span id="cb746-4"><a href="correlation.html#cb746-4" tabindex="-1"></a></span>
-<span id="cb746-5"><a href="correlation.html#cb746-5" tabindex="-1"></a><span class="co"># Partial correlation: attendance &amp; wins, controlling for expenses</span></span>
-<span id="cb746-6"><a href="correlation.html#cb746-6" tabindex="-1"></a><span class="fu">pcor.test</span>(team_stats<span class="sc">$</span>attendance, team_stats<span class="sc">$</span>wins, team_stats<span class="sc">$</span>expenses)</span></code></pre></div>
+<div class="sourceCode" id="cb765"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb765-1"><a href="correlation.html#cb765-1" tabindex="-1"></a><span class="co"># Install and load package</span></span>
+<span id="cb765-2"><a href="correlation.html#cb765-2" tabindex="-1"></a><span class="co"># install.packages(&quot;ppcor&quot;)</span></span>
+<span id="cb765-3"><a href="correlation.html#cb765-3" tabindex="-1"></a><span class="fu">library</span>(ppcor)</span>
+<span id="cb765-4"><a href="correlation.html#cb765-4" tabindex="-1"></a></span>
+<span id="cb765-5"><a href="correlation.html#cb765-5" tabindex="-1"></a><span class="co"># Partial correlation: attendance &amp; wins, controlling for expenses</span></span>
+<span id="cb765-6"><a href="correlation.html#cb765-6" tabindex="-1"></a><span class="fu">pcor.test</span>(team_stats<span class="sc">$</span>attendance, team_stats<span class="sc">$</span>wins, team_stats<span class="sc">$</span>expenses)</span></code></pre></div>
 <pre><code>##    estimate    p.value statistic  n gp  Method
 ## 1 0.5768206 0.06320135  2.118403 12  1 pearson</code></pre>
-<div class="sourceCode" id="cb748"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb748-1"><a href="correlation.html#cb748-1" tabindex="-1"></a><span class="co"># Compare to simple correlation</span></span>
-<span id="cb748-2"><a href="correlation.html#cb748-2" tabindex="-1"></a><span class="fu">cor.test</span>(team_stats<span class="sc">$</span>attendance, team_stats<span class="sc">$</span>wins)</span></code></pre></div>
+<div class="sourceCode" id="cb767"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb767-1"><a href="correlation.html#cb767-1" tabindex="-1"></a><span class="co"># Compare to simple correlation</span></span>
+<span id="cb767-2"><a href="correlation.html#cb767-2" tabindex="-1"></a><span class="fu">cor.test</span>(team_stats<span class="sc">$</span>attendance, team_stats<span class="sc">$</span>wins)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s product-moment correlation
 ## 
@@ -2155,7 +2204,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ##       cor 
 ## 0.7088318</code></pre>
-<p><strong>Interpretation</strong>: After controlling for expenses, the correlation between attendance and wins drops from r = 0.71 to a partial r of about 0.58 (p = 0.06). Part of the raw attendance–wins link reflects the fact that higher-spending teams tend to both draw crowds and win—but even after accounting for spending, a moderate direct association remains.</p>
+<p>After linear adjustment for expenses, the sample correlation drops from 0.71 to 0.58 (p = 0.063). The evidence is inconclusive at 5%. Other sources of confounding may remain.</p>
 <hr />
 </div>
 </div>
@@ -2197,25 +2246,25 @@ Should I use Pearson or Spearman correlation? Why?</code></pre>
 <div id="exercise-1-basic-correlation" class="section level3 hasAnchor" number="6.12.1">
 <h3><span class="header-section-number">6.12.1</span> Exercise 1: Basic Correlation<a href="correlation.html#exercise-1-basic-correlation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Calculate and interpret the correlation between player height and points scored.</p>
-<div class="sourceCode" id="cb753"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb753-1"><a href="correlation.html#cb753-1" tabindex="-1"></a><span class="co"># Player data</span></span>
-<span id="cb753-2"><a href="correlation.html#cb753-2" tabindex="-1"></a>height_inches <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">78</span>, <span class="dv">74</span>, <span class="dv">80</span>, <span class="dv">76</span>, <span class="dv">82</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">73</span>)</span>
-<span id="cb753-3"><a href="correlation.html#cb753-3" tabindex="-1"></a>points_scored <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">15.2</span>, <span class="fl">18.5</span>, <span class="fl">22.1</span>, <span class="fl">16.8</span>, <span class="fl">24.5</span>, <span class="fl">19.2</span>, <span class="fl">26.3</span>, <span class="fl">20.1</span>, <span class="fl">23.4</span>, <span class="fl">17.0</span>)</span>
-<span id="cb753-4"><a href="correlation.html#cb753-4" tabindex="-1"></a></span>
-<span id="cb753-5"><a href="correlation.html#cb753-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
-<span id="cb753-6"><a href="correlation.html#cb753-6" tabindex="-1"></a><span class="co"># 1. Calculate Pearson correlation</span></span>
-<span id="cb753-7"><a href="correlation.html#cb753-7" tabindex="-1"></a><span class="co"># 2. Test if it&#39;s statistically significant</span></span>
-<span id="cb753-8"><a href="correlation.html#cb753-8" tabindex="-1"></a><span class="co"># 3. Create a scatterplot with regression line</span></span>
-<span id="cb753-9"><a href="correlation.html#cb753-9" tabindex="-1"></a><span class="co"># 4. Calculate and interpret R²</span></span>
-<span id="cb753-10"><a href="correlation.html#cb753-10" tabindex="-1"></a><span class="co"># 5. Write a 2-sentence interpretation</span></span></code></pre></div>
+<div class="sourceCode" id="cb772"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb772-1"><a href="correlation.html#cb772-1" tabindex="-1"></a><span class="co"># Player data</span></span>
+<span id="cb772-2"><a href="correlation.html#cb772-2" tabindex="-1"></a>height_inches <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">78</span>, <span class="dv">74</span>, <span class="dv">80</span>, <span class="dv">76</span>, <span class="dv">82</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">73</span>)</span>
+<span id="cb772-3"><a href="correlation.html#cb772-3" tabindex="-1"></a>points_scored <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">15.2</span>, <span class="fl">18.5</span>, <span class="fl">22.1</span>, <span class="fl">16.8</span>, <span class="fl">24.5</span>, <span class="fl">19.2</span>, <span class="fl">26.3</span>, <span class="fl">20.1</span>, <span class="fl">23.4</span>, <span class="fl">17.0</span>)</span>
+<span id="cb772-4"><a href="correlation.html#cb772-4" tabindex="-1"></a></span>
+<span id="cb772-5"><a href="correlation.html#cb772-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
+<span id="cb772-6"><a href="correlation.html#cb772-6" tabindex="-1"></a><span class="co"># 1. Calculate Pearson correlation</span></span>
+<span id="cb772-7"><a href="correlation.html#cb772-7" tabindex="-1"></a><span class="co"># 2. Test if it&#39;s statistically significant</span></span>
+<span id="cb772-8"><a href="correlation.html#cb772-8" tabindex="-1"></a><span class="co"># 3. Create a scatterplot with regression line</span></span>
+<span id="cb772-9"><a href="correlation.html#cb772-9" tabindex="-1"></a><span class="co"># 4. Calculate and interpret R²</span></span>
+<span id="cb772-10"><a href="correlation.html#cb772-10" tabindex="-1"></a><span class="co"># 5. Write a 2-sentence interpretation</span></span></code></pre></div>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
-<div class="sourceCode" id="cb754"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb754-1"><a href="correlation.html#cb754-1" tabindex="-1"></a><span class="co"># 1. Pearson correlation</span></span>
-<span id="cb754-2"><a href="correlation.html#cb754-2" tabindex="-1"></a><span class="fu">cor</span>(height_inches, points_scored)</span></code></pre></div>
+<div class="sourceCode" id="cb773"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb773-1"><a href="correlation.html#cb773-1" tabindex="-1"></a><span class="co"># 1. Pearson correlation</span></span>
+<span id="cb773-2"><a href="correlation.html#cb773-2" tabindex="-1"></a><span class="fu">cor</span>(height_inches, points_scored)</span></code></pre></div>
 <pre><code>## [1] 0.9922534</code></pre>
-<div class="sourceCode" id="cb756"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb756-1"><a href="correlation.html#cb756-1" tabindex="-1"></a><span class="co"># 2. Statistical test</span></span>
-<span id="cb756-2"><a href="correlation.html#cb756-2" tabindex="-1"></a><span class="fu">cor.test</span>(height_inches, points_scored)</span></code></pre></div>
+<div class="sourceCode" id="cb775"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb775-1"><a href="correlation.html#cb775-1" tabindex="-1"></a><span class="co"># 2. Statistical test</span></span>
+<span id="cb775-2"><a href="correlation.html#cb775-2" tabindex="-1"></a><span class="fu">cor.test</span>(height_inches, points_scored)</span></code></pre></div>
 <pre><code>## 
 ##  Pearson&#39;s product-moment correlation
 ## 
@@ -2227,164 +2276,169 @@ Should I use Pearson or Spearman correlation? Why?</code></pre>
 ## sample estimates:
 ##       cor 
 ## 0.9922534</code></pre>
-<div class="sourceCode" id="cb758"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb758-1"><a href="correlation.html#cb758-1" tabindex="-1"></a><span class="co"># 3. Scatterplot</span></span>
-<span id="cb758-2"><a href="correlation.html#cb758-2" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(height_inches, points_scored),</span>
-<span id="cb758-3"><a href="correlation.html#cb758-3" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> height_inches, <span class="at">y =</span> points_scored)) <span class="sc">+</span></span>
-<span id="cb758-4"><a href="correlation.html#cb758-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">&quot;darkgreen&quot;</span>) <span class="sc">+</span></span>
-<span id="cb758-5"><a href="correlation.html#cb758-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb758-6"><a href="correlation.html#cb758-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Player Height vs. Points Scored&quot;</span>,</span>
-<span id="cb758-7"><a href="correlation.html#cb758-7" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;r =&quot;</span>, <span class="fu">round</span>(<span class="fu">cor</span>(height_inches, points_scored), <span class="dv">3</span>)),</span>
-<span id="cb758-8"><a href="correlation.html#cb758-8" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Height (inches)&quot;</span>,</span>
-<span id="cb758-9"><a href="correlation.html#cb758-9" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Points per Game&quot;</span>) <span class="sc">+</span></span>
-<span id="cb758-10"><a href="correlation.html#cb758-10" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-190-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb759"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb759-1"><a href="correlation.html#cb759-1" tabindex="-1"></a><span class="co"># 4. R-squared</span></span>
-<span id="cb759-2"><a href="correlation.html#cb759-2" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">cor</span>(height_inches, points_scored)</span>
-<span id="cb759-3"><a href="correlation.html#cb759-3" tabindex="-1"></a>r_squared <span class="ot">&lt;-</span> r<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb759-4"><a href="correlation.html#cb759-4" tabindex="-1"></a>r_squared</span></code></pre></div>
+<div class="sourceCode" id="cb777"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb777-1"><a href="correlation.html#cb777-1" tabindex="-1"></a><span class="co"># 3. Scatterplot</span></span>
+<span id="cb777-2"><a href="correlation.html#cb777-2" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(height_inches, points_scored),</span>
+<span id="cb777-3"><a href="correlation.html#cb777-3" tabindex="-1"></a>       <span class="fu">aes</span>(<span class="at">x =</span> height_inches, <span class="at">y =</span> points_scored)) <span class="sc">+</span></span>
+<span id="cb777-4"><a href="correlation.html#cb777-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">&quot;darkgreen&quot;</span>) <span class="sc">+</span></span>
+<span id="cb777-5"><a href="correlation.html#cb777-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb777-6"><a href="correlation.html#cb777-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Player Height vs. Points Scored&quot;</span>,</span>
+<span id="cb777-7"><a href="correlation.html#cb777-7" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;r =&quot;</span>, <span class="fu">round</span>(<span class="fu">cor</span>(height_inches, points_scored), <span class="dv">3</span>)),</span>
+<span id="cb777-8"><a href="correlation.html#cb777-8" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Height (inches)&quot;</span>,</span>
+<span id="cb777-9"><a href="correlation.html#cb777-9" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Points per Game&quot;</span>) <span class="sc">+</span></span>
+<span id="cb777-10"><a href="correlation.html#cb777-10" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-189-1.png" alt="Points plotted against player height." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb778"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb778-1"><a href="correlation.html#cb778-1" tabindex="-1"></a><span class="co"># 4. R-squared</span></span>
+<span id="cb778-2"><a href="correlation.html#cb778-2" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">cor</span>(height_inches, points_scored)</span>
+<span id="cb778-3"><a href="correlation.html#cb778-3" tabindex="-1"></a>r_squared <span class="ot">&lt;-</span> r<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb778-4"><a href="correlation.html#cb778-4" tabindex="-1"></a>r_squared</span></code></pre></div>
 <pre><code>## [1] 0.9845667</code></pre>
-<div class="sourceCode" id="cb761"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb761-1"><a href="correlation.html#cb761-1" tabindex="-1"></a><span class="co"># 5. Interpretation:</span></span>
-<span id="cb761-2"><a href="correlation.html#cb761-2" tabindex="-1"></a><span class="co"># There is a very strong positive correlation between player height</span></span>
-<span id="cb761-3"><a href="correlation.html#cb761-3" tabindex="-1"></a><span class="co"># and points scored (r = 0.98, p &lt; 0.001). Height explains 96% of</span></span>
-<span id="cb761-4"><a href="correlation.html#cb761-4" tabindex="-1"></a><span class="co"># the variance in scoring (R² = 0.96).</span></span></code></pre></div>
+<div class="sourceCode" id="cb780"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb780-1"><a href="correlation.html#cb780-1" tabindex="-1"></a><span class="co"># 5. Interpretation:</span></span>
+<span id="cb780-2"><a href="correlation.html#cb780-2" tabindex="-1"></a><span class="co"># r = 0.992 and R² = 0.985. The fitted line accounts for about 98.5% of sample variation.</span></span></code></pre></div>
 </details>
 </div>
 <div id="exercise-2-pearson-vs.-spearman" class="section level3 hasAnchor" number="6.12.2">
 <h3><span class="header-section-number">6.12.2</span> Exercise 2: Pearson vs. Spearman<a href="correlation.html#exercise-2-pearson-vs.-spearman" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Compare Pearson and Spearman correlations for curved data.</p>
-<div class="sourceCode" id="cb762"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb762-1"><a href="correlation.html#cb762-1" tabindex="-1"></a><span class="co"># Career length vs. injury count (non-linear relationship)</span></span>
-<span id="cb762-2"><a href="correlation.html#cb762-2" tabindex="-1"></a>career_years <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>)</span>
-<span id="cb762-3"><a href="correlation.html#cb762-3" tabindex="-1"></a>injuries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">13</span>, <span class="dv">17</span>, <span class="dv">22</span>, <span class="dv">28</span>)  <span class="co"># Accelerating</span></span>
-<span id="cb762-4"><a href="correlation.html#cb762-4" tabindex="-1"></a></span>
-<span id="cb762-5"><a href="correlation.html#cb762-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
-<span id="cb762-6"><a href="correlation.html#cb762-6" tabindex="-1"></a><span class="co"># 1. Calculate both Pearson and Spearman correlations</span></span>
-<span id="cb762-7"><a href="correlation.html#cb762-7" tabindex="-1"></a><span class="co"># 2. Create a scatterplot showing the curved relationship</span></span>
-<span id="cb762-8"><a href="correlation.html#cb762-8" tabindex="-1"></a><span class="co"># 3. Explain which correlation is more appropriate and why</span></span>
-<span id="cb762-9"><a href="correlation.html#cb762-9" tabindex="-1"></a><span class="co"># 4. What does the difference between them tell you?</span></span></code></pre></div>
+<div class="sourceCode" id="cb781"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb781-1"><a href="correlation.html#cb781-1" tabindex="-1"></a><span class="co"># Career length vs. injury count (non-linear relationship)</span></span>
+<span id="cb781-2"><a href="correlation.html#cb781-2" tabindex="-1"></a>career_years <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>, <span class="dv">11</span>, <span class="dv">12</span>)</span>
+<span id="cb781-3"><a href="correlation.html#cb781-3" tabindex="-1"></a>injuries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">13</span>, <span class="dv">17</span>, <span class="dv">22</span>, <span class="dv">28</span>)  <span class="co"># Accelerating</span></span>
+<span id="cb781-4"><a href="correlation.html#cb781-4" tabindex="-1"></a></span>
+<span id="cb781-5"><a href="correlation.html#cb781-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
+<span id="cb781-6"><a href="correlation.html#cb781-6" tabindex="-1"></a><span class="co"># 1. Calculate both Pearson and Spearman correlations</span></span>
+<span id="cb781-7"><a href="correlation.html#cb781-7" tabindex="-1"></a><span class="co"># 2. Create a scatterplot showing the curved relationship</span></span>
+<span id="cb781-8"><a href="correlation.html#cb781-8" tabindex="-1"></a><span class="co"># 3. Explain which correlation is more appropriate and why</span></span>
+<span id="cb781-9"><a href="correlation.html#cb781-9" tabindex="-1"></a><span class="co"># 4. What does the difference between them tell you?</span></span></code></pre></div>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
-<div class="sourceCode" id="cb763"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb763-1"><a href="correlation.html#cb763-1" tabindex="-1"></a><span class="co"># 1. Both correlations</span></span>
-<span id="cb763-2"><a href="correlation.html#cb763-2" tabindex="-1"></a>pearson_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(career_years, injuries, <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span>)</span>
-<span id="cb763-3"><a href="correlation.html#cb763-3" tabindex="-1"></a>spearman_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(career_years, injuries, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span>
-<span id="cb763-4"><a href="correlation.html#cb763-4" tabindex="-1"></a></span>
-<span id="cb763-5"><a href="correlation.html#cb763-5" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Pearson r =&quot;</span>, <span class="fu">round</span>(pearson_r, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb782"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb782-1"><a href="correlation.html#cb782-1" tabindex="-1"></a><span class="co"># 1. Both correlations</span></span>
+<span id="cb782-2"><a href="correlation.html#cb782-2" tabindex="-1"></a>pearson_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(career_years, injuries, <span class="at">method =</span> <span class="st">&quot;pearson&quot;</span>)</span>
+<span id="cb782-3"><a href="correlation.html#cb782-3" tabindex="-1"></a>spearman_r <span class="ot">&lt;-</span> <span class="fu">cor</span>(career_years, injuries, <span class="at">method =</span> <span class="st">&quot;spearman&quot;</span>)</span>
+<span id="cb782-4"><a href="correlation.html#cb782-4" tabindex="-1"></a></span>
+<span id="cb782-5"><a href="correlation.html#cb782-5" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Pearson r =&quot;</span>, <span class="fu">round</span>(pearson_r, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Pearson r = 0.945</code></pre>
-<div class="sourceCode" id="cb765"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb765-1"><a href="correlation.html#cb765-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Spearman ρ =&quot;</span>, <span class="fu">round</span>(spearman_r, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb784"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb784-1"><a href="correlation.html#cb784-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Spearman ρ =&quot;</span>, <span class="fu">round</span>(spearman_r, <span class="dv">3</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Spearman ρ = 0.998</code></pre>
-<div class="sourceCode" id="cb767"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb767-1"><a href="correlation.html#cb767-1" tabindex="-1"></a><span class="co"># 2. Scatterplot</span></span>
-<span id="cb767-2"><a href="correlation.html#cb767-2" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(career_years, injuries), <span class="fu">aes</span>(<span class="at">x =</span> career_years, <span class="at">y =</span> injuries)) <span class="sc">+</span></span>
-<span id="cb767-3"><a href="correlation.html#cb767-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb767-4"><a href="correlation.html#cb767-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
-<span id="cb767-5"><a href="correlation.html#cb767-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb767-6"><a href="correlation.html#cb767-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Career Length vs. Cumulative Injuries&quot;</span>,</span>
-<span id="cb767-7"><a href="correlation.html#cb767-7" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;Pearson =&quot;</span>, <span class="fu">round</span>(pearson_r, <span class="dv">3</span>),</span>
-<span id="cb767-8"><a href="correlation.html#cb767-8" tabindex="-1"></a>                       <span class="st">&quot;| Spearman =&quot;</span>, <span class="fu">round</span>(spearman_r, <span class="dv">3</span>)),</span>
-<span id="cb767-9"><a href="correlation.html#cb767-9" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Years in Career&quot;</span>,</span>
-<span id="cb767-10"><a href="correlation.html#cb767-10" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Total Injuries&quot;</span>) <span class="sc">+</span></span>
-<span id="cb767-11"><a href="correlation.html#cb767-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-192-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb768"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb768-1"><a href="correlation.html#cb768-1" tabindex="-1"></a><span class="co"># 3-4. Explanation:</span></span>
-<span id="cb768-2"><a href="correlation.html#cb768-2" tabindex="-1"></a><span class="co"># Spearman (0.999) is more appropriate than Pearson (0.95) because</span></span>
-<span id="cb768-3"><a href="correlation.html#cb768-3" tabindex="-1"></a><span class="co"># the relationship is strongly monotonic but non-linear (curved).</span></span>
-<span id="cb768-4"><a href="correlation.html#cb768-4" tabindex="-1"></a><span class="co"># The difference suggests an exponential/quadratic relationship</span></span>
-<span id="cb768-5"><a href="correlation.html#cb768-5" tabindex="-1"></a><span class="co"># rather than a simple linear one.</span></span></code></pre></div>
+<div class="sourceCode" id="cb786"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb786-1"><a href="correlation.html#cb786-1" tabindex="-1"></a><span class="co"># 2. Scatterplot</span></span>
+<span id="cb786-2"><a href="correlation.html#cb786-2" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(career_years, injuries), <span class="fu">aes</span>(<span class="at">x =</span> career_years, <span class="at">y =</span> injuries)) <span class="sc">+</span></span>
+<span id="cb786-3"><a href="correlation.html#cb786-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb786-4"><a href="correlation.html#cb786-4" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>) <span class="sc">+</span></span>
+<span id="cb786-5"><a href="correlation.html#cb786-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb786-6"><a href="correlation.html#cb786-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Career Length vs. Cumulative Injuries&quot;</span>,</span>
+<span id="cb786-7"><a href="correlation.html#cb786-7" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">&quot;Pearson =&quot;</span>, <span class="fu">round</span>(pearson_r, <span class="dv">3</span>),</span>
+<span id="cb786-8"><a href="correlation.html#cb786-8" tabindex="-1"></a>                       <span class="st">&quot;| Spearman =&quot;</span>, <span class="fu">round</span>(spearman_r, <span class="dv">3</span>)),</span>
+<span id="cb786-9"><a href="correlation.html#cb786-9" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Years in Career&quot;</span>,</span>
+<span id="cb786-10"><a href="correlation.html#cb786-10" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Total Injuries&quot;</span>) <span class="sc">+</span></span>
+<span id="cb786-11"><a href="correlation.html#cb786-11" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-191-1.png" alt="Career length and cumulative injury count by player." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb787"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb787-1"><a href="correlation.html#cb787-1" tabindex="-1"></a><span class="co"># 3-4. Explanation:</span></span>
+<span id="cb787-2"><a href="correlation.html#cb787-2" tabindex="-1"></a><span class="co"># Spearman (0.998) summarizes the increasing rank pattern.</span></span>
+<span id="cb787-3"><a href="correlation.html#cb787-3" tabindex="-1"></a><span class="co"># Pearson (0.945) describes a linear relationship. Their difference</span></span>
+<span id="cb787-4"><a href="correlation.html#cb787-4" tabindex="-1"></a><span class="co"># cannot identify a specific functional form. Inspect the scatterplot.</span></span></code></pre></div>
 </details>
 </div>
 <div id="exercise-3-correlation-matrix" class="section level3 hasAnchor" number="6.12.3">
 <h3><span class="header-section-number">6.12.3</span> Exercise 3: Correlation Matrix<a href="correlation.html#exercise-3-correlation-matrix" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Create and visualize a correlation matrix for player statistics.</p>
-<div class="sourceCode" id="cb769"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb769-1"><a href="correlation.html#cb769-1" tabindex="-1"></a><span class="co"># Player statistics</span></span>
-<span id="cb769-2"><a href="correlation.html#cb769-2" tabindex="-1"></a>player_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb769-3"><a href="correlation.html#cb769-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">18</span>, <span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">17</span>, <span class="dv">23</span>),</span>
-<span id="cb769-4"><a href="correlation.html#cb769-4" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">9</span>),</span>
-<span id="cb769-5"><a href="correlation.html#cb769-5" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">4</span>),</span>
-<span id="cb769-6"><a href="correlation.html#cb769-6" tabindex="-1"></a>  <span class="at">steals =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>),</span>
-<span id="cb769-7"><a href="correlation.html#cb769-7" tabindex="-1"></a>  <span class="at">minutes =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">32</span>, <span class="dv">38</span>, <span class="dv">28</span>, <span class="dv">34</span>, <span class="dv">36</span>, <span class="dv">30</span>, <span class="dv">33</span>, <span class="dv">29</span>, <span class="dv">37</span>)</span>
-<span id="cb769-8"><a href="correlation.html#cb769-8" tabindex="-1"></a>)</span>
-<span id="cb769-9"><a href="correlation.html#cb769-9" tabindex="-1"></a></span>
-<span id="cb769-10"><a href="correlation.html#cb769-10" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
-<span id="cb769-11"><a href="correlation.html#cb769-11" tabindex="-1"></a><span class="co"># 1. Calculate the correlation matrix</span></span>
-<span id="cb769-12"><a href="correlation.html#cb769-12" tabindex="-1"></a><span class="co"># 2. Create a corrplot visualization</span></span>
-<span id="cb769-13"><a href="correlation.html#cb769-13" tabindex="-1"></a><span class="co"># 3. Create a ggplot2 heatmap</span></span>
-<span id="cb769-14"><a href="correlation.html#cb769-14" tabindex="-1"></a><span class="co"># 4. Identify the strongest and weakest correlations</span></span>
-<span id="cb769-15"><a href="correlation.html#cb769-15" tabindex="-1"></a><span class="co"># 5. Which variables are most related to points scored?</span></span></code></pre></div>
+<div class="sourceCode" id="cb788"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb788-1"><a href="correlation.html#cb788-1" tabindex="-1"></a><span class="co"># Player statistics</span></span>
+<span id="cb788-2"><a href="correlation.html#cb788-2" tabindex="-1"></a>player_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb788-3"><a href="correlation.html#cb788-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">18</span>, <span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">17</span>, <span class="dv">23</span>),</span>
+<span id="cb788-4"><a href="correlation.html#cb788-4" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">9</span>),</span>
+<span id="cb788-5"><a href="correlation.html#cb788-5" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">4</span>),</span>
+<span id="cb788-6"><a href="correlation.html#cb788-6" tabindex="-1"></a>  <span class="at">steals =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>),</span>
+<span id="cb788-7"><a href="correlation.html#cb788-7" tabindex="-1"></a>  <span class="at">minutes =</span> <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">32</span>, <span class="dv">38</span>, <span class="dv">28</span>, <span class="dv">34</span>, <span class="dv">36</span>, <span class="dv">30</span>, <span class="dv">33</span>, <span class="dv">29</span>, <span class="dv">37</span>)</span>
+<span id="cb788-8"><a href="correlation.html#cb788-8" tabindex="-1"></a>)</span>
+<span id="cb788-9"><a href="correlation.html#cb788-9" tabindex="-1"></a></span>
+<span id="cb788-10"><a href="correlation.html#cb788-10" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
+<span id="cb788-11"><a href="correlation.html#cb788-11" tabindex="-1"></a><span class="co"># 1. Calculate the correlation matrix</span></span>
+<span id="cb788-12"><a href="correlation.html#cb788-12" tabindex="-1"></a><span class="co"># 2. Create a corrplot visualization</span></span>
+<span id="cb788-13"><a href="correlation.html#cb788-13" tabindex="-1"></a><span class="co"># 3. Create a ggplot2 heatmap</span></span>
+<span id="cb788-14"><a href="correlation.html#cb788-14" tabindex="-1"></a><span class="co"># 4. Identify the strongest and weakest correlations</span></span>
+<span id="cb788-15"><a href="correlation.html#cb788-15" tabindex="-1"></a><span class="co"># 5. Which variables are most related to points scored?</span></span></code></pre></div>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
-<div class="sourceCode" id="cb770"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb770-1"><a href="correlation.html#cb770-1" tabindex="-1"></a><span class="co"># 1. Correlation matrix</span></span>
-<span id="cb770-2"><a href="correlation.html#cb770-2" tabindex="-1"></a>cor_matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(player_stats)</span>
-<span id="cb770-3"><a href="correlation.html#cb770-3" tabindex="-1"></a><span class="fu">round</span>(cor_matrix, <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb789"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb789-1"><a href="correlation.html#cb789-1" tabindex="-1"></a><span class="co"># 1. Correlation matrix</span></span>
+<span id="cb789-2"><a href="correlation.html#cb789-2" tabindex="-1"></a>cor_matrix <span class="ot">&lt;-</span> <span class="fu">cor</span>(player_stats)</span>
+<span id="cb789-3"><a href="correlation.html#cb789-3" tabindex="-1"></a><span class="fu">round</span>(cor_matrix, <span class="dv">2</span>)</span></code></pre></div>
 <pre><code>##          points rebounds assists steals minutes
 ## points     1.00     0.98   -0.80  -0.68    0.95
 ## rebounds   0.98     1.00   -0.88  -0.79    0.96
 ## assists   -0.80    -0.88    1.00   0.92   -0.86
 ## steals    -0.68    -0.79    0.92   1.00   -0.76
 ## minutes    0.95     0.96   -0.86  -0.76    1.00</code></pre>
-<div class="sourceCode" id="cb772"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb772-1"><a href="correlation.html#cb772-1" tabindex="-1"></a><span class="co"># 2. Corrplot visualization</span></span>
-<span id="cb772-2"><a href="correlation.html#cb772-2" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
-<span id="cb772-3"><a href="correlation.html#cb772-3" tabindex="-1"></a><span class="fu">corrplot</span>(cor_matrix, <span class="at">method =</span> <span class="st">&quot;circle&quot;</span>, <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
-<span id="cb772-4"><a href="correlation.html#cb772-4" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>, <span class="at">tl.col =</span> <span class="st">&quot;black&quot;</span>,</span>
-<span id="cb772-5"><a href="correlation.html#cb772-5" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">&quot;Player Statistics Correlations&quot;</span>,</span>
-<span id="cb772-6"><a href="correlation.html#cb772-6" tabindex="-1"></a>         <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>))</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-194-1.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb773"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb773-1"><a href="correlation.html#cb773-1" tabindex="-1"></a><span class="co"># 3. ggplot2 heatmap</span></span>
-<span id="cb773-2"><a href="correlation.html#cb773-2" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
-<span id="cb773-3"><a href="correlation.html#cb773-3" tabindex="-1"></a>cor_melted <span class="ot">&lt;-</span> <span class="fu">melt</span>(cor_matrix)</span>
-<span id="cb773-4"><a href="correlation.html#cb773-4" tabindex="-1"></a></span>
-<span id="cb773-5"><a href="correlation.html#cb773-5" tabindex="-1"></a><span class="fu">ggplot</span>(cor_melted, <span class="fu">aes</span>(<span class="at">x =</span> Var1, <span class="at">y =</span> Var2, <span class="at">fill =</span> value)) <span class="sc">+</span></span>
-<span id="cb773-6"><a href="correlation.html#cb773-6" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
-<span id="cb773-7"><a href="correlation.html#cb773-7" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">high =</span> <span class="st">&quot;red&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>,</span>
-<span id="cb773-8"><a href="correlation.html#cb773-8" tabindex="-1"></a>                       <span class="at">midpoint =</span> <span class="dv">0</span>, <span class="at">limit =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb773-9"><a href="correlation.html#cb773-9" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">round</span>(value, <span class="dv">2</span>)), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb773-10"><a href="correlation.html#cb773-10" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb773-11"><a href="correlation.html#cb773-11" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb773-12"><a href="correlation.html#cb773-12" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Player Statistics Correlation Heatmap&quot;</span>, <span class="at">x =</span> <span class="st">&quot;&quot;</span>, <span class="at">y =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-194-2.png" alt="" width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb774"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb774-1"><a href="correlation.html#cb774-1" tabindex="-1"></a><span class="co"># 4. Strongest and weakest</span></span>
-<span id="cb774-2"><a href="correlation.html#cb774-2" tabindex="-1"></a><span class="co"># Strongest: points &amp; minutes (r = 0.89)</span></span>
-<span id="cb774-3"><a href="correlation.html#cb774-3" tabindex="-1"></a><span class="co"># Weakest: assists &amp; steals (r = 0.03)</span></span>
-<span id="cb774-4"><a href="correlation.html#cb774-4" tabindex="-1"></a></span>
-<span id="cb774-5"><a href="correlation.html#cb774-5" tabindex="-1"></a><span class="co"># 5. Most related to points:</span></span>
-<span id="cb774-6"><a href="correlation.html#cb774-6" tabindex="-1"></a><span class="co"># Minutes (r = 0.89), Rebounds (r = 0.85)</span></span></code></pre></div>
+<div class="sourceCode" id="cb791"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb791-1"><a href="correlation.html#cb791-1" tabindex="-1"></a><span class="co"># 2. Corrplot visualization</span></span>
+<span id="cb791-2"><a href="correlation.html#cb791-2" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb791-3"><a href="correlation.html#cb791-3" tabindex="-1"></a><span class="fu">corrplot</span>(cor_matrix, <span class="at">method =</span> <span class="st">&quot;circle&quot;</span>, <span class="at">type =</span> <span class="st">&quot;upper&quot;</span>,</span>
+<span id="cb791-4"><a href="correlation.html#cb791-4" tabindex="-1"></a>         <span class="at">addCoef.col =</span> <span class="st">&quot;black&quot;</span>, <span class="at">tl.col =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb791-5"><a href="correlation.html#cb791-5" tabindex="-1"></a>         <span class="at">title =</span> <span class="st">&quot;Player Statistics Correlations&quot;</span>,</span>
+<span id="cb791-6"><a href="correlation.html#cb791-6" tabindex="-1"></a>         <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>))</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-193-1.png" alt="Player correlations show the strongest relationship between points and rebounds." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb792"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb792-1"><a href="correlation.html#cb792-1" tabindex="-1"></a><span class="co"># 3. ggplot2 heatmap</span></span>
+<span id="cb792-2"><a href="correlation.html#cb792-2" tabindex="-1"></a><span class="fu">library</span>(reshape2)</span>
+<span id="cb792-3"><a href="correlation.html#cb792-3" tabindex="-1"></a>cor_melted <span class="ot">&lt;-</span> <span class="fu">melt</span>(cor_matrix)</span>
+<span id="cb792-4"><a href="correlation.html#cb792-4" tabindex="-1"></a></span>
+<span id="cb792-5"><a href="correlation.html#cb792-5" tabindex="-1"></a><span class="fu">ggplot</span>(cor_melted, <span class="fu">aes</span>(<span class="at">x =</span> Var1, <span class="at">y =</span> Var2, <span class="at">fill =</span> value)) <span class="sc">+</span></span>
+<span id="cb792-6"><a href="correlation.html#cb792-6" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb792-7"><a href="correlation.html#cb792-7" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">&quot;blue&quot;</span>, <span class="at">high =</span> <span class="st">&quot;red&quot;</span>, <span class="at">mid =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span id="cb792-8"><a href="correlation.html#cb792-8" tabindex="-1"></a>                       <span class="at">midpoint =</span> <span class="dv">0</span>, <span class="at">limit =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb792-9"><a href="correlation.html#cb792-9" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">round</span>(value, <span class="dv">2</span>)), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb792-10"><a href="correlation.html#cb792-10" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb792-11"><a href="correlation.html#cb792-11" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb792-12"><a href="correlation.html#cb792-12" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Player Statistics Correlation Heatmap&quot;</span>, <span class="at">x =</span> <span class="st">&quot;&quot;</span>, <span class="at">y =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-193-2.png" alt="Numeric tiles compare the same player statistics, including points and rebounds." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb793"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb793-1"><a href="correlation.html#cb793-1" tabindex="-1"></a><span class="co"># 4. Strongest and weakest</span></span>
+<span id="cb793-2"><a href="correlation.html#cb793-2" tabindex="-1"></a><span class="co"># Strongest by magnitude: points and rebounds (0.98).</span></span>
+<span id="cb793-3"><a href="correlation.html#cb793-3" tabindex="-1"></a><span class="co"># Weakest by magnitude: points and steals (-0.68).</span></span>
+<span id="cb793-4"><a href="correlation.html#cb793-4" tabindex="-1"></a></span>
+<span id="cb793-5"><a href="correlation.html#cb793-5" tabindex="-1"></a><span class="co"># 5. Most related to points:</span></span>
+<span id="cb793-6"><a href="correlation.html#cb793-6" tabindex="-1"></a><span class="co"># Rebounds (0.98) and minutes (0.95).</span></span></code></pre></div>
 </details>
 </div>
 <div id="exercise-4-correlation-vs.-causation" class="section level3 hasAnchor" number="6.12.4">
 <h3><span class="header-section-number">6.12.4</span> Exercise 4: Correlation vs. Causation<a href="correlation.html#exercise-4-correlation-vs.-causation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Analyze this scenario critically.</p>
 <p><strong>Scenario</strong>: A sport analyst finds a strong positive correlation (r = 0.75, p &lt; 0.01) between the number of social media followers a team has and their win percentage.</p>
-<p><strong>Your tasks:</strong>
-1. What does this correlation tell us?
-2. List three possible explanations for this relationship
-3. Can we conclude that gaining followers causes more wins? Why or why not?
-4. What additional data or analysis would help determine causation?
-5. Design a follow-up study to test causation</p>
+<p><strong>Your tasks:</strong></p>
+<ol style="list-style-type: decimal">
+<li>What does this correlation tell us?</li>
+<li>List three possible explanations for this relationship</li>
+<li>Can we conclude that gaining followers causes more wins? Why or why not?</li>
+<li>What additional data or analysis would help determine causation?</li>
+<li>Design a follow-up study to test causation</li>
+</ol>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
 <p><strong>1. What the correlation tells us:</strong>
 The correlation indicates a strong positive association between social media followers and winning. Teams with more followers tend to have higher win percentages.</p>
-<p><strong>2. Three possible explanations:</strong>
-- <strong>Wins → Followers</strong>: Winning teams attract more fans and followers
-- <strong>Followers → Wins</strong>: Large fan base creates home court advantage and team morale
-- <strong>Third variable</strong>: Market size affects both (big cities = more followers AND more resources to win)</p>
+<p><strong>2. Three possible explanations:</strong></p>
+<ul>
+<li><strong>Wins → Followers</strong>: Winning teams attract more fans and followers</li>
+<li><strong>Followers → Wins</strong>: Large fan base creates home court advantage and team morale</li>
+<li><strong>Third variable</strong>: Market size affects both (big cities = more followers AND more resources to win)</li>
+</ul>
 <p><strong>3. Can we conclude causation?</strong>
 No! Correlation alone cannot establish causation. The relationship could go either direction, or both could be caused by other factors (team history, star players, marketing budget, city size).</p>
-<p><strong>4. Additional data needed:</strong>
-- Time-series data to see which changes first
-- Control for confounding variables (market size, payroll, player quality)
-- Experimental manipulation (impossible in real life)
-- Mediating variables (fan attendance, merchandise sales)</p>
+<p><strong>4. Additional data needed:</strong></p>
+<ul>
+<li>Time-series data to see which changes first</li>
+<li>Control for confounding variables (market size, payroll, player quality)</li>
+<li>Experimental manipulation (impossible in real life)</li>
+<li>Mediating variables (fan attendance, merchandise sales)</li>
+</ul>
 <p><strong>5. Follow-up study design:</strong>
-A quasi-experimental design:
-- Track follower counts and wins over multiple seasons
-- Use time-lagged correlations (do follower changes predict future wins, or vice versa?)
-- Control for team budget, market size, and prior performance
-- Compare teams that had sudden follower surges (viral moments) vs. steady growth
-- Statistical approach: Granger causality test or cross-lagged panel analysis</p>
+A quasi-experimental design:</p>
+<ul>
+<li>Track follower counts and wins over multiple seasons</li>
+<li>Use time-lagged correlations (do follower changes predict future wins, or vice versa?)</li>
+<li>Control for team budget, market size, and prior performance</li>
+<li>Compare teams that had sudden follower surges (viral moments) vs. steady growth</li>
+<li>Statistical approach: Granger causality test or cross-lagged panel analysis</li>
+</ul>
 </details>
 </div>
 <div id="exercise-5-ai-assisted-analysis" class="section level3 hasAnchor" number="6.12.5">
@@ -2397,12 +2451,14 @@ Goals          1.00   0.68        0.42    0.35
 Shots          0.68   1.00        0.51    0.48
 Possession     0.42   0.51        1.00    0.88
 Passes         0.35   0.48        0.88    1.00</code></pre>
-<p><strong>Your tasks:</strong>
-1. Ask an AI to explain what these correlations mean
-2. Ask which relationships are strongest and what they suggest
-3. Ask if any correlations seem surprising or unexpected
-4. Verify the AI’s interpretation using your knowledge
-5. Document this in an AI Workflow Log entry</p>
+<p><strong>Your tasks:</strong></p>
+<ol style="list-style-type: decimal">
+<li>Ask an AI to explain what these correlations mean</li>
+<li>Ask which relationships are strongest and what they suggest</li>
+<li>Ask if any correlations seem surprising or unexpected</li>
+<li>Verify the AI’s interpretation using your knowledge</li>
+<li>Document this in an AI Workflow Log entry</li>
+</ol>
 <details>
 <summary>
 <strong>Click to see solution</strong>
@@ -2490,6 +2546,16 @@ Passes         0.35   0.48        0.88    1.00</code></pre>
 <li><a href="https://www.tylervigen.com/spurious-correlations">Spurious Correlations Website</a></li>
 <li><a href="https://www.statisticshowto.com/probability-and-statistics/correlation-coefficient-formula/">Understanding Correlation</a></li>
 </ul>
+<div class="practice-check">
+<p><strong>Check your understanding</strong></p>
+<p>Why might a minutes–experience correlation weaken among veterans?</p>
+<details>
+<summary>
+Check your answer
+</summary>
+<p>The restricted range of experience leaves less variation to compare. A few unusual players can also matter more in a small group.</p>
+</details>
+</div>
 
 </div>
 </div>
@@ -2519,10 +2585,7 @@ gitbook.start({
     "family": "sans",
     "size": 2
   },
-  "edit": {
-    "link": "https://github.com/sdav-lab/asarbook/edit/main/06-correlation.Rmd",
-    "text": "Edit"
-  },
+  "edit": null,
   "history": {
     "link": null,
     "text": null

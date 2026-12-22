@@ -1,35 +1,29 @@
 <!DOCTYPE html>
-<html lang="" xml:lang="">
+<html lang="en" xml:lang="en">
 <head>
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Chapter 18 References | Applied Sport Analytics with R</title>
-  <meta name="description" content="<p>A comprehensive guide to sport analytics using R, with integrated AI tools
-and real-world applications. This textbook accompanies SPM 4705 at the
-University of North Florida.</p>" />
-  <meta name="generator" content="bookdown 0.33 and GitBook 2.6.7" />
+  <meta name="description" content="Sport analytics with R for SPM 4705 at the University of North Florida. Learn to analyze, validate and communicate results." />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Chapter 18 References | Applied Sport Analytics with R" />
   <meta property="og:type" content="book" />
   <meta property="og:image" content="https://sdav-lab.github.io/asarbook/images/cover.png" />
-  <meta property="og:description" content="<p>A comprehensive guide to sport analytics using R, with integrated AI tools
-and real-world applications. This textbook accompanies SPM 4705 at the
-University of North Florida.</p>" />
+  <meta property="og:description" content="Sport analytics with R for SPM 4705 at the University of North Florida. Learn to analyze, validate and communicate results." />
   <meta name="github-repo" content="sdav-lab/asarbook" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Chapter 18 References | Applied Sport Analytics with R" />
   
-  <meta name="twitter:description" content="<p>A comprehensive guide to sport analytics using R, with integrated AI tools
-and real-world applications. This textbook accompanies SPM 4705 at the
-University of North Florida.</p>" />
+  <meta name="twitter:description" content="Sport analytics with R for SPM 4705 at the University of North Florida. Learn to analyze, validate and communicate results." />
   <meta name="twitter:image" content="https://sdav-lab.github.io/asarbook/images/cover.png" />
 
 <meta name="author" content="Dr. Sean Davis" />
 
 
-<meta name="date" content="2026-07-30" />
+<meta name="date" content="2026-12-22" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -37,7 +31,7 @@ University of North Florida.</p>" />
   
   
 <link rel="prev" href="resources.html"/>
-
+<link rel="next" href="language-models.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -134,6 +128,10 @@ code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
 </style>
 
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
 </head>
@@ -158,7 +156,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#who-this-book-is-for"><i class="fa fa-check"></i>Who This Book Is For</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#what-youll-learn"><i class="fa fa-check"></i>What You’ll Learn</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#how-this-book-is-organized"><i class="fa fa-check"></i>How This Book Is Organized</a></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html#ai-integration"><i class="fa fa-check"></i>AI Integration</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#learning-with-ai"><i class="fa fa-check"></i>Learning with AI</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#using-this-book"><i class="fa fa-check"></i>Using This Book</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#required-software"><i class="fa fa-check"></i>Required Software</a></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html#datasets"><i class="fa fa-check"></i>Datasets</a></li>
@@ -596,7 +594,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="6.8" data-path="correlation.html"><a href="correlation.html#effect-size-for-correlations"><i class="fa fa-check"></i><b>6.8</b> Effect Size for Correlations</a>
 <ul>
 <li class="chapter" data-level="6.8.1" data-path="correlation.html"><a href="correlation.html#cohens-guidelines-for-r"><i class="fa fa-check"></i><b>6.8.1</b> Cohen’s Guidelines for r</a></li>
-<li class="chapter" data-level="6.8.2" data-path="17-references.html"><a href="#coefficient-of-determination-r%C2%B2"><i class="fa fa-check"></i><b>6.8.2</b> Coefficient of Determination (R²)</a></li>
+<li class="chapter" data-level="6.8.2" data-path="correlation.html"><a href="correlation.html#correlation-r-squared"><i class="fa fa-check"></i><b>6.8.2</b> Coefficient of Determination (R²)</a></li>
 </ul></li>
 <li class="chapter" data-level="6.9" data-path="correlation.html"><a href="correlation.html#checking-assumptions"><i class="fa fa-check"></i><b>6.9</b> Checking Assumptions</a>
 <ul>
@@ -891,7 +889,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="10.10.1" data-path="storytelling.html"><a href="storytelling.html#using-ai-for-narrative-generation"><i class="fa fa-check"></i><b>10.10.1</b> Using AI for Narrative Generation</a></li>
 <li class="chapter" data-level="10.10.2" data-path="storytelling.html"><a href="storytelling.html#ai-workflow-for-report-creation"><i class="fa fa-check"></i><b>10.10.2</b> AI Workflow for Report Creation</a></li>
-<li class="chapter" data-level="10.10.3" data-path="storytelling.html"><a href="storytelling.html#ai-tool-comparison-for-storytelling"><i class="fa fa-check"></i><b>10.10.3</b> AI Tool Comparison for Storytelling</a></li>
+<li class="chapter" data-level="10.10.3" data-path="storytelling.html"><a href="storytelling.html#review-a-draft-for-a-specific-audience"><i class="fa fa-check"></i><b>10.10.3</b> Review a draft for a specific audience</a></li>
 </ul></li>
 <li class="chapter" data-level="10.11" data-path="storytelling.html"><a href="storytelling.html#case-study-complete-data-story"><i class="fa fa-check"></i><b>10.11</b> Case Study: Complete Data Story</a>
 <ul>
@@ -1212,14 +1210,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="14.9.1" data-path="machine-learning.html"><a href="machine-learning.html#the-cluster-then-predict-workflow"><i class="fa fa-check"></i><b>14.9.1</b> The Cluster-Then-Predict Workflow</a></li>
 <li class="chapter" data-level="14.9.2" data-path="machine-learning.html"><a href="machine-learning.html#implementation"><i class="fa fa-check"></i><b>14.9.2</b> Implementation</a></li>
-<li class="chapter" data-level="14.9.3" data-path="machine-learning.html"><a href="machine-learning.html#why-it-works"><i class="fa fa-check"></i><b>14.9.3</b> Why It Works</a></li>
+<li class="chapter" data-level="14.9.3" data-path="machine-learning.html"><a href="machine-learning.html#interpreting-differences"><i class="fa fa-check"></i><b>14.9.3</b> Interpreting differences</a></li>
 <li class="chapter" data-level="14.9.4" data-path="machine-learning.html"><a href="machine-learning.html#applications"><i class="fa fa-check"></i><b>14.9.4</b> Applications</a></li>
 </ul></li>
 <li class="chapter" data-level="14.10" data-path="machine-learning.html"><a href="machine-learning.html#part-viii-practical-applications"><i class="fa fa-check"></i><b>14.10</b> Part VIII: Practical Applications</a>
 <ul>
 <li class="chapter" data-level="14.10.1" data-path="machine-learning.html"><a href="machine-learning.html#application-1-win-probability-model"><i class="fa fa-check"></i><b>14.10.1</b> Application 1: Win Probability Model</a></li>
-<li class="chapter" data-level="14.10.2" data-path="machine-learning.html"><a href="machine-learning.html#application-2-injury-risk-prediction"><i class="fa fa-check"></i><b>14.10.2</b> Application 2: Injury Risk Prediction</a></li>
-<li class="chapter" data-level="14.10.3" data-path="machine-learning.html"><a href="machine-learning.html#application-3-dynamic-pricing"><i class="fa fa-check"></i><b>14.10.3</b> Application 3: Dynamic Pricing</a></li>
+<li class="chapter" data-level="14.10.2" data-path="machine-learning.html"><a href="machine-learning.html#application-2-injury-risk-and-human-review"><i class="fa fa-check"></i><b>14.10.2</b> Application 2: Injury risk and human review</a></li>
+<li class="chapter" data-level="14.10.3" data-path="machine-learning.html"><a href="machine-learning.html#application-3-ticket-pricing"><i class="fa fa-check"></i><b>14.10.3</b> Application 3: Ticket pricing</a></li>
 </ul></li>
 <li class="chapter" data-level="14.11" data-path="machine-learning.html"><a href="machine-learning.html#summary-choosing-the-right-method"><i class="fa fa-check"></i><b>14.11</b> Summary: Choosing the Right Method</a>
 <ul>
@@ -1242,7 +1240,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="15.1" data-path="case-studies.html"><a href="case-studies.html#chapter-overview-9"><i class="fa fa-check"></i><b>15.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="15.2" data-path="case-studies.html"><a href="case-studies.html#learning-objectives-5"><i class="fa fa-check"></i><b>15.2</b> Learning Objectives</a></li>
-<li class="chapter" data-level="15.3" data-path="case-studies.html"><a href="case-studies.html#case-study-1-unf-basketball-attendance-analysis"><i class="fa fa-check"></i><b>15.3</b> Case Study 1: UNF Basketball Attendance Analysis</a>
+<li class="chapter" data-level="15.3" data-path="case-studies.html"><a href="case-studies.html#case-study-1-simulated-unf-basketball-attendance"><i class="fa fa-check"></i><b>15.3</b> Case Study 1: Simulated UNF Basketball Attendance</a>
 <ul>
 <li class="chapter" data-level="15.3.1" data-path="case-studies.html"><a href="case-studies.html#problem-definition"><i class="fa fa-check"></i><b>15.3.1</b> Problem Definition</a></li>
 <li class="chapter" data-level="15.3.2" data-path="case-studies.html"><a href="case-studies.html#data-collection-and-import"><i class="fa fa-check"></i><b>15.3.2</b> Data Collection and Import</a></li>
@@ -1260,16 +1258,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="15.4.3" data-path="case-studies.html"><a href="case-studies.html#exploratory-analysis"><i class="fa fa-check"></i><b>15.4.3</b> Exploratory Analysis</a></li>
 <li class="chapter" data-level="15.4.4" data-path="case-studies.html"><a href="case-studies.html#clustering-analysis"><i class="fa fa-check"></i><b>15.4.4</b> Clustering Analysis</a></li>
 <li class="chapter" data-level="15.4.5" data-path="case-studies.html"><a href="case-studies.html#characterizing-each-segment"><i class="fa fa-check"></i><b>15.4.5</b> Characterizing Each Segment</a></li>
-<li class="chapter" data-level="15.4.6" data-path="case-studies.html"><a href="case-studies.html#statistical-validation"><i class="fa fa-check"></i><b>15.4.6</b> Statistical Validation</a></li>
+<li class="chapter" data-level="15.4.6" data-path="case-studies.html"><a href="case-studies.html#describing-between-group-variation"><i class="fa fa-check"></i><b>15.4.6</b> Describing between-group variation</a></li>
 <li class="chapter" data-level="15.4.7" data-path="case-studies.html"><a href="case-studies.html#recommendations-for-coaching-staff"><i class="fa fa-check"></i><b>15.4.7</b> Recommendations for Coaching Staff</a></li>
 </ul></li>
-<li class="chapter" data-level="15.5" data-path="case-studies.html"><a href="case-studies.html#case-study-3-integrated-championship-analysis"><i class="fa fa-check"></i><b>15.5</b> Case Study 3: Integrated Championship Analysis</a>
+<li class="chapter" data-level="15.5" data-path="case-studies.html"><a href="case-studies.html#case-study-3-reviewing-a-completed-season"><i class="fa fa-check"></i><b>15.5</b> Case Study 3: Reviewing a Completed Season</a>
 <ul>
 <li class="chapter" data-level="15.5.1" data-path="case-studies.html"><a href="case-studies.html#problem-definition-2"><i class="fa fa-check"></i><b>15.5.1</b> Problem Definition</a></li>
 <li class="chapter" data-level="15.5.2" data-path="case-studies.html"><a href="case-studies.html#complete-workflow"><i class="fa fa-check"></i><b>15.5.2</b> Complete Workflow</a></li>
 <li class="chapter" data-level="15.5.3" data-path="case-studies.html"><a href="case-studies.html#phase-1-exploratory-analysis"><i class="fa fa-check"></i><b>15.5.3</b> Phase 1: Exploratory Analysis</a></li>
 <li class="chapter" data-level="15.5.4" data-path="case-studies.html"><a href="case-studies.html#phase-2-statistical-analysis"><i class="fa fa-check"></i><b>15.5.4</b> Phase 2: Statistical Analysis</a></li>
-<li class="chapter" data-level="15.5.5" data-path="case-studies.html"><a href="case-studies.html#phase-3-predictive-model"><i class="fa fa-check"></i><b>15.5.5</b> Phase 3: Predictive Model</a></li>
+<li class="chapter" data-level="15.5.5" data-path="case-studies.html"><a href="case-studies.html#phase-3-retrospective-classification"><i class="fa fa-check"></i><b>15.5.5</b> Phase 3: Retrospective classification</a></li>
 <li class="chapter" data-level="15.5.6" data-path="case-studies.html"><a href="case-studies.html#phase-4-strategic-recommendations"><i class="fa fa-check"></i><b>15.5.6</b> Phase 4: Strategic Recommendations</a></li>
 </ul></li>
 <li class="chapter" data-level="15.6" data-path="case-studies.html"><a href="case-studies.html#using-ai-to-enhance-your-case-studies"><i class="fa fa-check"></i><b>15.6</b> Using AI to Enhance Your Case Studies</a>
@@ -1281,7 +1279,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="15.7.1" data-path="case-studies.html"><a href="case-studies.html#exercise-1-extended-attendance-analysis"><i class="fa fa-check"></i><b>15.7.1</b> Exercise 1: Extended Attendance Analysis</a></li>
 <li class="chapter" data-level="15.7.2" data-path="case-studies.html"><a href="case-studies.html#exercise-2-player-clustering-validation"><i class="fa fa-check"></i><b>15.7.2</b> Exercise 2: Player Clustering Validation</a></li>
-<li class="chapter" data-level="15.7.3" data-path="case-studies.html"><a href="case-studies.html#exercise-3-win-prediction-enhancement"><i class="fa fa-check"></i><b>15.7.3</b> Exercise 3: Win Prediction Enhancement</a></li>
+<li class="chapter" data-level="15.7.3" data-path="case-studies.html"><a href="case-studies.html#exercise-3-completed-game-classification"><i class="fa fa-check"></i><b>15.7.3</b> Exercise 3: Completed Game Classification</a></li>
 <li class="chapter" data-level="15.7.4" data-path="case-studies.html"><a href="case-studies.html#exercise-4-integrated-analysis"><i class="fa fa-check"></i><b>15.7.4</b> Exercise 4: Integrated Analysis</a></li>
 <li class="chapter" data-level="15.7.5" data-path="case-studies.html"><a href="case-studies.html#exercise-5-real-data-application"><i class="fa fa-check"></i><b>15.7.5</b> Exercise 5: Real Data Application</a></li>
 </ul></li>
@@ -1289,27 +1287,24 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="15.8.1" data-path="case-studies.html"><a href="case-studies.html#solution-1-extended-attendance-analysis"><i class="fa fa-check"></i><b>15.8.1</b> Solution 1: Extended Attendance Analysis</a></li>
 <li class="chapter" data-level="15.8.2" data-path="case-studies.html"><a href="case-studies.html#solution-2-player-clustering-validation"><i class="fa fa-check"></i><b>15.8.2</b> Solution 2: Player Clustering Validation</a></li>
-<li class="chapter" data-level="15.8.3" data-path="case-studies.html"><a href="case-studies.html#solution-3-win-prediction-enhancement"><i class="fa fa-check"></i><b>15.8.3</b> Solution 3: Win Prediction Enhancement</a></li>
+<li class="chapter" data-level="15.8.3" data-path="case-studies.html"><a href="case-studies.html#solution-3-completed-game-classification"><i class="fa fa-check"></i><b>15.8.3</b> Solution 3: Completed Game Classification</a></li>
 <li class="chapter" data-level="15.8.4" data-path="case-studies.html"><a href="case-studies.html#solution-4-integrated-analysis"><i class="fa fa-check"></i><b>15.8.4</b> Solution 4: Integrated Analysis</a></li>
 <li class="chapter" data-level="15.8.5" data-path="case-studies.html"><a href="case-studies.html#solution-5-real-data-application"><i class="fa fa-check"></i><b>15.8.5</b> Solution 5: Real Data Application</a></li>
 </ul></li>
 <li class="chapter" data-level="15.9" data-path="case-studies.html"><a href="case-studies.html#chapter-summary-14"><i class="fa fa-check"></i><b>15.9</b> Chapter Summary</a></li>
 </ul></li>
-<li class="chapter" data-level="16" data-path="index.html"><a href="index.html#ai-integration"><i class="fa fa-check"></i><b>16</b> AI Tools Integration Guide</a>
+<li class="chapter" data-level="16" data-path="ai-integration.html"><a href="ai-integration.html"><i class="fa fa-check"></i><b>16</b> AI Tools Integration Guide</a>
 <ul>
-<li class="chapter" data-level="16.1" data-path="ai-integration.html"><a href="ai-integration.html"><i class="fa fa-check"></i><b>16.1</b> Chapter Overview</a></li>
+<li class="chapter" data-level="16.1" data-path="ai-integration.html"><a href="ai-integration.html#chapter-overview-10"><i class="fa fa-check"></i><b>16.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="16.2" data-path="ai-integration.html"><a href="ai-integration.html#learning-objectives-6"><i class="fa fa-check"></i><b>16.2</b> Learning Objectives</a></li>
 <li class="chapter" data-level="16.3" data-path="ai-integration.html"><a href="ai-integration.html#why-ai-for-sport-analytics"><i class="fa fa-check"></i><b>16.3</b> Why AI for Sport Analytics?</a>
 <ul>
 <li class="chapter" data-level="16.3.1" data-path="ai-integration.html"><a href="ai-integration.html#benefits-of-ai-integration"><i class="fa fa-check"></i><b>16.3.1</b> Benefits of AI Integration</a></li>
 <li class="chapter" data-level="16.3.2" data-path="ai-integration.html"><a href="ai-integration.html#important-limitations"><i class="fa fa-check"></i><b>16.3.2</b> Important Limitations</a></li>
 </ul></li>
-<li class="chapter" data-level="16.4" data-path="ai-integration.html"><a href="ai-integration.html#platform-comparison"><i class="fa fa-check"></i><b>16.4</b> Platform Comparison</a>
+<li class="chapter" data-level="16.4" data-path="ai-integration.html"><a href="ai-integration.html#platform-comparison"><i class="fa fa-check"></i><b>16.4</b> Choose a tool by task</a>
 <ul>
-<li class="chapter" data-level="16.4.1" data-path="ai-integration.html"><a href="ai-integration.html#chatgpt-openai"><i class="fa fa-check"></i><b>16.4.1</b> ChatGPT (OpenAI)</a></li>
-<li class="chapter" data-level="16.4.2" data-path="ai-integration.html"><a href="ai-integration.html#claude-anthropic"><i class="fa fa-check"></i><b>16.4.2</b> Claude (Anthropic)</a></li>
-<li class="chapter" data-level="16.4.3" data-path="ai-integration.html"><a href="ai-integration.html#github-copilot"><i class="fa fa-check"></i><b>16.4.3</b> GitHub Copilot</a></li>
-<li class="chapter" data-level="16.4.4" data-path="ai-integration.html"><a href="ai-integration.html#microsoft-copilot"><i class="fa fa-check"></i><b>16.4.4</b> Microsoft Copilot</a></li>
+<li class="chapter" data-level="16.4.1" data-path="ai-integration.html"><a href="ai-integration.html#working-with-a-project-agent"><i class="fa fa-check"></i><b>16.4.1</b> Working with a project agent</a></li>
 </ul></li>
 <li class="chapter" data-level="16.5" data-path="ai-integration.html"><a href="ai-integration.html#best-practices-for-effective-prompts"><i class="fa fa-check"></i><b>16.5</b> Best Practices for Effective Prompts</a>
 <ul>
@@ -1330,10 +1325,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="16.8.1" data-path="ai-integration.html"><a href="ai-integration.html#academic-integrity"><i class="fa fa-check"></i><b>16.8.1</b> Academic Integrity</a></li>
 <li class="chapter" data-level="16.8.2" data-path="ai-integration.html"><a href="ai-integration.html#professional-ethics"><i class="fa fa-check"></i><b>16.8.2</b> Professional Ethics</a></li>
 <li class="chapter" data-level="16.8.3" data-path="ai-integration.html"><a href="ai-integration.html#bias-and-fairness"><i class="fa fa-check"></i><b>16.8.3</b> Bias and Fairness</a></li>
+<li class="chapter" data-level="16.8.4" data-path="ai-integration.html"><a href="ai-integration.html#athlete-data-and-consent"><i class="fa fa-check"></i><b>16.8.4</b> Athlete data and consent</a></li>
+<li class="chapter" data-level="16.8.5" data-path="ai-integration.html"><a href="ai-integration.html#a-model-card-for-the-team"><i class="fa fa-check"></i><b>16.8.5</b> A model card for the team</a></li>
 </ul></li>
 <li class="chapter" data-level="16.9" data-path="ai-integration.html"><a href="ai-integration.html#documentation-and-reproducibility"><i class="fa fa-check"></i><b>16.9</b> Documentation and Reproducibility</a>
 <ul>
 <li class="chapter" data-level="16.9.1" data-path="ai-integration.html"><a href="ai-integration.html#ai-workflow-log"><i class="fa fa-check"></i><b>16.9.1</b> AI Workflow Log</a></li>
+<li class="chapter" data-level="16.9.2" data-path="ai-integration.html"><a href="ai-integration.html#version-control-with-ai"><i class="fa fa-check"></i><b>16.9.2</b> Version Control with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="16.10" data-path="ai-integration.html"><a href="ai-integration.html#real-world-workflow-examples"><i class="fa fa-check"></i><b>16.10</b> Real-World Workflow Examples</a>
 <ul>
@@ -1351,7 +1349,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="16.12" data-path="ai-integration.html"><a href="ai-integration.html#advanced-ai-techniques"><i class="fa fa-check"></i><b>16.12</b> Advanced AI Techniques</a>
 <ul>
-<li class="chapter" data-level="16.12.1" data-path="ai-integration.html"><a href="ai-integration.html#chain-of-thought-prompting"><i class="fa fa-check"></i><b>16.12.1</b> Chain-of-Thought Prompting</a></li>
+<li class="chapter" data-level="16.12.1" data-path="ai-integration.html"><a href="ai-integration.html#requesting-an-explanation"><i class="fa fa-check"></i><b>16.12.1</b> Requesting an explanation</a></li>
 <li class="chapter" data-level="16.12.2" data-path="ai-integration.html"><a href="ai-integration.html#comparative-analysis"><i class="fa fa-check"></i><b>16.12.2</b> Comparative Analysis</a></li>
 <li class="chapter" data-level="16.12.3" data-path="ai-integration.html"><a href="ai-integration.html#iterative-refinement"><i class="fa fa-check"></i><b>16.12.3</b> Iterative Refinement</a></li>
 </ul></li>
@@ -1362,7 +1360,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="16.14" data-path="ai-integration.html"><a href="ai-integration.html#staying-current"><i class="fa fa-check"></i><b>16.14</b> Staying Current</a>
 <ul>
-<li class="chapter" data-level="16.14.1" data-path="ai-integration.html"><a href="ai-integration.html#ai-tools-evolution"><i class="fa fa-check"></i><b>16.14.1</b> AI Tools Evolution</a></li>
+<li class="chapter" data-level="16.14.1" data-path="ai-integration.html"><a href="ai-integration.html#tool-examples"><i class="fa fa-check"></i><b>16.14.1</b> Tool examples</a></li>
 <li class="chapter" data-level="16.14.2" data-path="ai-integration.html"><a href="ai-integration.html#r-and-package-updates"><i class="fa fa-check"></i><b>16.14.2</b> R and Package Updates</a></li>
 </ul></li>
 <li class="chapter" data-level="16.15" data-path="ai-integration.html"><a href="ai-integration.html#exercises-7"><i class="fa fa-check"></i><b>16.15</b> Exercises</a>
@@ -1372,6 +1370,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="16.15.3" data-path="ai-integration.html"><a href="ai-integration.html#exercise-3-verification-practice"><i class="fa fa-check"></i><b>16.15.3</b> Exercise 3: Verification Practice</a></li>
 <li class="chapter" data-level="16.15.4" data-path="ai-integration.html"><a href="ai-integration.html#exercise-4-workflow-documentation"><i class="fa fa-check"></i><b>16.15.4</b> Exercise 4: Workflow Documentation</a></li>
 <li class="chapter" data-level="16.15.5" data-path="ai-integration.html"><a href="ai-integration.html#exercise-5-ethical-scenario"><i class="fa fa-check"></i><b>16.15.5</b> Exercise 5: Ethical Scenario</a></li>
+<li class="chapter" data-level="16.15.6" data-path="ai-integration.html"><a href="ai-integration.html#exercise-6-compare-two-answers"><i class="fa fa-check"></i><b>16.15.6</b> Exercise 6: Compare two answers</a></li>
+<li class="chapter" data-level="16.15.7" data-path="ai-integration.html"><a href="ai-integration.html#exercise-7-review-one-file-change"><i class="fa fa-check"></i><b>16.15.7</b> Exercise 7: Review one file change</a></li>
 </ul></li>
 <li class="chapter" data-level="16.16" data-path="ai-integration.html"><a href="ai-integration.html#exercise-solutions-5"><i class="fa fa-check"></i><b>16.16</b> Exercise Solutions</a>
 <ul>
@@ -1379,8 +1379,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="16.16.2" data-path="ai-integration.html"><a href="ai-integration.html#solution-2-code-review"><i class="fa fa-check"></i><b>16.16.2</b> Solution 2: Code Review</a></li>
 <li class="chapter" data-level="16.16.3" data-path="ai-integration.html"><a href="ai-integration.html#solution-3-verification-practice"><i class="fa fa-check"></i><b>16.16.3</b> Solution 3: Verification Practice</a></li>
 <li class="chapter" data-level="16.16.4" data-path="ai-integration.html"><a href="ai-integration.html#solution-4-workflow-documentation"><i class="fa fa-check"></i><b>16.16.4</b> Solution 4: Workflow Documentation</a></li>
-<li class="chapter" data-level="16.16.5" data-path="ai-integration.html"><a href="ai-integration.html#query-3-interpretation-help"><i class="fa fa-check"></i><b>16.16.5</b> Query 3: Interpretation Help</a></li>
-<li class="chapter" data-level="16.16.6" data-path="ai-integration.html"><a href="ai-integration.html#lessons-learned"><i class="fa fa-check"></i><b>16.16.6</b> Lessons Learned:</a></li>
+<li class="chapter" data-level="16.16.5" data-path="ai-integration.html"><a href="ai-integration.html#solution-5-ethical-scenario"><i class="fa fa-check"></i><b>16.16.5</b> Solution 5: Ethical Scenario</a></li>
+<li class="chapter" data-level="16.16.6" data-path="ai-integration.html"><a href="ai-integration.html#solution-6-compare-two-answers"><i class="fa fa-check"></i><b>16.16.6</b> Solution 6: Compare two answers</a></li>
+<li class="chapter" data-level="16.16.7" data-path="ai-integration.html"><a href="ai-integration.html#solution-7-file-review-log"><i class="fa fa-check"></i><b>16.16.7</b> Solution 7: File review log</a></li>
 </ul></li>
 <li class="chapter" data-level="16.17" data-path="ai-integration.html"><a href="ai-integration.html#chapter-summary-15"><i class="fa fa-check"></i><b>16.17</b> Chapter Summary</a></li>
 </ul></li>
@@ -1538,6 +1539,30 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.34" data-path="references.html"><a href="references.html#updates-and-errata"><i class="fa fa-check"></i><b>18.34</b> Updates and Errata</a></li>
 <li class="chapter" data-level="18.35" data-path="references.html"><a href="references.html#colophon"><i class="fa fa-check"></i><b>18.35</b> Colophon</a></li>
 </ul></li>
+<li class="appendix"><span><b>Appendices</b></span></li>
+<li class="chapter" data-level="A" data-path="language-models.html"><a href="language-models.html"><i class="fa fa-check"></i><b>A</b> How language models work</a>
+<ul>
+<li class="chapter" data-level="A.1" data-path="language-models.html"><a href="language-models.html#predict-the-next-token"><i class="fa fa-check"></i><b>A.1</b> Predict the next token</a></li>
+<li class="chapter" data-level="A.2" data-path="language-models.html"><a href="language-models.html#tokens-and-ids"><i class="fa fa-check"></i><b>A.2</b> Tokens and IDs</a></li>
+<li class="chapter" data-level="A.3" data-path="language-models.html"><a href="language-models.html#counting-to-learn"><i class="fa fa-check"></i><b>A.3</b> Counting to learn</a></li>
+<li class="chapter" data-level="A.4" data-path="language-models.html"><a href="language-models.html#scores-softmax-and-temperature"><i class="fa fa-check"></i><b>A.4</b> Scores, softmax and temperature</a></li>
+<li class="chapter" data-level="A.5" data-path="language-models.html"><a href="language-models.html#words-as-vectors"><i class="fa fa-check"></i><b>A.5</b> Words as vectors</a></li>
+<li class="chapter" data-level="A.6" data-path="language-models.html"><a href="language-models.html#attention"><i class="fa fa-check"></i><b>A.6</b> Attention</a></li>
+<li class="chapter" data-level="A.7" data-path="language-models.html"><a href="language-models.html#learning-from-errors"><i class="fa fa-check"></i><b>A.7</b> Learning from errors</a></li>
+<li class="chapter" data-level="A.8" data-path="language-models.html"><a href="language-models.html#from-tiny-to-large"><i class="fa fa-check"></i><b>A.8</b> From tiny to large</a></li>
+<li class="chapter" data-level="A.9" data-path="language-models.html"><a href="language-models.html#why-plausible-answers-can-be-wrong"><i class="fa fa-check"></i><b>A.9</b> Why plausible answers can be wrong</a></li>
+<li class="chapter" data-level="A.10" data-path="language-models.html"><a href="language-models.html#practice"><i class="fa fa-check"></i><b>A.10</b> Practice</a></li>
+</ul></li>
+<li class="chapter" data-level="B" data-path="performance-testing.html"><a href="performance-testing.html"><i class="fa fa-check"></i><b>B</b> Performance testing with force plates</a>
+<ul>
+<li class="chapter" data-level="B.1" data-path="performance-testing.html"><a href="performance-testing.html#what-a-force-plate-records"><i class="fa fa-check"></i><b>B.1</b> What a force plate records</a></li>
+<li class="chapter" data-level="B.2" data-path="performance-testing.html"><a href="performance-testing.html#read-a-jump-report"><i class="fa fa-check"></i><b>B.2</b> Read a jump report</a></li>
+<li class="chapter" data-level="B.3" data-path="performance-testing.html"><a href="performance-testing.html#can-we-distinguish-a-change-from-noise"><i class="fa fa-check"></i><b>B.3</b> Can we distinguish a change from noise?</a></li>
+<li class="chapter" data-level="B.4" data-path="performance-testing.html"><a href="performance-testing.html#pair-the-observations"><i class="fa fa-check"></i><b>B.4</b> Pair the observations</a></li>
+<li class="chapter" data-level="B.5" data-path="performance-testing.html"><a href="performance-testing.html#monitor-an-athlete-over-time"><i class="fa fa-check"></i><b>B.5</b> Monitor an athlete over time</a></li>
+<li class="chapter" data-level="B.6" data-path="performance-testing.html"><a href="performance-testing.html#consent-and-decisions"><i class="fa fa-check"></i><b>B.6</b> Consent and decisions</a></li>
+<li class="chapter" data-level="B.7" data-path="performance-testing.html"><a href="performance-testing.html#lab-practice"><i class="fa fa-check"></i><b>B.7</b> Lab practice</a></li>
+</ul></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -1560,11 +1585,12 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
             <section class="normal" id="section-">
 <div id="references" class="section level1 hasAnchor" number="18">
 <h1><span class="header-section-number">Chapter 18</span> References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Use the first sections for the statistical methods, software and sports examples in the chapters. The specialist reading below is optional. For a class project, start with the <a href="references.html#datasets-used-in-this-book">dataset guide</a> and record the version of each package you used.</p>
 <div id="r-core-and-package-references" class="section level2 hasAnchor" number="18.1">
 <h2><span class="header-section-number">18.1</span> R Core and Package References<a href="references.html#r-core-and-package-references" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="r-language" class="section level3 hasAnchor" number="18.1.1">
 <h3><span class="header-section-number">18.1.1</span> R Language<a href="references.html#r-language" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p><strong>R Core Team</strong> (2024). <em>R: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing, Vienna, Austria. URL: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a></p>
+<p><strong>R Core Team</strong> (2026). <em>R: A Language and Environment for Statistical Computing</em>. R Foundation for Statistical Computing, Vienna, Austria. URL: <a href="https://www.R-project.org/" class="uri">https://www.R-project.org/</a></p>
 </div>
 <div id="essential-packages" class="section level3 hasAnchor" number="18.1.2">
 <h3><span class="header-section-number">18.1.2</span> Essential Packages<a href="references.html#essential-packages" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1621,7 +1647,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="data-visualization-references" class="section level2 hasAnchor" number="18.3">
 <h2><span class="header-section-number">18.3</span> Data Visualization References<a href="references.html#data-visualization-references" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><strong>Tufte, E. R.</strong> (2001). <em>The Visual Display of Quantitative Information</em> (2nd ed.). Graphics Press. ISBN: 978-0961392142.</p>
+<p><strong>Tufte, E. R.</strong> (2001). <em>The Visual Display of Quantitative Information</em> (2nd ed.). Graphics Press. ISBN: 9780961392147.</p>
 <p><strong>Cleveland, W. S.</strong> (1993). <em>Visualizing Data</em>. Hobart Press. ISBN: 978-0963488404.</p>
 <p><strong>Wilkinson, L.</strong> (2005). <em>The Grammar of Graphics</em> (2nd ed.). Springer. ISBN: 978-0387245447.</p>
 <p><strong>Few, S.</strong> (2012). <em>Show Me the Numbers: Designing Tables and Graphs to Enlighten</em> (2nd ed.). Analytics Press. ISBN: 978-0970601971.</p>
@@ -1667,7 +1693,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="soccer-analytics" class="section level3 hasAnchor" number="18.4.6">
 <h3><span class="header-section-number">18.4.6</span> Soccer Analytics<a href="references.html#soccer-analytics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Sumpter, D.</strong> (2016). <em>Soccermatics: Mathematical Adventures in the Beautiful Game</em>. Bloomsbury Sigma. ISBN: 978-1472924148.</p>
-<p><strong>Anderson, C. &amp; Sally, D.</strong> (2013). <em>The Numbers Game: Why Everything You Know About Soccer Is Wrong</em>. Penguin Books. ISBN: 978-0143124560.</p>
+<p><strong>Anderson, C. &amp; Sally, D.</strong> (2014). <em>The Numbers Game: Why Everything You Know About Soccer Is Wrong</em>. Penguin Books. ISBN: 9780143124566.</p>
 <p><strong>Kuper, S. &amp; Szymanski, S.</strong> (2018). <em>Soccernomics</em> (2018 World Cup ed.). Bold Type Books. ISBN: 978-1568584812.</p>
 </div>
 </div>
@@ -1757,9 +1783,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>American Statistical Association (ASA).</strong> <a href="https://www.amstat.org/" class="uri">https://www.amstat.org/</a></p>
 <p><strong>International Statistical Institute (ISI).</strong> <a href="https://www.isi-web.org/" class="uri">https://www.isi-web.org/</a></p>
 <p><strong>Association for Computing Machinery (ACM).</strong> <a href="https://www.acm.org/" class="uri">https://www.acm.org/</a></p>
-<p><strong>International Society for Business Analytics (ISBA).</strong> <a href="https://www.informs.org/Community/ISBA" class="uri">https://www.informs.org/Community/ISBA</a></p>
+<p><strong>INFORMS.</strong> <a href="https://www.informs.org/" class="uri">https://www.informs.org/</a></p>
 <p><strong>Society for American Baseball Research (SABR).</strong> <a href="https://sabr.org/" class="uri">https://sabr.org/</a></p>
-<p><strong>Association for Professional Basketball Research (APBR).</strong> <a href="http://www.apbr.org/" class="uri">http://www.apbr.org/</a></p>
 <p><strong>Pro Football Researchers Association (PFRA).</strong> <a href="https://www.profootballresearchers.org/" class="uri">https://www.profootballresearchers.org/</a></p>
 </div>
 <div id="software-and-tools" class="section level2 hasAnchor" number="18.12">
@@ -1781,7 +1806,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="academic-integrity-and-ai-use" class="section level2 hasAnchor" number="18.14">
 <h2><span class="header-section-number">18.14</span> Academic Integrity and AI Use<a href="references.html#academic-integrity-and-ai-use" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>International Center for Academic Integrity.</strong> “The Fundamental Values of Academic Integrity” (3rd ed.). <a href="https://academicintegrity.org/" class="uri">https://academicintegrity.org/</a></p>
-<p><strong>OpenAI.</strong> (2023). “Educator considerations for ChatGPT.” <a href="https://platform.openai.com/docs/chatgpt-education" class="uri">https://platform.openai.com/docs/chatgpt-education</a></p>
+<p><strong>U.S. Department of Education.</strong> <a href="https://studentprivacy.ed.gov/ferpa">Protecting student privacy under FERPA</a>.</p>
 <p><strong>Mollick, E. R. &amp; Mollick, L.</strong> (2023). “New modes of learning enabled by AI chatbots: Three methods and assignments.” <em>Available at SSRN</em>. <a href="https://dx.doi.org/10.2139/ssrn.4300783" class="uri">https://dx.doi.org/10.2139/ssrn.4300783</a></p>
 </div>
 <div id="statistical-computing-methods" class="section level2 hasAnchor" number="18.15">
@@ -1799,6 +1824,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="bayesian-statistics" class="section level2 hasAnchor" number="18.17">
 <h2><span class="header-section-number">18.17</span> Bayesian Statistics<a href="references.html#bayesian-statistics" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The next specialist topics are further reading for independent projects. They are outside the core R exercises.</p>
 <p><strong>Kruschke, J. K.</strong> (2014). <em>Doing Bayesian Data Analysis: A Tutorial with R, JAGS, and Stan</em> (2nd ed.). Academic Press. ISBN: 978-0124058880.</p>
 <p><strong>McElreath, R.</strong> (2020). <em>Statistical Rethinking: A Bayesian Course with Examples in R and Stan</em> (2nd ed.). Chapman and Hall/CRC. ISBN: 978-0367139919.</p>
 <p><strong>Gelman, A., Carlin, J. B., Stern, H. S., et al.</strong> (2013). <em>Bayesian Data Analysis</em> (3rd ed.). Chapman and Hall/CRC. ISBN: 978-1439840955.</p>
@@ -1839,28 +1865,56 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">18.24</span> Conference Proceedings<a href="references.html#conference-proceedings" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>New England Symposium on Statistics in Sports (NESSIS).</strong> Annual conference proceedings. <a href="https://www.nessis.org/" class="uri">https://www.nessis.org/</a></p>
 <p><strong>MIT Sloan Sports Analytics Conference.</strong> Annual research paper competition winners. <a href="https://www.sloansportsconference.com/" class="uri">https://www.sloansportsconference.com/</a></p>
-<p><strong>Carnegie Mellon Sports Analytics Conference (CMSAC).</strong> Annual conference proceedings. <a href="http://www.stat.cmu.edu/cmsac/" class="uri">http://www.stat.cmu.edu/cmsac/</a></p>
+<p><strong>Carnegie Mellon Sports Analytics Conference (CMSAC).</strong> Annual conference proceedings. <a href="https://www.stat.cmu.edu/cmsac/conference/" class="uri">https://www.stat.cmu.edu/cmsac/conference/</a></p>
 </div>
 <div id="datasets-used-in-this-book" class="section level2 hasAnchor" number="18.25">
 <h2><span class="header-section-number">18.25</span> Datasets Used in This Book<a href="references.html#datasets-used-in-this-book" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p><strong>University of North Florida Athletics.</strong> (2024). UNF Ospreys athletics data. <a href="https://unfosprey.com/" class="uri">https://unfosprey.com/</a></p>
-<p><strong>NCAA.</strong> (2024). National Collegiate Athletic Association data. <a href="https://www.ncaa.org/sports/" class="uri">https://www.ncaa.org/sports/</a></p>
-<p><strong>IPEDS.</strong> Integrated Postsecondary Education Data System. <a href="https://nces.ed.gov/ipeds/" class="uri">https://nces.ed.gov/ipeds/</a></p>
-<p><em>Note: Many datasets used in this textbook are simulated or synthetic data created for educational purposes. Real-world data sources are credited where applicable.</em></p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Material</th>
+<th>Source and intended use</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Chapter 2 data.csv</code></td>
+<td>Course-supplied historical college athletics table used in Chapter 3 for import and filtering. The original collection year and data dictionary are unconfirmed. Treat conference labels as historical.</td>
+<td><a href="data/Chapter%202%20data.csv">Download the CSV</a> or use Canvas</td>
+</tr>
+<tr class="even">
+<td>Example games, players, attendance and salaries</td>
+<td>Teaching examples constructed in the chapters. Named teams are illustrative.</td>
+<td>Run the accompanying R code in order</td>
+</tr>
+<tr class="odd">
+<td>Performance tests and token examples</td>
+<td>Fictional observations and text for the two appendices</td>
+<td>Generated within each appendix</td>
+</tr>
+</tbody>
+</table>
+<p>For independent research, consult <a href="https://unfospreys.com/">UNF Athletics</a>, <a href="https://stats.ncaa.org/">NCAA statistics</a> or <a href="https://nces.ed.gov/ipeds/">IPEDS</a>. Check each source’s terms, date, population and definitions before combining data.</p>
 </div>
 <div id="how-to-cite-this-book-1" class="section level2 hasAnchor" number="18.26">
 <h2><span class="header-section-number">18.26</span> How to Cite This Book<a href="references.html#how-to-cite-this-book-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="apa-style-7th-edition" class="section level3 hasAnchor" number="18.26.1">
 <h3><span class="header-section-number">18.26.1</span> APA Style (7th edition)<a href="references.html#apa-style-7th-edition" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>[Author Name]. (2024). <em>Applied Sport Analytics with R: SPM4705</em>. University of North Florida.</p>
+<p>Davis, S. (2026). <em>Applied sport analytics with R: AI-enhanced insights and storytelling</em>. University of North Florida. <a href="https://sdav-lab.github.io/asarbook/" class="uri">https://sdav-lab.github.io/asarbook/</a></p>
 </div>
 <div id="mla-style-9th-edition" class="section level3 hasAnchor" number="18.26.2">
 <h3><span class="header-section-number">18.26.2</span> MLA Style (9th edition)<a href="references.html#mla-style-9th-edition" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>[Author Name]. <em>Applied Sport Analytics with R: SPM4705</em>. University of North Florida, 2024.</p>
+<p>Davis, Sean. <em>Applied Sport Analytics with R: AI-Enhanced Insights and Storytelling</em>. University of North Florida, 2026. <a href="https://sdav-lab.github.io/asarbook/" class="uri">https://sdav-lab.github.io/asarbook/</a>.</p>
 </div>
 <div id="chicago-style-17th-edition" class="section level3 hasAnchor" number="18.26.3">
 <h3><span class="header-section-number">18.26.3</span> Chicago Style (17th edition)<a href="references.html#chicago-style-17th-edition" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>[Author Name]. <em>Applied Sport Analytics with R: SPM4705</em>. University of North Florida, 2024.</p>
+<p>Davis, Sean. 2026. <em>Applied Sport Analytics with R: AI-Enhanced Insights and Storytelling</em>. University of North Florida. <a href="https://sdav-lab.github.io/asarbook/" class="uri">https://sdav-lab.github.io/asarbook/</a>.</p>
 </div>
 </div>
 <div id="license-and-attribution" class="section level2 hasAnchor" number="18.27">
@@ -1872,16 +1926,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="package-citations-in-r" class="section level2 hasAnchor" number="18.28">
 <h2><span class="header-section-number">18.28</span> Package Citations in R<a href="references.html#package-citations-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>To generate citations for R packages used in your own work, use:</p>
-<div class="sourceCode" id="cb1972"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1972-1"><a href="references.html#cb1972-1" tabindex="-1"></a><span class="co"># Cite R itself</span></span>
-<span id="cb1972-2"><a href="references.html#cb1972-2" tabindex="-1"></a><span class="fu">citation</span>()</span>
-<span id="cb1972-3"><a href="references.html#cb1972-3" tabindex="-1"></a></span>
-<span id="cb1972-4"><a href="references.html#cb1972-4" tabindex="-1"></a><span class="co"># Cite a specific package</span></span>
-<span id="cb1972-5"><a href="references.html#cb1972-5" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
-<span id="cb1972-6"><a href="references.html#cb1972-6" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;ggplot2&quot;</span>)</span>
-<span id="cb1972-7"><a href="references.html#cb1972-7" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;caret&quot;</span>)</span>
-<span id="cb1972-8"><a href="references.html#cb1972-8" tabindex="-1"></a></span>
-<span id="cb1972-9"><a href="references.html#cb1972-9" tabindex="-1"></a><span class="co"># Generate bibliography for multiple packages</span></span>
-<span id="cb1972-10"><a href="references.html#cb1972-10" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">write_bib</span>(<span class="fu">c</span>(<span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;caret&quot;</span>), <span class="st">&quot;my_packages.bib&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1866"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1866-1"><a href="references.html#cb1866-1" tabindex="-1"></a><span class="co"># Cite R itself</span></span>
+<span id="cb1866-2"><a href="references.html#cb1866-2" tabindex="-1"></a><span class="fu">citation</span>()</span>
+<span id="cb1866-3"><a href="references.html#cb1866-3" tabindex="-1"></a></span>
+<span id="cb1866-4"><a href="references.html#cb1866-4" tabindex="-1"></a><span class="co"># Cite a specific package</span></span>
+<span id="cb1866-5"><a href="references.html#cb1866-5" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
+<span id="cb1866-6"><a href="references.html#cb1866-6" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;ggplot2&quot;</span>)</span>
+<span id="cb1866-7"><a href="references.html#cb1866-7" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;caret&quot;</span>)</span>
+<span id="cb1866-8"><a href="references.html#cb1866-8" tabindex="-1"></a></span>
+<span id="cb1866-9"><a href="references.html#cb1866-9" tabindex="-1"></a><span class="co"># Generate bibliography for multiple packages</span></span>
+<span id="cb1866-10"><a href="references.html#cb1866-10" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">write_bib</span>(<span class="fu">c</span>(<span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;caret&quot;</span>), <span class="st">&quot;my_packages.bib&quot;</span>)</span></code></pre></div>
 </div>
 <div id="acknowledgments-1" class="section level2 hasAnchor" number="18.29">
 <h2><span class="header-section-number">18.29</span> Acknowledgments<a href="references.html#acknowledgments-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1898,21 +1952,31 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="further-reading" class="section level2 hasAnchor" number="18.30">
 <h2><span class="header-section-number">18.30</span> Further Reading<a href="references.html#further-reading" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>For topics beyond the scope of this textbook, we recommend:</p>
-<p><strong>For more advanced R programming:</strong>
-- Wickham, H. (2019). <em>Advanced R</em>
-- Wickham, H. &amp; Bryan, J. (2023). <em>R Packages</em></p>
-<p><strong>For specialized sport analytics:</strong>
-- Albert, J. &amp; Marchi, M. (2013). <em>Analyzing Baseball Data with R</em>
-- Lopez, M. J. (2020). <em>Handbook of Statistical Methods in Sports</em></p>
-<p><strong>For machine learning:</strong>
-- James, G., et al. (2021). <em>An Introduction to Statistical Learning</em>
-- Kuhn, M. &amp; Johnson, K. (2019). <em>Feature Engineering and Selection</em></p>
-<p><strong>For data visualization:</strong>
-- Healy, K. (2018). <em>Data Visualization: A Practical Introduction</em>
-- Wilke, C. O. (2019). <em>Fundamentals of Data Visualization</em></p>
-<p><strong>For reproducible research:</strong>
-- Xie, Y., et al. (2020). <em>R Markdown Cookbook</em>
-- Allaire, J. J., et al. (2024). <em>Quarto Documentation</em></p>
+<p><strong>For more advanced R programming:</strong></p>
+<ul>
+<li>Wickham, H. (2019). <em>Advanced R</em></li>
+<li>Wickham, H. &amp; Bryan, J. (2023). <em>R Packages</em></li>
+</ul>
+<p><strong>For specialized sport analytics:</strong></p>
+<ul>
+<li>Albert, J. &amp; Marchi, M. (2013). <em>Analyzing Baseball Data with R</em></li>
+<li>Albert, Glickman, Swartz and Koning, eds. (2017). <em>Handbook of Statistical Methods and Analyses in Sports</em></li>
+</ul>
+<p><strong>For machine learning:</strong></p>
+<ul>
+<li>James, G., et al. (2021). <em>An Introduction to Statistical Learning</em></li>
+<li>Kuhn, M. &amp; Johnson, K. (2019). <em>Feature Engineering and Selection</em></li>
+</ul>
+<p><strong>For data visualization:</strong></p>
+<ul>
+<li>Healy, K. (2018). <em>Data Visualization: A Practical Introduction</em></li>
+<li>Wilke, C. O. (2019). <em>Fundamentals of Data Visualization</em></li>
+</ul>
+<p><strong>For reproducible research:</strong></p>
+<ul>
+<li>Xie, Y., et al. (2020). <em>R Markdown Cookbook</em></li>
+<li>Allaire, J. J., et al. (2024). <em>Quarto Documentation</em></li>
+</ul>
 </div>
 <div id="online-learning-paths" class="section level2 hasAnchor" number="18.31">
 <h2><span class="header-section-number">18.31</span> Online Learning Paths<a href="references.html#online-learning-paths" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1921,7 +1985,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><strong>R Programming:</strong> Start with R for Data Science → Advanced R → R Packages</li>
 <li><strong>Statistics:</strong> Learning Statistics with R → An Introduction to Statistical Learning</li>
 <li><strong>Machine Learning:</strong> Applied Predictive Modeling → The Elements of Statistical Learning</li>
-<li><strong>Sport Analytics:</strong> This textbook → Handbook of Statistical Methods in Sports</li>
+<li><strong>Sport analytics</strong>. Follow the examples here with the handbook edited by Albert and colleagues.</li>
 <li><strong>Visualization:</strong> ggplot2 book → Data Visualization: A Practical Introduction</li>
 </ol>
 </div>
@@ -1939,28 +2003,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="resources-for-instructors" class="section level2 hasAnchor" number="18.33">
 <h2><span class="header-section-number">18.33</span> Resources for Instructors<a href="references.html#resources-for-instructors" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Instructors using this textbook can find additional resources at:
-- Sample syllabi and course schedules
-- Additional exercises and solutions
-- Datasets for class projects
-- Rubrics for assignments
-- Tips for integrating AI tools in coursework</p>
-<p><em>For instructor resources, please contact the author.</em></p>
+<p>The chapters include exercises and worked solutions. Instructors can use the practice checks for discussion. Ask the author about any separate course materials.</p>
 </div>
 <div id="updates-and-errata" class="section level2 hasAnchor" number="18.34">
 <h2><span class="header-section-number">18.34</span> Updates and Errata<a href="references.html#updates-and-errata" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>This is a living document that will be updated periodically. For the latest version, updates, and corrections:
-- Check the book’s GitHub repository
-- Subscribe to update notifications
-- Report errors or suggestions via GitHub Issues</p>
-<hr />
-<p><strong>Last updated:</strong> 2024</p>
-<p><strong>Version:</strong> 1.0</p>
-<p><strong>Platform:</strong> Built with R 4.5.3, bookdown 0.33, and knitr 1.51</p>
+<p>Report corrections through <a href="https://github.com/sdav-lab/asarbook/issues">GitHub Issues</a>. Include the chapter, section, example and expected result. Remove any private data first.</p>
+<p><strong>Edition built</strong> 2026-12-22</p>
+<p><strong>Platform:</strong> Built with R 4.6.2, bookdown 0.48, and knitr 1.52</p>
 </div>
 <div id="colophon" class="section level2 hasAnchor" number="18.35">
 <h2><span class="header-section-number">18.35</span> Colophon<a href="references.html#colophon" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>This book was written in RMarkdown using the <strong>bookdown</strong> package (Xie, 2016), which was built on top of R Markdown and <strong>knitr</strong> (Xie, 2015). The source is hosted on GitHub and automatically built using continuous integration.</p>
+<p>This book was written in R Markdown and rendered with <strong>bookdown</strong> and <strong>knitr</strong>.</p>
 <p><strong>Software versions:</strong></p>
 <table>
 <thead>
@@ -1974,22 +2027,22 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <tr class="odd">
 <td align="left">base</td>
 <td align="left">base</td>
-<td align="left">4.5.3</td>
+<td align="left">4.6.2</td>
 </tr>
 <tr class="even">
 <td align="left">bookdown</td>
 <td align="left">bookdown</td>
-<td align="left">0.33</td>
+<td align="left">0.48</td>
 </tr>
 <tr class="odd">
 <td align="left">knitr</td>
 <td align="left">knitr</td>
-<td align="left">1.51</td>
+<td align="left">1.52</td>
 </tr>
 <tr class="even">
 <td align="left">rmarkdown</td>
 <td align="left">rmarkdown</td>
-<td align="left">2.31</td>
+<td align="left">2.32</td>
 </tr>
 <tr class="odd">
 <td align="left">tidyverse</td>
@@ -1999,7 +2052,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <tr class="even">
 <td align="left">ggplot2</td>
 <td align="left">ggplot2</td>
-<td align="left">4.0.3</td>
+<td align="left">4.0.5</td>
 </tr>
 <tr class="odd">
 <td align="left">dplyr</td>
@@ -2009,7 +2062,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <tr class="even">
 <td align="left">caret</td>
 <td align="left">caret</td>
-<td align="left">7.0.1</td>
+<td align="left">7.1.0</td>
 </tr>
 <tr class="odd">
 <td align="left">randomForest</td>
@@ -2018,20 +2071,25 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 </tbody>
 </table>
-<p><strong>Build information:</strong>
-- Platform: x86_64-redhat-linux-gnu
-- Build date: 2026-07-30
-- Build tool: bookdown 0.33</p>
+<p><strong>Build information:</strong></p>
+<ul>
+<li>Platform: x86_64-redhat-linux-gnu</li>
+<li>Build date: 2026-12-22</li>
+<li>Build tool: bookdown 0.48</li>
+</ul>
 
 </div>
 </div>
+
+
+
             </section>
 
           </div>
         </div>
       </div>
-<a href="resources.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-
+<a href="resources.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="language-models.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
@@ -2051,10 +2109,7 @@ gitbook.start({
     "family": "sans",
     "size": 2
   },
-  "edit": {
-    "link": "https://github.com/sdav-lab/asarbook/edit/main/17-references.Rmd",
-    "text": "Edit"
-  },
+  "edit": null,
   "history": {
     "link": null,
     "text": null
