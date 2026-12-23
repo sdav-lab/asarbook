@@ -256,7 +256,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#chapter-overview-1"><i class="fa fa-check"></i><b>2.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#understanding-data-types"><i class="fa fa-check"></i><b>2.2</b> Understanding Data Types</a>
 <ul>
-<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> The Four Main Data Types</a></li>
+<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> Numbers, text, logical values and categories</a></li>
 <li class="chapter" data-level="2.2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#checking-data-types"><i class="fa fa-check"></i><b>2.2.2</b> Checking Data Types</a></li>
 <li class="chapter" data-level="2.2.3" data-path="r-fundamentals.html"><a href="r-fundamentals.html#your-turn-2.1"><i class="fa fa-check"></i><b>2.2.3</b> Your Turn 2.1</a></li>
 </ul></li>
@@ -829,6 +829,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.10.1" data-path="advanced-plotting.html"><a href="advanced-plotting.html#custom-color-palettes"><i class="fa fa-check"></i><b>9.10.1</b> Custom Color Palettes</a></li>
 <li class="chapter" data-level="9.10.2" data-path="advanced-plotting.html"><a href="advanced-plotting.html#watermark-and-logos"><i class="fa fa-check"></i><b>9.10.2</b> Watermark and Logos</a></li>
+<li class="chapter" data-level="9.10.3" data-path="advanced-plotting.html"><a href="advanced-plotting.html#check-a-multilayer-plot-with-ai"><i class="fa fa-check"></i><b>9.10.3</b> Check a multilayer plot with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="9.11" data-path="advanced-plotting.html"><a href="advanced-plotting.html#chapter-exercises-7"><i class="fa fa-check"></i><b>9.11</b> Chapter Exercises</a>
 <ul>
@@ -859,7 +860,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="10.5" data-path="storytelling.html"><a href="storytelling.html#color-theory-for-data-storytelling"><i class="fa fa-check"></i><b>10.5</b> Color Theory for Data Storytelling</a>
 <ul>
-<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color Psychology in Sports</a></li>
+<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color psychology in sports</a></li>
 <li class="chapter" data-level="10.5.2" data-path="storytelling.html"><a href="storytelling.html#sequential-color-schemes"><i class="fa fa-check"></i><b>10.5.2</b> Sequential Color Schemes</a></li>
 <li class="chapter" data-level="10.5.3" data-path="storytelling.html"><a href="storytelling.html#diverging-color-schemes"><i class="fa fa-check"></i><b>10.5.3</b> Diverging Color Schemes</a></li>
 <li class="chapter" data-level="10.5.4" data-path="storytelling.html"><a href="storytelling.html#qualitative-color-schemes"><i class="fa fa-check"></i><b>10.5.4</b> Qualitative Color Schemes</a></li>
@@ -1592,11 +1593,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="tokens-and-ids" class="section level2 hasAnchor" number="19.2">
 <h2><span class="header-section-number">A.2</span> Tokens and IDs<a href="language-models.html#tokens-and-ids" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>A tokenizer maps text to units, which can include parts of words, spaces and punctuation. Here each space separates words. Each word receives an integer ID. The magnitude of an ID says nothing about meaning.</p>
-<div class="sourceCode" id="cb1867"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1867-1"><a href="language-models.html#cb1867-1" tabindex="-1"></a>plays <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;guard passes to center&quot;</span>, <span class="st">&quot;forward passes to center&quot;</span>,</span>
-<span id="cb1867-2"><a href="language-models.html#cb1867-2" tabindex="-1"></a>           <span class="st">&quot;center passes to guard&quot;</span>, <span class="st">&quot;guard drives and scores&quot;</span>)</span>
-<span id="cb1867-3"><a href="language-models.html#cb1867-3" tabindex="-1"></a>words <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(plays, <span class="st">&quot; &quot;</span>)</span>
-<span id="cb1867-4"><a href="language-models.html#cb1867-4" tabindex="-1"></a>vocab <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">unlist</span>(words))</span>
-<span id="cb1867-5"><a href="language-models.html#cb1867-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">token =</span> vocab, <span class="at">id =</span> <span class="fu">seq_along</span>(vocab))</span></code></pre></div>
+<div class="sourceCode" id="cb1871"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1871-1"><a href="language-models.html#cb1871-1" tabindex="-1"></a>plays <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;guard passes to center&quot;</span>, <span class="st">&quot;forward passes to center&quot;</span>,</span>
+<span id="cb1871-2"><a href="language-models.html#cb1871-2" tabindex="-1"></a>           <span class="st">&quot;center passes to guard&quot;</span>, <span class="st">&quot;guard drives and scores&quot;</span>)</span>
+<span id="cb1871-3"><a href="language-models.html#cb1871-3" tabindex="-1"></a>words <span class="ot">&lt;-</span> <span class="fu">strsplit</span>(plays, <span class="st">&quot; &quot;</span>)</span>
+<span id="cb1871-4"><a href="language-models.html#cb1871-4" tabindex="-1"></a>vocab <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">unlist</span>(words))</span>
+<span id="cb1871-5"><a href="language-models.html#cb1871-5" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">token =</span> vocab, <span class="at">id =</span> <span class="fu">seq_along</span>(vocab))</span></code></pre></div>
 <pre><code>##     token id
 ## 1   guard  1
 ## 2  passes  2
@@ -1606,17 +1607,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 6  drives  6
 ## 7     and  7
 ## 8  scores  8</code></pre>
-<div class="sourceCode" id="cb1869"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1869-1"><a href="language-models.html#cb1869-1" tabindex="-1"></a><span class="fu">match</span>(words[[<span class="dv">1</span>]], vocab)</span></code></pre></div>
+<div class="sourceCode" id="cb1873"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1873-1"><a href="language-models.html#cb1873-1" tabindex="-1"></a><span class="fu">match</span>(words[[<span class="dv">1</span>]], vocab)</span></code></pre></div>
 <pre><code>## [1] 1 2 3 4</code></pre>
 </div>
 <div id="counting-to-learn" class="section level2 hasAnchor" number="19.3">
 <h2><span class="header-section-number">A.3</span> Counting to learn<a href="language-models.html#counting-to-learn" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>A bigram model looks back one token. Form pairs inside plays so the last word of one play cannot predict the first word of another.</p>
-<div class="sourceCode" id="cb1871"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1871-1"><a href="language-models.html#cb1871-1" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(words, <span class="cf">function</span>(x)</span>
-<span id="cb1871-2"><a href="language-models.html#cb1871-2" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">previous =</span> <span class="fu">head</span>(x, <span class="sc">-</span><span class="dv">1</span>), <span class="at">following =</span> <span class="fu">tail</span>(x, <span class="sc">-</span><span class="dv">1</span>))))</span>
-<span id="cb1871-3"><a href="language-models.html#cb1871-3" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">with</span>(pairs, <span class="fu">table</span>(previous, following))</span>
-<span id="cb1871-4"><a href="language-models.html#cb1871-4" tabindex="-1"></a>prob <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(counts, <span class="at">margin =</span> <span class="dv">1</span>)</span>
-<span id="cb1871-5"><a href="language-models.html#cb1871-5" tabindex="-1"></a>counts</span></code></pre></div>
+<div class="sourceCode" id="cb1875"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1875-1"><a href="language-models.html#cb1875-1" tabindex="-1"></a>pairs <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(words, <span class="cf">function</span>(x)</span>
+<span id="cb1875-2"><a href="language-models.html#cb1875-2" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">previous =</span> <span class="fu">head</span>(x, <span class="sc">-</span><span class="dv">1</span>), <span class="at">following =</span> <span class="fu">tail</span>(x, <span class="sc">-</span><span class="dv">1</span>))))</span>
+<span id="cb1875-3"><a href="language-models.html#cb1875-3" tabindex="-1"></a>counts <span class="ot">&lt;-</span> <span class="fu">with</span>(pairs, <span class="fu">table</span>(previous, following))</span>
+<span id="cb1875-4"><a href="language-models.html#cb1875-4" tabindex="-1"></a>prob <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(counts, <span class="at">margin =</span> <span class="dv">1</span>)</span>
+<span id="cb1875-5"><a href="language-models.html#cb1875-5" tabindex="-1"></a>counts</span></code></pre></div>
 <pre><code>##          following
 ## previous  and center drives guard passes scores to
 ##   and       0      0      0     0      0      1  0
@@ -1626,23 +1627,23 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##   guard     0      0      1     0      1      0  0
 ##   passes    0      0      0     0      0      0  3
 ##   to        0      2      0     1      0      0  0</code></pre>
-<div class="sourceCode" id="cb1873"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1873-1"><a href="language-models.html#cb1873-1" tabindex="-1"></a>prob[<span class="st">&quot;to&quot;</span>, ]</span></code></pre></div>
+<div class="sourceCode" id="cb1877"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1877-1"><a href="language-models.html#cb1877-1" tabindex="-1"></a>prob[<span class="st">&quot;to&quot;</span>, ]</span></code></pre></div>
 <pre><code>##       and    center    drives     guard    passes    scores        to 
 ## 0.0000000 0.6666667 0.0000000 0.3333333 0.0000000 0.0000000 0.0000000</code></pre>
-<div class="sourceCode" id="cb1875"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1875-1"><a href="language-models.html#cb1875-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(prob) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">&lt;</span> <span class="fl">1e-10</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb1879"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1879-1"><a href="language-models.html#cb1879-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">abs</span>(<span class="fu">rowSums</span>(prob) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">&lt;</span> <span class="fl">1e-10</span>))</span></code></pre></div>
 <p>“Center” follows “to” twice in three opportunities. The estimate is 2/3. A word such as “scores” never starts a pair here. Predicting after it would require another rule, such as falling back on overall frequencies.</p>
 </div>
 <div id="scores-softmax-and-temperature" class="section level2 hasAnchor" number="19.4">
 <h2><span class="header-section-number">A.4</span> Scores, softmax and temperature<a href="language-models.html#scores-softmax-and-temperature" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Suppose a different model assigns scores of 2, 1 and 0 to three candidates. Softmax exponentiates each score divided by a positive temperature and divides by their sum. Subtracting the largest score first avoids overly large exponentials.</p>
-<div class="sourceCode" id="cb1876"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1876-1"><a href="language-models.html#cb1876-1" tabindex="-1"></a>softmax <span class="ot">&lt;-</span> <span class="cf">function</span>(scores, <span class="at">temperature =</span> <span class="dv">1</span>) {</span>
-<span id="cb1876-2"><a href="language-models.html#cb1876-2" tabindex="-1"></a>  <span class="fu">stopifnot</span>(temperature <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
-<span id="cb1876-3"><a href="language-models.html#cb1876-3" tabindex="-1"></a>  weights <span class="ot">&lt;-</span> <span class="fu">exp</span>((scores <span class="sc">-</span> <span class="fu">max</span>(scores)) <span class="sc">/</span> temperature)</span>
-<span id="cb1876-4"><a href="language-models.html#cb1876-4" tabindex="-1"></a>  weights <span class="sc">/</span> <span class="fu">sum</span>(weights)</span>
-<span id="cb1876-5"><a href="language-models.html#cb1876-5" tabindex="-1"></a>}</span>
-<span id="cb1876-6"><a href="language-models.html#cb1876-6" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">center =</span> <span class="dv">2</span>, <span class="at">guard =</span> <span class="dv">1</span>, <span class="at">forward =</span> <span class="dv">0</span>)</span>
-<span id="cb1876-7"><a href="language-models.html#cb1876-7" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="at">cool =</span> .<span class="dv">5</span>, <span class="at">regular =</span> <span class="dv">1</span>, <span class="at">warm =</span> <span class="dv">2</span>),</span>
-<span id="cb1876-8"><a href="language-models.html#cb1876-8" tabindex="-1"></a>             <span class="cf">function</span>(t) <span class="fu">softmax</span>(scores, t)), <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1880"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1880-1"><a href="language-models.html#cb1880-1" tabindex="-1"></a>softmax <span class="ot">&lt;-</span> <span class="cf">function</span>(scores, <span class="at">temperature =</span> <span class="dv">1</span>) {</span>
+<span id="cb1880-2"><a href="language-models.html#cb1880-2" tabindex="-1"></a>  <span class="fu">stopifnot</span>(temperature <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb1880-3"><a href="language-models.html#cb1880-3" tabindex="-1"></a>  weights <span class="ot">&lt;-</span> <span class="fu">exp</span>((scores <span class="sc">-</span> <span class="fu">max</span>(scores)) <span class="sc">/</span> temperature)</span>
+<span id="cb1880-4"><a href="language-models.html#cb1880-4" tabindex="-1"></a>  weights <span class="sc">/</span> <span class="fu">sum</span>(weights)</span>
+<span id="cb1880-5"><a href="language-models.html#cb1880-5" tabindex="-1"></a>}</span>
+<span id="cb1880-6"><a href="language-models.html#cb1880-6" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">center =</span> <span class="dv">2</span>, <span class="at">guard =</span> <span class="dv">1</span>, <span class="at">forward =</span> <span class="dv">0</span>)</span>
+<span id="cb1880-7"><a href="language-models.html#cb1880-7" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="at">cool =</span> .<span class="dv">5</span>, <span class="at">regular =</span> <span class="dv">1</span>, <span class="at">warm =</span> <span class="dv">2</span>),</span>
+<span id="cb1880-8"><a href="language-models.html#cb1880-8" tabindex="-1"></a>             <span class="cf">function</span>(t) <span class="fu">softmax</span>(scores, t)), <span class="dv">3</span>)</span></code></pre></div>
 <pre><code>##          cool regular  warm
 ## center  0.867   0.665 0.506
 ## guard   0.117   0.245 0.307
@@ -1652,33 +1653,33 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="words-as-vectors" class="section level2 hasAnchor" number="19.5">
 <h2><span class="header-section-number">A.5</span> Words as vectors<a href="language-models.html#words-as-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>An embedding represents a token with a vector of numbers. In this invented two-dimensional example the axes mean passing and shooting. Learned dimensions rarely have such convenient names. Cosine similarity measures alignment and ignores length.</p>
-<div class="sourceCode" id="cb1878"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1878-1"><a href="language-models.html#cb1878-1" tabindex="-1"></a>cosine <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="fu">sum</span>(a <span class="sc">*</span> b) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(a<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">sum</span>(b<span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb1878-2"><a href="language-models.html#cb1878-2" tabindex="-1"></a>pass <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb1878-3"><a href="language-models.html#cb1878-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">assist =</span> <span class="fu">cosine</span>(pass, <span class="fu">c</span>(.<span class="dv">9</span>, .<span class="dv">1</span>)), <span class="at">shot =</span> <span class="fu">cosine</span>(pass, <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">9</span>)))</span></code></pre></div>
+<div class="sourceCode" id="cb1882"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1882-1"><a href="language-models.html#cb1882-1" tabindex="-1"></a>cosine <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) <span class="fu">sum</span>(a <span class="sc">*</span> b) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(a<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">sum</span>(b<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb1882-2"><a href="language-models.html#cb1882-2" tabindex="-1"></a>pass <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb1882-3"><a href="language-models.html#cb1882-3" tabindex="-1"></a><span class="fu">c</span>(<span class="at">assist =</span> <span class="fu">cosine</span>(pass, <span class="fu">c</span>(.<span class="dv">9</span>, .<span class="dv">1</span>)), <span class="at">shot =</span> <span class="fu">cosine</span>(pass, <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">9</span>)))</span></code></pre></div>
 <pre><code>##    assist      shot 
 ## 0.9938837 0.1104315</code></pre>
 </div>
 <div id="attention" class="section level2 hasAnchor" number="19.6">
 <h2><span class="header-section-number">A.6</span> Attention<a href="language-models.html#attention" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>For a single attention head, a query describes what the current position seeks. Keys describe earlier positions. Their dot products with the query give relevance scores. The weighted average of the value vectors passes information forward. Here the query favors the first coordinate. Predict which row will receive the greater weight.</p>
-<div class="sourceCode" id="cb1880"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1880-1"><a href="language-models.html#cb1880-1" tabindex="-1"></a>query <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb1880-2"><a href="language-models.html#cb1880-2" tabindex="-1"></a>keys <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">guard =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>), <span class="at">passes =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
-<span id="cb1880-3"><a href="language-models.html#cb1880-3" tabindex="-1"></a>values <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">guard =</span> <span class="fu">c</span>(.<span class="dv">8</span>, .<span class="dv">2</span>), <span class="at">passes =</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">9</span>))</span>
-<span id="cb1880-4"><a href="language-models.html#cb1880-4" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">softmax</span>(<span class="fu">drop</span>(keys <span class="sc">%*%</span> query) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(query)))</span>
-<span id="cb1880-5"><a href="language-models.html#cb1880-5" tabindex="-1"></a>weights</span></code></pre></div>
+<div class="sourceCode" id="cb1884"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1884-1"><a href="language-models.html#cb1884-1" tabindex="-1"></a>query <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb1884-2"><a href="language-models.html#cb1884-2" tabindex="-1"></a>keys <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">guard =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>), <span class="at">passes =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
+<span id="cb1884-3"><a href="language-models.html#cb1884-3" tabindex="-1"></a>values <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">guard =</span> <span class="fu">c</span>(.<span class="dv">8</span>, .<span class="dv">2</span>), <span class="at">passes =</span> <span class="fu">c</span>(.<span class="dv">1</span>, .<span class="dv">9</span>))</span>
+<span id="cb1884-4"><a href="language-models.html#cb1884-4" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">softmax</span>(<span class="fu">drop</span>(keys <span class="sc">%*%</span> query) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(query)))</span>
+<span id="cb1884-5"><a href="language-models.html#cb1884-5" tabindex="-1"></a>weights</span></code></pre></div>
 <pre><code>##     guard    passes 
 ## 0.8044297 0.1955703</code></pre>
-<div class="sourceCode" id="cb1882"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1882-1"><a href="language-models.html#cb1882-1" tabindex="-1"></a><span class="fu">drop</span>(weights <span class="sc">%*%</span> values)</span></code></pre></div>
+<div class="sourceCode" id="cb1886"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1886-1"><a href="language-models.html#cb1886-1" tabindex="-1"></a><span class="fu">drop</span>(weights <span class="sc">%*%</span> values)</span></code></pre></div>
 <pre><code>## [1] 0.6631008 0.3368992</code></pre>
 <p>The example contains only visible tokens. A causal mask prevents attention to future answers during training. For the full architecture, see <a href="https://arxiv.org/abs/1706.03762">Vaswani and colleagues, Attention Is All You Need</a>.</p>
 </div>
 <div id="learning-from-errors" class="section level2 hasAnchor" number="19.7">
 <h2><span class="header-section-number">A.7</span> Learning from errors<a href="language-models.html#learning-from-errors" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>If the next token is “center”, its loss is the negative natural logarithm of the probability assigned to it. Compare two predictions.</p>
-<div class="sourceCode" id="cb1884"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1884-1"><a href="language-models.html#cb1884-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">8</span>, .<span class="dv">2</span>)</span>
-<span id="cb1884-2"><a href="language-models.html#cb1884-2" tabindex="-1"></a><span class="sc">-</span><span class="fu">log</span>(p)</span></code></pre></div>
+<div class="sourceCode" id="cb1888"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1888-1"><a href="language-models.html#cb1888-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">c</span>(.<span class="dv">8</span>, .<span class="dv">2</span>)</span>
+<span id="cb1888-2"><a href="language-models.html#cb1888-2" tabindex="-1"></a><span class="sc">-</span><span class="fu">log</span>(p)</span></code></pre></div>
 <pre><code>## [1] 0.2231436 1.6094379</code></pre>
-<div class="sourceCode" id="cb1886"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1886-1"><a href="language-models.html#cb1886-1" tabindex="-1"></a><span class="fu">mean</span>(<span class="sc">-</span><span class="fu">log</span>(p))</span></code></pre></div>
+<div class="sourceCode" id="cb1890"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1890-1"><a href="language-models.html#cb1890-1" tabindex="-1"></a><span class="fu">mean</span>(<span class="sc">-</span><span class="fu">log</span>(p))</span></code></pre></div>
 <pre><code>## [1] 0.9162907</code></pre>
 <p>Averaging these losses gives cross-entropy for the two observed targets. A gradient tells us how a small change to each parameter affects loss. Gradient descent takes a small step in the direction that reduces loss locally. A large step may overshoot.</p>
 </div>

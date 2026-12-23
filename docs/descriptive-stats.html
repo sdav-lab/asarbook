@@ -256,7 +256,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#chapter-overview-1"><i class="fa fa-check"></i><b>2.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#understanding-data-types"><i class="fa fa-check"></i><b>2.2</b> Understanding Data Types</a>
 <ul>
-<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> The Four Main Data Types</a></li>
+<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> Numbers, text, logical values and categories</a></li>
 <li class="chapter" data-level="2.2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#checking-data-types"><i class="fa fa-check"></i><b>2.2.2</b> Checking Data Types</a></li>
 <li class="chapter" data-level="2.2.3" data-path="r-fundamentals.html"><a href="r-fundamentals.html#your-turn-2.1"><i class="fa fa-check"></i><b>2.2.3</b> Your Turn 2.1</a></li>
 </ul></li>
@@ -829,6 +829,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.10.1" data-path="advanced-plotting.html"><a href="advanced-plotting.html#custom-color-palettes"><i class="fa fa-check"></i><b>9.10.1</b> Custom Color Palettes</a></li>
 <li class="chapter" data-level="9.10.2" data-path="advanced-plotting.html"><a href="advanced-plotting.html#watermark-and-logos"><i class="fa fa-check"></i><b>9.10.2</b> Watermark and Logos</a></li>
+<li class="chapter" data-level="9.10.3" data-path="advanced-plotting.html"><a href="advanced-plotting.html#check-a-multilayer-plot-with-ai"><i class="fa fa-check"></i><b>9.10.3</b> Check a multilayer plot with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="9.11" data-path="advanced-plotting.html"><a href="advanced-plotting.html#chapter-exercises-7"><i class="fa fa-check"></i><b>9.11</b> Chapter Exercises</a>
 <ul>
@@ -859,7 +860,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="10.5" data-path="storytelling.html"><a href="storytelling.html#color-theory-for-data-storytelling"><i class="fa fa-check"></i><b>10.5</b> Color Theory for Data Storytelling</a>
 <ul>
-<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color Psychology in Sports</a></li>
+<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color psychology in sports</a></li>
 <li class="chapter" data-level="10.5.2" data-path="storytelling.html"><a href="storytelling.html#sequential-color-schemes"><i class="fa fa-check"></i><b>10.5.2</b> Sequential Color Schemes</a></li>
 <li class="chapter" data-level="10.5.3" data-path="storytelling.html"><a href="storytelling.html#diverging-color-schemes"><i class="fa fa-check"></i><b>10.5.3</b> Diverging Color Schemes</a></li>
 <li class="chapter" data-level="10.5.4" data-path="storytelling.html"><a href="storytelling.html#qualitative-color-schemes"><i class="fa fa-check"></i><b>10.5.4</b> Qualitative Color Schemes</a></li>
@@ -1588,8 +1589,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>The college athletics CSV is a historical course file. Other examples use constructed sports data. Run the code in order, starting with the packages below.</p>
 </blockquote>
-<div class="sourceCode" id="cb461"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb461-1"><a href="descriptive-stats.html#cb461-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb461-2"><a href="descriptive-stats.html#cb461-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div>
+<div class="sourceCode" id="cb469"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb469-1"><a href="descriptive-stats.html#cb469-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb469-2"><a href="descriptive-stats.html#cb469-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div>
 <div id="chapter-overview-3" class="section level2 hasAnchor" number="4.1">
 <h2><span class="header-section-number">4.1</span> Chapter Overview<a href="descriptive-stats.html#chapter-overview-3" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>In this chapter, you’ll learn how to summarize and describe data using statistical measures.</p>
@@ -1613,8 +1614,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ol>
 <p><strong>Before summarizing a dataset</strong></p>
 <p>Check what a row represents, identify duplicate IDs and verify units. Record how many observations you can use. Ask why a value is missing before excluding it.</p>
-<div class="sourceCode" id="cb462"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb462-1"><a href="descriptive-stats.html#cb462-1" tabindex="-1"></a>shots <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>), <span class="at">made =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>, <span class="cn">NA</span>, <span class="dv">7</span>), <span class="at">attempts =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">9</span>))</span>
-<span id="cb462-2"><a href="descriptive-stats.html#cb462-2" tabindex="-1"></a><span class="fu">subset</span>(shots, <span class="fu">duplicated</span>(id) <span class="sc">|</span> <span class="fu">is.na</span>(made) <span class="sc">|</span> made <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> made <span class="sc">&gt;</span> attempts)</span></code></pre></div>
+<div class="sourceCode" id="cb470"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb470-1"><a href="descriptive-stats.html#cb470-1" tabindex="-1"></a>shots <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">id =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">4</span>), <span class="at">made =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>, <span class="cn">NA</span>, <span class="dv">7</span>), <span class="at">attempts =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">9</span>))</span>
+<span id="cb470-2"><a href="descriptive-stats.html#cb470-2" tabindex="-1"></a><span class="fu">subset</span>(shots, <span class="fu">duplicated</span>(id) <span class="sc">|</span> <span class="fu">is.na</span>(made) <span class="sc">|</span> made <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> made <span class="sc">&gt;</span> attempts)</span></code></pre></div>
 <pre><code>##   id made attempts
 ## 2  2    5        4
 ## 3  2   NA        6</code></pre>
@@ -1626,100 +1627,100 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="mean-average" class="section level3 hasAnchor" number="4.2.1">
 <h3><span class="header-section-number">4.2.1</span> Mean (Average)<a href="descriptive-stats.html#mean-average" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <strong>mean</strong> is the sum divided by the count:</p>
-<div class="sourceCode" id="cb464"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb464-1"><a href="descriptive-stats.html#cb464-1" tabindex="-1"></a><span class="co"># Game attendance</span></span>
-<span id="cb464-2"><a href="descriptive-stats.html#cb464-2" tabindex="-1"></a>attendance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="dv">1567</span>, <span class="dv">1432</span>, <span class="dv">1890</span>, <span class="dv">1654</span>, <span class="dv">1234</span>, <span class="dv">1765</span>, <span class="dv">1543</span>)</span>
-<span id="cb464-3"><a href="descriptive-stats.html#cb464-3" tabindex="-1"></a></span>
-<span id="cb464-4"><a href="descriptive-stats.html#cb464-4" tabindex="-1"></a><span class="co"># Calculate mean</span></span>
-<span id="cb464-5"><a href="descriptive-stats.html#cb464-5" tabindex="-1"></a><span class="fu">mean</span>(attendance)</span></code></pre></div>
+<div class="sourceCode" id="cb472"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb472-1"><a href="descriptive-stats.html#cb472-1" tabindex="-1"></a><span class="co"># Game attendance</span></span>
+<span id="cb472-2"><a href="descriptive-stats.html#cb472-2" tabindex="-1"></a>attendance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="dv">1567</span>, <span class="dv">1432</span>, <span class="dv">1890</span>, <span class="dv">1654</span>, <span class="dv">1234</span>, <span class="dv">1765</span>, <span class="dv">1543</span>)</span>
+<span id="cb472-3"><a href="descriptive-stats.html#cb472-3" tabindex="-1"></a></span>
+<span id="cb472-4"><a href="descriptive-stats.html#cb472-4" tabindex="-1"></a><span class="co"># Calculate mean</span></span>
+<span id="cb472-5"><a href="descriptive-stats.html#cb472-5" tabindex="-1"></a><span class="fu">mean</span>(attendance)</span></code></pre></div>
 <pre><code>## [1] 1539.875</code></pre>
-<div class="sourceCode" id="cb466"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb466-1"><a href="descriptive-stats.html#cb466-1" tabindex="-1"></a><span class="co"># With missing values</span></span>
-<span id="cb466-2"><a href="descriptive-stats.html#cb466-2" tabindex="-1"></a>attendance_na <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="cn">NA</span>, <span class="dv">1432</span>, <span class="dv">1890</span>, <span class="dv">1654</span>)</span>
-<span id="cb466-3"><a href="descriptive-stats.html#cb466-3" tabindex="-1"></a><span class="fu">mean</span>(attendance_na, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb474"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb474-1"><a href="descriptive-stats.html#cb474-1" tabindex="-1"></a><span class="co"># With missing values</span></span>
+<span id="cb474-2"><a href="descriptive-stats.html#cb474-2" tabindex="-1"></a>attendance_na <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="cn">NA</span>, <span class="dv">1432</span>, <span class="dv">1890</span>, <span class="dv">1654</span>)</span>
+<span id="cb474-3"><a href="descriptive-stats.html#cb474-3" tabindex="-1"></a><span class="fu">mean</span>(attendance_na, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## [1] 1552.5</code></pre>
 <p><strong>When to use:</strong> Numeric data without extreme outliers</p>
 </div>
 <div id="median-middle-value" class="section level3 hasAnchor" number="4.2.2">
 <h3><span class="header-section-number">4.2.2</span> Median (Middle Value)<a href="descriptive-stats.html#median-middle-value" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <strong>median</strong> is the middle value when sorted:</p>
-<div class="sourceCode" id="cb468"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb468-1"><a href="descriptive-stats.html#cb468-1" tabindex="-1"></a><span class="co"># Calculate median</span></span>
-<span id="cb468-2"><a href="descriptive-stats.html#cb468-2" tabindex="-1"></a><span class="fu">median</span>(attendance)</span></code></pre></div>
+<div class="sourceCode" id="cb476"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb476-1"><a href="descriptive-stats.html#cb476-1" tabindex="-1"></a><span class="co"># Calculate median</span></span>
+<span id="cb476-2"><a href="descriptive-stats.html#cb476-2" tabindex="-1"></a><span class="fu">median</span>(attendance)</span></code></pre></div>
 <pre><code>## [1] 1555</code></pre>
-<div class="sourceCode" id="cb470"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb470-1"><a href="descriptive-stats.html#cb470-1" tabindex="-1"></a><span class="co"># Median is resistant to outliers</span></span>
-<span id="cb470-2"><a href="descriptive-stats.html#cb470-2" tabindex="-1"></a>data_with_outlier <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">1000</span>)</span>
-<span id="cb470-3"><a href="descriptive-stats.html#cb470-3" tabindex="-1"></a><span class="fu">mean</span>(data_with_outlier)    <span class="co"># Pulled up by outlier</span></span></code></pre></div>
+<div class="sourceCode" id="cb478"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb478-1"><a href="descriptive-stats.html#cb478-1" tabindex="-1"></a><span class="co"># Median is resistant to outliers</span></span>
+<span id="cb478-2"><a href="descriptive-stats.html#cb478-2" tabindex="-1"></a>data_with_outlier <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">1000</span>)</span>
+<span id="cb478-3"><a href="descriptive-stats.html#cb478-3" tabindex="-1"></a><span class="fu">mean</span>(data_with_outlier)    <span class="co"># Pulled up by outlier</span></span></code></pre></div>
 <pre><code>## [1] 179.1667</code></pre>
-<div class="sourceCode" id="cb472"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb472-1"><a href="descriptive-stats.html#cb472-1" tabindex="-1"></a><span class="fu">median</span>(data_with_outlier)  <span class="co"># Not affected</span></span></code></pre></div>
+<div class="sourceCode" id="cb480"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb480-1"><a href="descriptive-stats.html#cb480-1" tabindex="-1"></a><span class="fu">median</span>(data_with_outlier)  <span class="co"># Not affected</span></span></code></pre></div>
 <pre><code>## [1] 16.5</code></pre>
 <p><strong>When to use:</strong> When data has outliers or is skewed</p>
 </div>
 <div id="mode-most-frequent" class="section level3 hasAnchor" number="4.2.3">
 <h3><span class="header-section-number">4.2.3</span> Mode (Most Frequent)<a href="descriptive-stats.html#mode-most-frequent" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <strong>mode</strong> is the most common value. R doesn’t have a built-in mode function:</p>
-<div class="sourceCode" id="cb474"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb474-1"><a href="descriptive-stats.html#cb474-1" tabindex="-1"></a><span class="co"># Find mode manually</span></span>
-<span id="cb474-2"><a href="descriptive-stats.html#cb474-2" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>)</span>
-<span id="cb474-3"><a href="descriptive-stats.html#cb474-3" tabindex="-1"></a></span>
-<span id="cb474-4"><a href="descriptive-stats.html#cb474-4" tabindex="-1"></a><span class="co"># Create frequency table</span></span>
-<span id="cb474-5"><a href="descriptive-stats.html#cb474-5" tabindex="-1"></a><span class="fu">table</span>(positions)</span></code></pre></div>
+<div class="sourceCode" id="cb482"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb482-1"><a href="descriptive-stats.html#cb482-1" tabindex="-1"></a><span class="co"># Find mode manually</span></span>
+<span id="cb482-2"><a href="descriptive-stats.html#cb482-2" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>)</span>
+<span id="cb482-3"><a href="descriptive-stats.html#cb482-3" tabindex="-1"></a></span>
+<span id="cb482-4"><a href="descriptive-stats.html#cb482-4" tabindex="-1"></a><span class="co"># Create frequency table</span></span>
+<span id="cb482-5"><a href="descriptive-stats.html#cb482-5" tabindex="-1"></a><span class="fu">table</span>(positions)</span></code></pre></div>
 <pre><code>## positions
 ## C F G 
 ## 2 2 4</code></pre>
-<div class="sourceCode" id="cb476"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb476-1"><a href="descriptive-stats.html#cb476-1" tabindex="-1"></a><span class="co"># G appears most (4 times), so mode is &quot;G&quot;</span></span>
-<span id="cb476-2"><a href="descriptive-stats.html#cb476-2" tabindex="-1"></a></span>
-<span id="cb476-3"><a href="descriptive-stats.html#cb476-3" tabindex="-1"></a><span class="co"># Function to find mode</span></span>
-<span id="cb476-4"><a href="descriptive-stats.html#cb476-4" tabindex="-1"></a>get_mode <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb476-5"><a href="descriptive-stats.html#cb476-5" tabindex="-1"></a>  unique_x <span class="ot">&lt;-</span> <span class="fu">unique</span>(x)</span>
-<span id="cb476-6"><a href="descriptive-stats.html#cb476-6" tabindex="-1"></a>  unique_x[<span class="fu">which.max</span>(<span class="fu">tabulate</span>(<span class="fu">match</span>(x, unique_x)))]</span>
-<span id="cb476-7"><a href="descriptive-stats.html#cb476-7" tabindex="-1"></a>}</span>
-<span id="cb476-8"><a href="descriptive-stats.html#cb476-8" tabindex="-1"></a></span>
-<span id="cb476-9"><a href="descriptive-stats.html#cb476-9" tabindex="-1"></a><span class="fu">get_mode</span>(positions)</span></code></pre></div>
+<div class="sourceCode" id="cb484"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb484-1"><a href="descriptive-stats.html#cb484-1" tabindex="-1"></a><span class="co"># G appears most (4 times), so mode is &quot;G&quot;</span></span>
+<span id="cb484-2"><a href="descriptive-stats.html#cb484-2" tabindex="-1"></a></span>
+<span id="cb484-3"><a href="descriptive-stats.html#cb484-3" tabindex="-1"></a><span class="co"># Function to find mode</span></span>
+<span id="cb484-4"><a href="descriptive-stats.html#cb484-4" tabindex="-1"></a>get_mode <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb484-5"><a href="descriptive-stats.html#cb484-5" tabindex="-1"></a>  unique_x <span class="ot">&lt;-</span> <span class="fu">unique</span>(x)</span>
+<span id="cb484-6"><a href="descriptive-stats.html#cb484-6" tabindex="-1"></a>  unique_x[<span class="fu">which.max</span>(<span class="fu">tabulate</span>(<span class="fu">match</span>(x, unique_x)))]</span>
+<span id="cb484-7"><a href="descriptive-stats.html#cb484-7" tabindex="-1"></a>}</span>
+<span id="cb484-8"><a href="descriptive-stats.html#cb484-8" tabindex="-1"></a></span>
+<span id="cb484-9"><a href="descriptive-stats.html#cb484-9" tabindex="-1"></a><span class="fu">get_mode</span>(positions)</span></code></pre></div>
 <pre><code>## [1] &quot;G&quot;</code></pre>
 <p><strong>When to use:</strong> Categorical data</p>
 </div>
 <div id="comparing-central-tendency-measures" class="section level3 hasAnchor" number="4.2.4">
 <h3><span class="header-section-number">4.2.4</span> Comparing Central Tendency Measures<a href="descriptive-stats.html#comparing-central-tendency-measures" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb478"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb478-1"><a href="descriptive-stats.html#cb478-1" tabindex="-1"></a><span class="co"># Symmetric data - all three similar</span></span>
-<span id="cb478-2"><a href="descriptive-stats.html#cb478-2" tabindex="-1"></a>symmetric <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">18</span>, <span class="dv">20</span>)</span>
-<span id="cb478-3"><a href="descriptive-stats.html#cb478-3" tabindex="-1"></a><span class="fu">mean</span>(symmetric)</span></code></pre></div>
+<div class="sourceCode" id="cb486"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb486-1"><a href="descriptive-stats.html#cb486-1" tabindex="-1"></a><span class="co"># Symmetric data - all three similar</span></span>
+<span id="cb486-2"><a href="descriptive-stats.html#cb486-2" tabindex="-1"></a>symmetric <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">18</span>, <span class="dv">20</span>)</span>
+<span id="cb486-3"><a href="descriptive-stats.html#cb486-3" tabindex="-1"></a><span class="fu">mean</span>(symmetric)</span></code></pre></div>
 <pre><code>## [1] 15</code></pre>
-<div class="sourceCode" id="cb480"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb480-1"><a href="descriptive-stats.html#cb480-1" tabindex="-1"></a><span class="fu">median</span>(symmetric)</span></code></pre></div>
+<div class="sourceCode" id="cb488"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb488-1"><a href="descriptive-stats.html#cb488-1" tabindex="-1"></a><span class="fu">median</span>(symmetric)</span></code></pre></div>
 <pre><code>## [1] 15</code></pre>
-<div class="sourceCode" id="cb482"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb482-1"><a href="descriptive-stats.html#cb482-1" tabindex="-1"></a><span class="co"># Right-skewed data - mean &gt; median</span></span>
-<span id="cb482-2"><a href="descriptive-stats.html#cb482-2" tabindex="-1"></a>right_skewed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">18</span>, <span class="dv">100</span>)</span>
-<span id="cb482-3"><a href="descriptive-stats.html#cb482-3" tabindex="-1"></a><span class="fu">mean</span>(right_skewed)</span></code></pre></div>
+<div class="sourceCode" id="cb490"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb490-1"><a href="descriptive-stats.html#cb490-1" tabindex="-1"></a><span class="co"># Right-skewed data - mean &gt; median</span></span>
+<span id="cb490-2"><a href="descriptive-stats.html#cb490-2" tabindex="-1"></a>right_skewed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">18</span>, <span class="dv">100</span>)</span>
+<span id="cb490-3"><a href="descriptive-stats.html#cb490-3" tabindex="-1"></a><span class="fu">mean</span>(right_skewed)</span></code></pre></div>
 <pre><code>## [1] 26.42857</code></pre>
-<div class="sourceCode" id="cb484"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb484-1"><a href="descriptive-stats.html#cb484-1" tabindex="-1"></a><span class="fu">median</span>(right_skewed)</span></code></pre></div>
+<div class="sourceCode" id="cb492"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb492-1"><a href="descriptive-stats.html#cb492-1" tabindex="-1"></a><span class="fu">median</span>(right_skewed)</span></code></pre></div>
 <pre><code>## [1] 15</code></pre>
-<div class="sourceCode" id="cb486"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb486-1"><a href="descriptive-stats.html#cb486-1" tabindex="-1"></a><span class="co"># Left-skewed data - mean &lt; median</span></span>
-<span id="cb486-2"><a href="descriptive-stats.html#cb486-2" tabindex="-1"></a>left_skewed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">82</span>, <span class="dv">84</span>, <span class="dv">85</span>, <span class="dv">86</span>, <span class="dv">88</span>, <span class="dv">90</span>)</span>
-<span id="cb486-3"><a href="descriptive-stats.html#cb486-3" tabindex="-1"></a><span class="fu">mean</span>(left_skewed)</span></code></pre></div>
+<div class="sourceCode" id="cb494"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb494-1"><a href="descriptive-stats.html#cb494-1" tabindex="-1"></a><span class="co"># Left-skewed data - mean &lt; median</span></span>
+<span id="cb494-2"><a href="descriptive-stats.html#cb494-2" tabindex="-1"></a>left_skewed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">82</span>, <span class="dv">84</span>, <span class="dv">85</span>, <span class="dv">86</span>, <span class="dv">88</span>, <span class="dv">90</span>)</span>
+<span id="cb494-3"><a href="descriptive-stats.html#cb494-3" tabindex="-1"></a><span class="fu">mean</span>(left_skewed)</span></code></pre></div>
 <pre><code>## [1] 73.71429</code></pre>
-<div class="sourceCode" id="cb488"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb488-1"><a href="descriptive-stats.html#cb488-1" tabindex="-1"></a><span class="fu">median</span>(left_skewed)</span></code></pre></div>
+<div class="sourceCode" id="cb496"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb496-1"><a href="descriptive-stats.html#cb496-1" tabindex="-1"></a><span class="fu">median</span>(left_skewed)</span></code></pre></div>
 <pre><code>## [1] 85</code></pre>
 </div>
 <div id="visualizing-central-tendency" class="section level3 hasAnchor" number="4.2.5">
 <h3><span class="header-section-number">4.2.5</span> Visualizing Central Tendency<a href="descriptive-stats.html#visualizing-central-tendency" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A picture makes the mean-vs-median story obvious. Here we plot a right-skewed distribution of player salaries and mark both measures:</p>
-<div class="sourceCode" id="cb490"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb490-1"><a href="descriptive-stats.html#cb490-1" tabindex="-1"></a>salary_k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">48</span>, <span class="dv">52</span>, <span class="dv">55</span>, <span class="dv">58</span>, <span class="dv">61</span>, <span class="dv">65</span>, <span class="dv">70</span>, <span class="dv">72</span>, <span class="dv">125</span>)  <span class="co"># $000s; one star salary</span></span>
-<span id="cb490-2"><a href="descriptive-stats.html#cb490-2" tabindex="-1"></a></span>
-<span id="cb490-3"><a href="descriptive-stats.html#cb490-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(salary_k), <span class="fu">aes</span>(<span class="at">x =</span> salary_k)) <span class="sc">+</span></span>
-<span id="cb490-4"><a href="descriptive-stats.html#cb490-4" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">10</span>, <span class="at">fill =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
-<span id="cb490-5"><a href="descriptive-stats.html#cb490-5" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="fu">aes</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(salary_k)), <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb490-6"><a href="descriptive-stats.html#cb490-6" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="fu">aes</span>(<span class="at">xintercept =</span> <span class="fu">median</span>(salary_k)), <span class="at">color =</span> <span class="st">&quot;darkgreen&quot;</span>,</span>
-<span id="cb490-7"><a href="descriptive-stats.html#cb490-7" tabindex="-1"></a>             <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb490-8"><a href="descriptive-stats.html#cb490-8" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fu">mean</span>(salary_k), <span class="at">y =</span> <span class="fl">3.3</span>, <span class="at">label =</span> <span class="st">&quot;Mean&quot;</span>,</span>
-<span id="cb490-9"><a href="descriptive-stats.html#cb490-9" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
-<span id="cb490-10"><a href="descriptive-stats.html#cb490-10" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fu">median</span>(salary_k), <span class="at">y =</span> <span class="fl">3.6</span>, <span class="at">label =</span> <span class="st">&quot;Median&quot;</span>,</span>
-<span id="cb490-11"><a href="descriptive-stats.html#cb490-11" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">&quot;darkgreen&quot;</span>, <span class="at">hjust =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
-<span id="cb490-12"><a href="descriptive-stats.html#cb490-12" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Right-Skewed Salaries: the Mean Is Pulled Toward the Outlier&quot;</span>,</span>
-<span id="cb490-13"><a href="descriptive-stats.html#cb490-13" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Salary ($000s)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
-<span id="cb490-14"><a href="descriptive-stats.html#cb490-14" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb498"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb498-1"><a href="descriptive-stats.html#cb498-1" tabindex="-1"></a>salary_k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">48</span>, <span class="dv">52</span>, <span class="dv">55</span>, <span class="dv">58</span>, <span class="dv">61</span>, <span class="dv">65</span>, <span class="dv">70</span>, <span class="dv">72</span>, <span class="dv">125</span>)  <span class="co"># $000s; one star salary</span></span>
+<span id="cb498-2"><a href="descriptive-stats.html#cb498-2" tabindex="-1"></a></span>
+<span id="cb498-3"><a href="descriptive-stats.html#cb498-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(salary_k), <span class="fu">aes</span>(<span class="at">x =</span> salary_k)) <span class="sc">+</span></span>
+<span id="cb498-4"><a href="descriptive-stats.html#cb498-4" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">10</span>, <span class="at">fill =</span> <span class="st">&quot;steelblue&quot;</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb498-5"><a href="descriptive-stats.html#cb498-5" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="fu">aes</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(salary_k)), <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb498-6"><a href="descriptive-stats.html#cb498-6" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="fu">aes</span>(<span class="at">xintercept =</span> <span class="fu">median</span>(salary_k)), <span class="at">color =</span> <span class="st">&quot;darkgreen&quot;</span>,</span>
+<span id="cb498-7"><a href="descriptive-stats.html#cb498-7" tabindex="-1"></a>             <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb498-8"><a href="descriptive-stats.html#cb498-8" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fu">mean</span>(salary_k), <span class="at">y =</span> <span class="fl">3.3</span>, <span class="at">label =</span> <span class="st">&quot;Mean&quot;</span>,</span>
+<span id="cb498-9"><a href="descriptive-stats.html#cb498-9" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">&quot;red&quot;</span>, <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.1</span>) <span class="sc">+</span></span>
+<span id="cb498-10"><a href="descriptive-stats.html#cb498-10" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fu">median</span>(salary_k), <span class="at">y =</span> <span class="fl">3.6</span>, <span class="at">label =</span> <span class="st">&quot;Median&quot;</span>,</span>
+<span id="cb498-11"><a href="descriptive-stats.html#cb498-11" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">&quot;darkgreen&quot;</span>, <span class="at">hjust =</span> <span class="fl">1.1</span>) <span class="sc">+</span></span>
+<span id="cb498-12"><a href="descriptive-stats.html#cb498-12" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Right-Skewed Salaries: the Mean Is Pulled Toward the Outlier&quot;</span>,</span>
+<span id="cb498-13"><a href="descriptive-stats.html#cb498-13" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Salary ($000s)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Count&quot;</span>) <span class="sc">+</span></span>
+<span id="cb498-14"><a href="descriptive-stats.html#cb498-14" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
 <p><img src="spm4705_analytics_files/figure-html/ch4-hist-skew-1.png" alt="A long right tail of large salaries pulls the mean above the median." width="672" style="display: block; margin: auto;" /></p>
 <p>The single high salary drags the <strong>mean</strong> to the right, while the <strong>median</strong> stays near the typical player—exactly why the median is preferred for skewed data.</p>
 </div>
 <div id="your-turn-4.1" class="section level3 exercise hasAnchor" number="4.2.6">
 <h3><span class="header-section-number">4.2.6</span> Your Turn 4.1<a href="descriptive-stats.html#your-turn-4.1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Calculate mean and median for these player heights (in inches):</p>
-<div class="sourceCode" id="cb491"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb491-1"><a href="descriptive-stats.html#cb491-1" tabindex="-1"></a>heights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">68</span>, <span class="dv">80</span>, <span class="dv">74</span>, <span class="dv">76</span>, <span class="dv">73</span>, <span class="dv">69</span>, <span class="dv">77</span>, <span class="dv">71</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb499"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb499-1"><a href="descriptive-stats.html#cb499-1" tabindex="-1"></a>heights <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">72</span>, <span class="dv">75</span>, <span class="dv">68</span>, <span class="dv">80</span>, <span class="dv">74</span>, <span class="dv">76</span>, <span class="dv">73</span>, <span class="dv">69</span>, <span class="dv">77</span>, <span class="dv">71</span>)</span></code></pre></div>
 <ol style="list-style-type: lower-alpha">
 <li>Calculate mean height</li>
 <li>Calculate median height</li>
@@ -1735,79 +1736,79 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="range" class="section level3 hasAnchor" number="4.3.1">
 <h3><span class="header-section-number">4.3.1</span> Range<a href="descriptive-stats.html#range" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <strong>range</strong> is the difference between maximum and minimum:</p>
-<div class="sourceCode" id="cb492"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb492-1"><a href="descriptive-stats.html#cb492-1" tabindex="-1"></a>points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>)</span>
-<span id="cb492-2"><a href="descriptive-stats.html#cb492-2" tabindex="-1"></a></span>
-<span id="cb492-3"><a href="descriptive-stats.html#cb492-3" tabindex="-1"></a><span class="co"># Get min and max</span></span>
-<span id="cb492-4"><a href="descriptive-stats.html#cb492-4" tabindex="-1"></a><span class="fu">min</span>(points)</span></code></pre></div>
+<div class="sourceCode" id="cb500"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb500-1"><a href="descriptive-stats.html#cb500-1" tabindex="-1"></a>points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>)</span>
+<span id="cb500-2"><a href="descriptive-stats.html#cb500-2" tabindex="-1"></a></span>
+<span id="cb500-3"><a href="descriptive-stats.html#cb500-3" tabindex="-1"></a><span class="co"># Get min and max</span></span>
+<span id="cb500-4"><a href="descriptive-stats.html#cb500-4" tabindex="-1"></a><span class="fu">min</span>(points)</span></code></pre></div>
 <pre><code>## [1] 71</code></pre>
-<div class="sourceCode" id="cb494"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb494-1"><a href="descriptive-stats.html#cb494-1" tabindex="-1"></a><span class="fu">max</span>(points)</span></code></pre></div>
+<div class="sourceCode" id="cb502"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb502-1"><a href="descriptive-stats.html#cb502-1" tabindex="-1"></a><span class="fu">max</span>(points)</span></code></pre></div>
 <pre><code>## [1] 88</code></pre>
-<div class="sourceCode" id="cb496"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb496-1"><a href="descriptive-stats.html#cb496-1" tabindex="-1"></a><span class="co"># Calculate range</span></span>
-<span id="cb496-2"><a href="descriptive-stats.html#cb496-2" tabindex="-1"></a>range_value <span class="ot">&lt;-</span> <span class="fu">max</span>(points) <span class="sc">-</span> <span class="fu">min</span>(points)</span>
-<span id="cb496-3"><a href="descriptive-stats.html#cb496-3" tabindex="-1"></a>range_value</span></code></pre></div>
+<div class="sourceCode" id="cb504"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb504-1"><a href="descriptive-stats.html#cb504-1" tabindex="-1"></a><span class="co"># Calculate range</span></span>
+<span id="cb504-2"><a href="descriptive-stats.html#cb504-2" tabindex="-1"></a>range_value <span class="ot">&lt;-</span> <span class="fu">max</span>(points) <span class="sc">-</span> <span class="fu">min</span>(points)</span>
+<span id="cb504-3"><a href="descriptive-stats.html#cb504-3" tabindex="-1"></a>range_value</span></code></pre></div>
 <pre><code>## [1] 17</code></pre>
-<div class="sourceCode" id="cb498"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb498-1"><a href="descriptive-stats.html#cb498-1" tabindex="-1"></a><span class="co"># range() returns both min and max</span></span>
-<span id="cb498-2"><a href="descriptive-stats.html#cb498-2" tabindex="-1"></a><span class="fu">range</span>(points)</span></code></pre></div>
+<div class="sourceCode" id="cb506"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb506-1"><a href="descriptive-stats.html#cb506-1" tabindex="-1"></a><span class="co"># range() returns both min and max</span></span>
+<span id="cb506-2"><a href="descriptive-stats.html#cb506-2" tabindex="-1"></a><span class="fu">range</span>(points)</span></code></pre></div>
 <pre><code>## [1] 71 88</code></pre>
 </div>
 <div id="variance" class="section level3 hasAnchor" number="4.3.2">
 <h3><span class="header-section-number">4.3.2</span> Variance<a href="descriptive-stats.html#variance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Sample variance sums squared deviations from the mean and divides by <code>n - 1</code>. Estimating the mean uses one degree of freedom.</p>
-<div class="sourceCode" id="cb500"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb500-1"><a href="descriptive-stats.html#cb500-1" tabindex="-1"></a><span class="co"># Calculate variance</span></span>
-<span id="cb500-2"><a href="descriptive-stats.html#cb500-2" tabindex="-1"></a><span class="fu">var</span>(points)</span></code></pre></div>
+<div class="sourceCode" id="cb508"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb508-1"><a href="descriptive-stats.html#cb508-1" tabindex="-1"></a><span class="co"># Calculate variance</span></span>
+<span id="cb508-2"><a href="descriptive-stats.html#cb508-2" tabindex="-1"></a><span class="fu">var</span>(points)</span></code></pre></div>
 <pre><code>## [1] 32.47619</code></pre>
-<div class="sourceCode" id="cb502"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb502-1"><a href="descriptive-stats.html#cb502-1" tabindex="-1"></a><span class="co"># What it means:</span></span>
-<span id="cb502-2"><a href="descriptive-stats.html#cb502-2" tabindex="-1"></a><span class="co"># 1. Find mean</span></span>
-<span id="cb502-3"><a href="descriptive-stats.html#cb502-3" tabindex="-1"></a><span class="co"># 2. Find difference from mean for each value</span></span>
-<span id="cb502-4"><a href="descriptive-stats.html#cb502-4" tabindex="-1"></a><span class="co"># 3. Square those differences</span></span>
-<span id="cb502-5"><a href="descriptive-stats.html#cb502-5" tabindex="-1"></a><span class="co"># 4. Divide their sum by n - 1</span></span></code></pre></div>
+<div class="sourceCode" id="cb510"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb510-1"><a href="descriptive-stats.html#cb510-1" tabindex="-1"></a><span class="co"># What it means:</span></span>
+<span id="cb510-2"><a href="descriptive-stats.html#cb510-2" tabindex="-1"></a><span class="co"># 1. Find mean</span></span>
+<span id="cb510-3"><a href="descriptive-stats.html#cb510-3" tabindex="-1"></a><span class="co"># 2. Find difference from mean for each value</span></span>
+<span id="cb510-4"><a href="descriptive-stats.html#cb510-4" tabindex="-1"></a><span class="co"># 3. Square those differences</span></span>
+<span id="cb510-5"><a href="descriptive-stats.html#cb510-5" tabindex="-1"></a><span class="co"># 4. Divide their sum by n - 1</span></span></code></pre></div>
 <p><strong>Problem:</strong> Variance is in squared units (hard to interpret)</p>
 </div>
 <div id="standard-deviation" class="section level3 hasAnchor" number="4.3.3">
 <h3><span class="header-section-number">4.3.3</span> Standard Deviation<a href="descriptive-stats.html#standard-deviation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Standard deviation</strong> is the square root of variance:</p>
-<div class="sourceCode" id="cb503"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb503-1"><a href="descriptive-stats.html#cb503-1" tabindex="-1"></a><span class="co"># Calculate standard deviation</span></span>
-<span id="cb503-2"><a href="descriptive-stats.html#cb503-2" tabindex="-1"></a><span class="fu">sd</span>(points)</span></code></pre></div>
+<div class="sourceCode" id="cb511"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb511-1"><a href="descriptive-stats.html#cb511-1" tabindex="-1"></a><span class="co"># Calculate standard deviation</span></span>
+<span id="cb511-2"><a href="descriptive-stats.html#cb511-2" tabindex="-1"></a><span class="fu">sd</span>(points)</span></code></pre></div>
 <pre><code>## [1] 5.698789</code></pre>
-<div class="sourceCode" id="cb505"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb505-1"><a href="descriptive-stats.html#cb505-1" tabindex="-1"></a><span class="co"># Relationship to variance</span></span>
-<span id="cb505-2"><a href="descriptive-stats.html#cb505-2" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">var</span>(points))</span></code></pre></div>
+<div class="sourceCode" id="cb513"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb513-1"><a href="descriptive-stats.html#cb513-1" tabindex="-1"></a><span class="co"># Relationship to variance</span></span>
+<span id="cb513-2"><a href="descriptive-stats.html#cb513-2" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="fu">var</span>(points))</span></code></pre></div>
 <pre><code>## [1] 5.698789</code></pre>
-<div class="sourceCode" id="cb507"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb507-1"><a href="descriptive-stats.html#cb507-1" tabindex="-1"></a><span class="co"># The sample SD is about 5.70 points. It measures spread in scoring units.</span></span></code></pre></div>
+<div class="sourceCode" id="cb515"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb515-1"><a href="descriptive-stats.html#cb515-1" tabindex="-1"></a><span class="co"># The sample SD is about 5.70 points. It measures spread in scoring units.</span></span></code></pre></div>
 <p><strong>Rule of thumb:</strong> About 68% of data falls within 1 SD of the mean (for normal distributions)</p>
 </div>
 <div id="coefficient-of-variation" class="section level3 hasAnchor" number="4.3.4">
 <h3><span class="header-section-number">4.3.4</span> Coefficient of Variation<a href="descriptive-stats.html#coefficient-of-variation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>CV</strong> expresses SD as a percentage of the mean:</p>
-<div class="sourceCode" id="cb508"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb508-1"><a href="descriptive-stats.html#cb508-1" tabindex="-1"></a><span class="co"># Calculate CV</span></span>
-<span id="cb508-2"><a href="descriptive-stats.html#cb508-2" tabindex="-1"></a>points_cv <span class="ot">&lt;-</span> (<span class="fu">sd</span>(points) <span class="sc">/</span> <span class="fu">mean</span>(points)) <span class="sc">*</span> <span class="dv">100</span></span>
-<span id="cb508-3"><a href="descriptive-stats.html#cb508-3" tabindex="-1"></a>points_cv</span></code></pre></div>
+<div class="sourceCode" id="cb516"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb516-1"><a href="descriptive-stats.html#cb516-1" tabindex="-1"></a><span class="co"># Calculate CV</span></span>
+<span id="cb516-2"><a href="descriptive-stats.html#cb516-2" tabindex="-1"></a>points_cv <span class="ot">&lt;-</span> (<span class="fu">sd</span>(points) <span class="sc">/</span> <span class="fu">mean</span>(points)) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb516-3"><a href="descriptive-stats.html#cb516-3" tabindex="-1"></a>points_cv</span></code></pre></div>
 <pre><code>## [1] 7.136229</code></pre>
-<div class="sourceCode" id="cb510"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb510-1"><a href="descriptive-stats.html#cb510-1" tabindex="-1"></a><span class="co"># Useful for comparing variability across different scales</span></span></code></pre></div>
+<div class="sourceCode" id="cb518"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb518-1"><a href="descriptive-stats.html#cb518-1" tabindex="-1"></a><span class="co"># Useful for comparing variability across different scales</span></span></code></pre></div>
 </div>
 <div id="visualizing-spread" class="section level3 hasAnchor" number="4.3.5">
 <h3><span class="header-section-number">4.3.5</span> Visualizing Spread<a href="descriptive-stats.html#visualizing-spread" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Boxplots make differences in spread easy to see. These two teams have almost identical averages but very different consistency:</p>
-<div class="sourceCode" id="cb511"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb511-1"><a href="descriptive-stats.html#cb511-1" tabindex="-1"></a>spread_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb511-2"><a href="descriptive-stats.html#cb511-2" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Consistent&quot;</span>, <span class="st">&quot;Volatile&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>),</span>
-<span id="cb511-3"><a href="descriptive-stats.html#cb511-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">74</span>, <span class="dv">76</span>, <span class="dv">78</span>, <span class="dv">80</span>, <span class="dv">82</span>, <span class="dv">75</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">81</span>, <span class="dv">73</span>,</span>
-<span id="cb511-4"><a href="descriptive-stats.html#cb511-4" tabindex="-1"></a>             <span class="dv">60</span>, <span class="dv">95</span>, <span class="dv">68</span>, <span class="dv">90</span>, <span class="dv">72</span>, <span class="dv">88</span>, <span class="dv">65</span>, <span class="dv">92</span>, <span class="dv">70</span>, <span class="dv">85</span>)</span>
-<span id="cb511-5"><a href="descriptive-stats.html#cb511-5" tabindex="-1"></a>)</span>
-<span id="cb511-6"><a href="descriptive-stats.html#cb511-6" tabindex="-1"></a></span>
-<span id="cb511-7"><a href="descriptive-stats.html#cb511-7" tabindex="-1"></a><span class="fu">ggplot</span>(spread_df, <span class="fu">aes</span>(<span class="at">x =</span> team, <span class="at">y =</span> points, <span class="at">fill =</span> team)) <span class="sc">+</span></span>
-<span id="cb511-8"><a href="descriptive-stats.html#cb511-8" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.5</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb511-9"><a href="descriptive-stats.html#cb511-9" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.08</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb511-10"><a href="descriptive-stats.html#cb511-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Similar Average, Very Different Spread&quot;</span>,</span>
-<span id="cb511-11"><a href="descriptive-stats.html#cb511-11" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Points Scored&quot;</span>) <span class="sc">+</span></span>
-<span id="cb511-12"><a href="descriptive-stats.html#cb511-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb511-13"><a href="descriptive-stats.html#cb511-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb519"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb519-1"><a href="descriptive-stats.html#cb519-1" tabindex="-1"></a>spread_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb519-2"><a href="descriptive-stats.html#cb519-2" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Consistent&quot;</span>, <span class="st">&quot;Volatile&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>),</span>
+<span id="cb519-3"><a href="descriptive-stats.html#cb519-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">74</span>, <span class="dv">76</span>, <span class="dv">78</span>, <span class="dv">80</span>, <span class="dv">82</span>, <span class="dv">75</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">81</span>, <span class="dv">73</span>,</span>
+<span id="cb519-4"><a href="descriptive-stats.html#cb519-4" tabindex="-1"></a>             <span class="dv">60</span>, <span class="dv">95</span>, <span class="dv">68</span>, <span class="dv">90</span>, <span class="dv">72</span>, <span class="dv">88</span>, <span class="dv">65</span>, <span class="dv">92</span>, <span class="dv">70</span>, <span class="dv">85</span>)</span>
+<span id="cb519-5"><a href="descriptive-stats.html#cb519-5" tabindex="-1"></a>)</span>
+<span id="cb519-6"><a href="descriptive-stats.html#cb519-6" tabindex="-1"></a></span>
+<span id="cb519-7"><a href="descriptive-stats.html#cb519-7" tabindex="-1"></a><span class="fu">ggplot</span>(spread_df, <span class="fu">aes</span>(<span class="at">x =</span> team, <span class="at">y =</span> points, <span class="at">fill =</span> team)) <span class="sc">+</span></span>
+<span id="cb519-8"><a href="descriptive-stats.html#cb519-8" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.5</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb519-9"><a href="descriptive-stats.html#cb519-9" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.08</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb519-10"><a href="descriptive-stats.html#cb519-10" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Similar Average, Very Different Spread&quot;</span>,</span>
+<span id="cb519-11"><a href="descriptive-stats.html#cb519-11" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Points Scored&quot;</span>) <span class="sc">+</span></span>
+<span id="cb519-12"><a href="descriptive-stats.html#cb519-12" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb519-13"><a href="descriptive-stats.html#cb519-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
 <p><img src="spm4705_analytics_files/figure-html/ch4-box-spread-1.png" alt="Two teams have similar average scores but different spreads." width="672" style="display: block; margin: auto;" /></p>
 <p>Both teams average about 78 points, but the “Volatile” team’s box is far taller—standard deviation and IQR capture exactly this difference that the mean alone hides.</p>
 </div>
 <div id="your-turn-4.2" class="section level3 exercise hasAnchor" number="4.3.6">
 <h3><span class="header-section-number">4.3.6</span> Your Turn 4.2<a href="descriptive-stats.html#your-turn-4.2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Two teams’ scoring:</p>
-<div class="sourceCode" id="cb512"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb512-1"><a href="descriptive-stats.html#cb512-1" tabindex="-1"></a>team_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>, <span class="dv">74</span>, <span class="dv">83</span>)</span>
-<span id="cb512-2"><a href="descriptive-stats.html#cb512-2" tabindex="-1"></a>team_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">75</span>, <span class="dv">76</span>, <span class="dv">74</span>, <span class="dv">77</span>, <span class="dv">75</span>, <span class="dv">76</span>, <span class="dv">74</span>, <span class="dv">75</span>, <span class="dv">77</span>, <span class="dv">76</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb520"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb520-1"><a href="descriptive-stats.html#cb520-1" tabindex="-1"></a>team_a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>, <span class="dv">74</span>, <span class="dv">83</span>)</span>
+<span id="cb520-2"><a href="descriptive-stats.html#cb520-2" tabindex="-1"></a>team_b <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">75</span>, <span class="dv">76</span>, <span class="dv">74</span>, <span class="dv">77</span>, <span class="dv">75</span>, <span class="dv">76</span>, <span class="dv">74</span>, <span class="dv">75</span>, <span class="dv">77</span>, <span class="dv">76</span>)</span></code></pre></div>
 <ol style="list-style-type: lower-alpha">
 <li>Calculate mean for both teams</li>
 <li>Calculate SD for both teams</li>
@@ -1821,38 +1822,38 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Frequency tables</strong> show counts for categorical data.</p>
 <div id="simple-frequency-tables" class="section level3 hasAnchor" number="4.4.1">
 <h3><span class="header-section-number">4.4.1</span> Simple Frequency Tables<a href="descriptive-stats.html#simple-frequency-tables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb513"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb513-1"><a href="descriptive-stats.html#cb513-1" tabindex="-1"></a><span class="co"># Player positions</span></span>
-<span id="cb513-2"><a href="descriptive-stats.html#cb513-2" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>)</span>
-<span id="cb513-3"><a href="descriptive-stats.html#cb513-3" tabindex="-1"></a></span>
-<span id="cb513-4"><a href="descriptive-stats.html#cb513-4" tabindex="-1"></a><span class="co"># Create frequency table</span></span>
-<span id="cb513-5"><a href="descriptive-stats.html#cb513-5" tabindex="-1"></a>freq_table <span class="ot">&lt;-</span> <span class="fu">table</span>(positions)</span>
-<span id="cb513-6"><a href="descriptive-stats.html#cb513-6" tabindex="-1"></a>freq_table</span></code></pre></div>
+<div class="sourceCode" id="cb521"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb521-1"><a href="descriptive-stats.html#cb521-1" tabindex="-1"></a><span class="co"># Player positions</span></span>
+<span id="cb521-2"><a href="descriptive-stats.html#cb521-2" tabindex="-1"></a>positions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>)</span>
+<span id="cb521-3"><a href="descriptive-stats.html#cb521-3" tabindex="-1"></a></span>
+<span id="cb521-4"><a href="descriptive-stats.html#cb521-4" tabindex="-1"></a><span class="co"># Create frequency table</span></span>
+<span id="cb521-5"><a href="descriptive-stats.html#cb521-5" tabindex="-1"></a>freq_table <span class="ot">&lt;-</span> <span class="fu">table</span>(positions)</span>
+<span id="cb521-6"><a href="descriptive-stats.html#cb521-6" tabindex="-1"></a>freq_table</span></code></pre></div>
 <pre><code>## positions
 ## C F G 
 ## 2 4 4</code></pre>
-<div class="sourceCode" id="cb515"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb515-1"><a href="descriptive-stats.html#cb515-1" tabindex="-1"></a><span class="co"># Convert to percentages</span></span>
-<span id="cb515-2"><a href="descriptive-stats.html#cb515-2" tabindex="-1"></a><span class="fu">prop.table</span>(freq_table) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
+<div class="sourceCode" id="cb523"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb523-1"><a href="descriptive-stats.html#cb523-1" tabindex="-1"></a><span class="co"># Convert to percentages</span></span>
+<span id="cb523-2"><a href="descriptive-stats.html#cb523-2" tabindex="-1"></a><span class="fu">prop.table</span>(freq_table) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div>
 <pre><code>## positions
 ##  C  F  G 
 ## 20 40 40</code></pre>
-<div class="sourceCode" id="cb517"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb517-1"><a href="descriptive-stats.html#cb517-1" tabindex="-1"></a><span class="co"># Round percentages</span></span>
-<span id="cb517-2"><a href="descriptive-stats.html#cb517-2" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(freq_table) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb525"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb525-1"><a href="descriptive-stats.html#cb525-1" tabindex="-1"></a><span class="co"># Round percentages</span></span>
+<span id="cb525-2"><a href="descriptive-stats.html#cb525-2" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(freq_table) <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span></code></pre></div>
 <pre><code>## positions
 ##  C  F  G 
 ## 20 40 40</code></pre>
 </div>
 <div id="using-dplyr" class="section level3 hasAnchor" number="4.4.2">
 <h3><span class="header-section-number">4.4.2</span> Using dplyr<a href="descriptive-stats.html#using-dplyr" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb519"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb519-1"><a href="descriptive-stats.html#cb519-1" tabindex="-1"></a><span class="co"># Create data frame</span></span>
-<span id="cb519-2"><a href="descriptive-stats.html#cb519-2" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb519-3"><a href="descriptive-stats.html#cb519-3" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">paste</span>(<span class="st">&quot;Player&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>),</span>
-<span id="cb519-4"><a href="descriptive-stats.html#cb519-4" tabindex="-1"></a>  <span class="at">position =</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>)</span>
-<span id="cb519-5"><a href="descriptive-stats.html#cb519-5" tabindex="-1"></a>)</span>
-<span id="cb519-6"><a href="descriptive-stats.html#cb519-6" tabindex="-1"></a></span>
-<span id="cb519-7"><a href="descriptive-stats.html#cb519-7" tabindex="-1"></a><span class="co"># Count with dplyr (use explicit namespace to avoid conflicts)</span></span>
-<span id="cb519-8"><a href="descriptive-stats.html#cb519-8" tabindex="-1"></a>players <span class="sc">%&gt;%</span></span>
-<span id="cb519-9"><a href="descriptive-stats.html#cb519-9" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(position) <span class="sc">%&gt;%</span></span>
-<span id="cb519-10"><a href="descriptive-stats.html#cb519-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb527"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb527-1"><a href="descriptive-stats.html#cb527-1" tabindex="-1"></a><span class="co"># Create data frame</span></span>
+<span id="cb527-2"><a href="descriptive-stats.html#cb527-2" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb527-3"><a href="descriptive-stats.html#cb527-3" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">paste</span>(<span class="st">&quot;Player&quot;</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>),</span>
+<span id="cb527-4"><a href="descriptive-stats.html#cb527-4" tabindex="-1"></a>  <span class="at">position =</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>)</span>
+<span id="cb527-5"><a href="descriptive-stats.html#cb527-5" tabindex="-1"></a>)</span>
+<span id="cb527-6"><a href="descriptive-stats.html#cb527-6" tabindex="-1"></a></span>
+<span id="cb527-7"><a href="descriptive-stats.html#cb527-7" tabindex="-1"></a><span class="co"># Count with dplyr (use explicit namespace to avoid conflicts)</span></span>
+<span id="cb527-8"><a href="descriptive-stats.html#cb527-8" tabindex="-1"></a>players <span class="sc">%&gt;%</span></span>
+<span id="cb527-9"><a href="descriptive-stats.html#cb527-9" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">count</span>(position) <span class="sc">%&gt;%</span></span>
+<span id="cb527-10"><a href="descriptive-stats.html#cb527-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percentage =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div>
 <pre><code>##   position n percentage
 ## 1        C 2         20
 ## 2        F 4         40
@@ -1861,44 +1862,44 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="cross-tabulations" class="section level3 hasAnchor" number="4.4.3">
 <h3><span class="header-section-number">4.4.3</span> Cross-Tabulations<a href="descriptive-stats.html#cross-tabulations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Cross-tabs</strong> show relationships between two categorical variables:</p>
-<div class="sourceCode" id="cb521"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb521-1"><a href="descriptive-stats.html#cb521-1" tabindex="-1"></a><span class="co"># Create data</span></span>
-<span id="cb521-2"><a href="descriptive-stats.html#cb521-2" tabindex="-1"></a>team_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb521-3"><a href="descriptive-stats.html#cb521-3" tabindex="-1"></a>  <span class="at">division =</span> <span class="fu">c</span>(<span class="st">&quot;I&quot;</span>, <span class="st">&quot;I&quot;</span>, <span class="st">&quot;II&quot;</span>, <span class="st">&quot;II&quot;</span>, <span class="st">&quot;III&quot;</span>, <span class="st">&quot;III&quot;</span>, <span class="st">&quot;I&quot;</span>, <span class="st">&quot;II&quot;</span>),</span>
-<span id="cb521-4"><a href="descriptive-stats.html#cb521-4" tabindex="-1"></a>  <span class="at">classification =</span> <span class="fu">c</span>(<span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>, <span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>,</span>
-<span id="cb521-5"><a href="descriptive-stats.html#cb521-5" tabindex="-1"></a>                     <span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>, <span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>)</span>
-<span id="cb521-6"><a href="descriptive-stats.html#cb521-6" tabindex="-1"></a>)</span>
-<span id="cb521-7"><a href="descriptive-stats.html#cb521-7" tabindex="-1"></a></span>
-<span id="cb521-8"><a href="descriptive-stats.html#cb521-8" tabindex="-1"></a><span class="co"># Create cross-tabulation</span></span>
-<span id="cb521-9"><a href="descriptive-stats.html#cb521-9" tabindex="-1"></a><span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification)</span></code></pre></div>
+<div class="sourceCode" id="cb529"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb529-1"><a href="descriptive-stats.html#cb529-1" tabindex="-1"></a><span class="co"># Create data</span></span>
+<span id="cb529-2"><a href="descriptive-stats.html#cb529-2" tabindex="-1"></a>team_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb529-3"><a href="descriptive-stats.html#cb529-3" tabindex="-1"></a>  <span class="at">division =</span> <span class="fu">c</span>(<span class="st">&quot;I&quot;</span>, <span class="st">&quot;I&quot;</span>, <span class="st">&quot;II&quot;</span>, <span class="st">&quot;II&quot;</span>, <span class="st">&quot;III&quot;</span>, <span class="st">&quot;III&quot;</span>, <span class="st">&quot;I&quot;</span>, <span class="st">&quot;II&quot;</span>),</span>
+<span id="cb529-4"><a href="descriptive-stats.html#cb529-4" tabindex="-1"></a>  <span class="at">classification =</span> <span class="fu">c</span>(<span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>, <span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>,</span>
+<span id="cb529-5"><a href="descriptive-stats.html#cb529-5" tabindex="-1"></a>                     <span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>, <span class="st">&quot;Public&quot;</span>, <span class="st">&quot;Private&quot;</span>)</span>
+<span id="cb529-6"><a href="descriptive-stats.html#cb529-6" tabindex="-1"></a>)</span>
+<span id="cb529-7"><a href="descriptive-stats.html#cb529-7" tabindex="-1"></a></span>
+<span id="cb529-8"><a href="descriptive-stats.html#cb529-8" tabindex="-1"></a><span class="co"># Create cross-tabulation</span></span>
+<span id="cb529-9"><a href="descriptive-stats.html#cb529-9" tabindex="-1"></a><span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification)</span></code></pre></div>
 <pre><code>##      
 ##       Private Public
 ##   I         1      2
 ##   II        2      1
 ##   III       1      1</code></pre>
-<div class="sourceCode" id="cb523"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb523-1"><a href="descriptive-stats.html#cb523-1" tabindex="-1"></a><span class="co"># With row/column totals</span></span>
-<span id="cb523-2"><a href="descriptive-stats.html#cb523-2" tabindex="-1"></a><span class="fu">addmargins</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification))</span></code></pre></div>
+<div class="sourceCode" id="cb531"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb531-1"><a href="descriptive-stats.html#cb531-1" tabindex="-1"></a><span class="co"># With row/column totals</span></span>
+<span id="cb531-2"><a href="descriptive-stats.html#cb531-2" tabindex="-1"></a><span class="fu">addmargins</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification))</span></code></pre></div>
 <pre><code>##      
 ##       Private Public Sum
 ##   I         1      2   3
 ##   II        2      1   3
 ##   III       1      1   2
 ##   Sum       4      4   8</code></pre>
-<div class="sourceCode" id="cb525"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb525-1"><a href="descriptive-stats.html#cb525-1" tabindex="-1"></a><span class="co"># Proportions</span></span>
-<span id="cb525-2"><a href="descriptive-stats.html#cb525-2" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification))</span></code></pre></div>
+<div class="sourceCode" id="cb533"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb533-1"><a href="descriptive-stats.html#cb533-1" tabindex="-1"></a><span class="co"># Proportions</span></span>
+<span id="cb533-2"><a href="descriptive-stats.html#cb533-2" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification))</span></code></pre></div>
 <pre><code>##      
 ##       Private Public
 ##   I     0.125  0.250
 ##   II    0.250  0.125
 ##   III   0.125  0.125</code></pre>
-<div class="sourceCode" id="cb527"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb527-1"><a href="descriptive-stats.html#cb527-1" tabindex="-1"></a><span class="co"># Row proportions</span></span>
-<span id="cb527-2"><a href="descriptive-stats.html#cb527-2" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification), <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb535"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb535-1"><a href="descriptive-stats.html#cb535-1" tabindex="-1"></a><span class="co"># Row proportions</span></span>
+<span id="cb535-2"><a href="descriptive-stats.html#cb535-2" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification), <span class="dv">1</span>)</span></code></pre></div>
 <pre><code>##      
 ##         Private    Public
 ##   I   0.3333333 0.6666667
 ##   II  0.6666667 0.3333333
 ##   III 0.5000000 0.5000000</code></pre>
-<div class="sourceCode" id="cb529"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb529-1"><a href="descriptive-stats.html#cb529-1" tabindex="-1"></a><span class="co"># Column proportions</span></span>
-<span id="cb529-2"><a href="descriptive-stats.html#cb529-2" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification), <span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb537"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb537-1"><a href="descriptive-stats.html#cb537-1" tabindex="-1"></a><span class="co"># Column proportions</span></span>
+<span id="cb537-2"><a href="descriptive-stats.html#cb537-2" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(team_data<span class="sc">$</span>division, team_data<span class="sc">$</span>classification), <span class="dv">2</span>)</span></code></pre></div>
 <pre><code>##      
 ##       Private Public
 ##   I      0.25   0.50
@@ -1907,10 +1908,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="your-turn-4.3" class="section level3 exercise hasAnchor" number="4.4.4">
 <h3><span class="header-section-number">4.4.4</span> Your Turn 4.3<a href="descriptive-stats.html#your-turn-4.3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb531"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb531-1"><a href="descriptive-stats.html#cb531-1" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb531-2"><a href="descriptive-stats.html#cb531-2" tabindex="-1"></a>  <span class="at">day =</span> <span class="fu">c</span>(<span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>, <span class="st">&quot;Mon&quot;</span>, <span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>, <span class="st">&quot;Wed&quot;</span>, <span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>),</span>
-<span id="cb531-3"><a href="descriptive-stats.html#cb531-3" tabindex="-1"></a>  <span class="at">result =</span> <span class="fu">c</span>(<span class="st">&quot;W&quot;</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;L&quot;</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;L&quot;</span>, <span class="st">&quot;L&quot;</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;W&quot;</span>)</span>
-<span id="cb531-4"><a href="descriptive-stats.html#cb531-4" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb539"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb539-1"><a href="descriptive-stats.html#cb539-1" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb539-2"><a href="descriptive-stats.html#cb539-2" tabindex="-1"></a>  <span class="at">day =</span> <span class="fu">c</span>(<span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>, <span class="st">&quot;Mon&quot;</span>, <span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>, <span class="st">&quot;Wed&quot;</span>, <span class="st">&quot;Fri&quot;</span>, <span class="st">&quot;Sat&quot;</span>),</span>
+<span id="cb539-3"><a href="descriptive-stats.html#cb539-3" tabindex="-1"></a>  <span class="at">result =</span> <span class="fu">c</span>(<span class="st">&quot;W&quot;</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;L&quot;</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;L&quot;</span>, <span class="st">&quot;L&quot;</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;W&quot;</span>)</span>
+<span id="cb539-4"><a href="descriptive-stats.html#cb539-4" tabindex="-1"></a>)</span></code></pre></div>
 <ol style="list-style-type: lower-alpha">
 <li>Create frequency table for day of week</li>
 <li>Create frequency table for results</li>
@@ -1924,35 +1925,35 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p><strong>Percentiles</strong> divide data into 100 equal parts.</p>
 <div id="calculating-percentiles" class="section level3 hasAnchor" number="4.5.1">
 <h3><span class="header-section-number">4.5.1</span> Calculating Percentiles<a href="descriptive-stats.html#calculating-percentiles" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb532"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb532-1"><a href="descriptive-stats.html#cb532-1" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">72</span>, <span class="dv">78</span>, <span class="dv">81</span>, <span class="dv">84</span>, <span class="dv">87</span>, <span class="dv">89</span>, <span class="dv">91</span>, <span class="dv">93</span>, <span class="dv">95</span>)</span>
-<span id="cb532-2"><a href="descriptive-stats.html#cb532-2" tabindex="-1"></a></span>
-<span id="cb532-3"><a href="descriptive-stats.html#cb532-3" tabindex="-1"></a><span class="co"># 50th percentile (median)</span></span>
-<span id="cb532-4"><a href="descriptive-stats.html#cb532-4" tabindex="-1"></a><span class="fu">quantile</span>(scores, <span class="fl">0.50</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb540"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb540-1"><a href="descriptive-stats.html#cb540-1" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">72</span>, <span class="dv">78</span>, <span class="dv">81</span>, <span class="dv">84</span>, <span class="dv">87</span>, <span class="dv">89</span>, <span class="dv">91</span>, <span class="dv">93</span>, <span class="dv">95</span>)</span>
+<span id="cb540-2"><a href="descriptive-stats.html#cb540-2" tabindex="-1"></a></span>
+<span id="cb540-3"><a href="descriptive-stats.html#cb540-3" tabindex="-1"></a><span class="co"># 50th percentile (median)</span></span>
+<span id="cb540-4"><a href="descriptive-stats.html#cb540-4" tabindex="-1"></a><span class="fu">quantile</span>(scores, <span class="fl">0.50</span>)</span></code></pre></div>
 <pre><code>##  50% 
 ## 85.5</code></pre>
-<div class="sourceCode" id="cb534"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb534-1"><a href="descriptive-stats.html#cb534-1" tabindex="-1"></a><span class="co"># 25th and 75th percentiles</span></span>
-<span id="cb534-2"><a href="descriptive-stats.html#cb534-2" tabindex="-1"></a><span class="fu">quantile</span>(scores, <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.75</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb542"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb542-1"><a href="descriptive-stats.html#cb542-1" tabindex="-1"></a><span class="co"># 25th and 75th percentiles</span></span>
+<span id="cb542-2"><a href="descriptive-stats.html#cb542-2" tabindex="-1"></a><span class="fu">quantile</span>(scores, <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.75</span>))</span></code></pre></div>
 <pre><code>##   25%   75% 
 ## 78.75 90.50</code></pre>
-<div class="sourceCode" id="cb536"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb536-1"><a href="descriptive-stats.html#cb536-1" tabindex="-1"></a><span class="co"># Quartiles (0%, 25%, 50%, 75%, 100%)</span></span>
-<span id="cb536-2"><a href="descriptive-stats.html#cb536-2" tabindex="-1"></a><span class="fu">quantile</span>(scores)</span></code></pre></div>
+<div class="sourceCode" id="cb544"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb544-1"><a href="descriptive-stats.html#cb544-1" tabindex="-1"></a><span class="co"># Quartiles (0%, 25%, 50%, 75%, 100%)</span></span>
+<span id="cb544-2"><a href="descriptive-stats.html#cb544-2" tabindex="-1"></a><span class="fu">quantile</span>(scores)</span></code></pre></div>
 <pre><code>##    0%   25%   50%   75%  100% 
 ## 65.00 78.75 85.50 90.50 95.00</code></pre>
-<div class="sourceCode" id="cb538"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb538-1"><a href="descriptive-stats.html#cb538-1" tabindex="-1"></a><span class="co"># Specific percentiles</span></span>
-<span id="cb538-2"><a href="descriptive-stats.html#cb538-2" tabindex="-1"></a><span class="fu">quantile</span>(scores, <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.90</span>))  <span class="co"># 10th and 90th</span></span></code></pre></div>
+<div class="sourceCode" id="cb546"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb546-1"><a href="descriptive-stats.html#cb546-1" tabindex="-1"></a><span class="co"># Specific percentiles</span></span>
+<span id="cb546-2"><a href="descriptive-stats.html#cb546-2" tabindex="-1"></a><span class="fu">quantile</span>(scores, <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.90</span>))  <span class="co"># 10th and 90th</span></span></code></pre></div>
 <pre><code>##  10%  90% 
 ## 71.3 93.2</code></pre>
 </div>
 <div id="interquartile-range-iqr" class="section level3 hasAnchor" number="4.5.2">
 <h3><span class="header-section-number">4.5.2</span> Interquartile Range (IQR)<a href="descriptive-stats.html#interquartile-range-iqr" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>IQR</strong> is the range of the middle 50% of data:</p>
-<div class="sourceCode" id="cb540"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb540-1"><a href="descriptive-stats.html#cb540-1" tabindex="-1"></a><span class="co"># Calculate IQR</span></span>
-<span id="cb540-2"><a href="descriptive-stats.html#cb540-2" tabindex="-1"></a><span class="fu">IQR</span>(scores)</span></code></pre></div>
+<div class="sourceCode" id="cb548"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb548-1"><a href="descriptive-stats.html#cb548-1" tabindex="-1"></a><span class="co"># Calculate IQR</span></span>
+<span id="cb548-2"><a href="descriptive-stats.html#cb548-2" tabindex="-1"></a><span class="fu">IQR</span>(scores)</span></code></pre></div>
 <pre><code>## [1] 11.75</code></pre>
-<div class="sourceCode" id="cb542"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb542-1"><a href="descriptive-stats.html#cb542-1" tabindex="-1"></a><span class="co"># Manually</span></span>
-<span id="cb542-2"><a href="descriptive-stats.html#cb542-2" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.25</span>)</span>
-<span id="cb542-3"><a href="descriptive-stats.html#cb542-3" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.75</span>)</span>
-<span id="cb542-4"><a href="descriptive-stats.html#cb542-4" tabindex="-1"></a>q3 <span class="sc">-</span> q1</span></code></pre></div>
+<div class="sourceCode" id="cb550"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb550-1"><a href="descriptive-stats.html#cb550-1" tabindex="-1"></a><span class="co"># Manually</span></span>
+<span id="cb550-2"><a href="descriptive-stats.html#cb550-2" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.25</span>)</span>
+<span id="cb550-3"><a href="descriptive-stats.html#cb550-3" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.75</span>)</span>
+<span id="cb550-4"><a href="descriptive-stats.html#cb550-4" tabindex="-1"></a>q3 <span class="sc">-</span> q1</span></code></pre></div>
 <pre><code>##   75% 
 ## 11.75</code></pre>
 <p><strong>Why IQR is useful:</strong></p>
@@ -1975,17 +1976,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 </ol>
 <p><strong>Sport analytics example:</strong></p>
-<div class="sourceCode" id="cb544"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb544-1"><a href="descriptive-stats.html#cb544-1" tabindex="-1"></a><span class="co"># Team A scoring</span></span>
-<span id="cb544-2"><a href="descriptive-stats.html#cb544-2" tabindex="-1"></a>team_a_scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">74</span>, <span class="dv">76</span>, <span class="dv">78</span>, <span class="dv">80</span>, <span class="dv">82</span>)</span>
-<span id="cb544-3"><a href="descriptive-stats.html#cb544-3" tabindex="-1"></a>iqr_a <span class="ot">&lt;-</span> <span class="fu">IQR</span>(team_a_scores)</span>
-<span id="cb544-4"><a href="descriptive-stats.html#cb544-4" tabindex="-1"></a></span>
-<span id="cb544-5"><a href="descriptive-stats.html#cb544-5" tabindex="-1"></a><span class="co"># Team B scoring</span></span>
-<span id="cb544-6"><a href="descriptive-stats.html#cb544-6" tabindex="-1"></a>team_b_scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">70</span>, <span class="dv">80</span>, <span class="dv">90</span>, <span class="dv">95</span>)</span>
-<span id="cb544-7"><a href="descriptive-stats.html#cb544-7" tabindex="-1"></a>iqr_b <span class="ot">&lt;-</span> <span class="fu">IQR</span>(team_b_scores)</span>
-<span id="cb544-8"><a href="descriptive-stats.html#cb544-8" tabindex="-1"></a></span>
-<span id="cb544-9"><a href="descriptive-stats.html#cb544-9" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Team A IQR:&quot;</span>, iqr_a, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb552"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb552-1"><a href="descriptive-stats.html#cb552-1" tabindex="-1"></a><span class="co"># Team A scoring</span></span>
+<span id="cb552-2"><a href="descriptive-stats.html#cb552-2" tabindex="-1"></a>team_a_scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">74</span>, <span class="dv">76</span>, <span class="dv">78</span>, <span class="dv">80</span>, <span class="dv">82</span>)</span>
+<span id="cb552-3"><a href="descriptive-stats.html#cb552-3" tabindex="-1"></a>iqr_a <span class="ot">&lt;-</span> <span class="fu">IQR</span>(team_a_scores)</span>
+<span id="cb552-4"><a href="descriptive-stats.html#cb552-4" tabindex="-1"></a></span>
+<span id="cb552-5"><a href="descriptive-stats.html#cb552-5" tabindex="-1"></a><span class="co"># Team B scoring</span></span>
+<span id="cb552-6"><a href="descriptive-stats.html#cb552-6" tabindex="-1"></a>team_b_scores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">65</span>, <span class="dv">70</span>, <span class="dv">80</span>, <span class="dv">90</span>, <span class="dv">95</span>)</span>
+<span id="cb552-7"><a href="descriptive-stats.html#cb552-7" tabindex="-1"></a>iqr_b <span class="ot">&lt;-</span> <span class="fu">IQR</span>(team_b_scores)</span>
+<span id="cb552-8"><a href="descriptive-stats.html#cb552-8" tabindex="-1"></a></span>
+<span id="cb552-9"><a href="descriptive-stats.html#cb552-9" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Team A IQR:&quot;</span>, iqr_a, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Team A IQR: 4</code></pre>
-<div class="sourceCode" id="cb546"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb546-1"><a href="descriptive-stats.html#cb546-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Team B IQR:&quot;</span>, iqr_b, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb554"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb554-1"><a href="descriptive-stats.html#cb554-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Team B IQR:&quot;</span>, iqr_b, <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Team B IQR: 20</code></pre>
 <p><strong>Interpretation:</strong></p>
 <ul>
@@ -2018,42 +2019,42 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="five-number-summary" class="section level3 hasAnchor" number="4.5.3">
 <h3><span class="header-section-number">4.5.3</span> Five-Number Summary<a href="descriptive-stats.html#five-number-summary" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><code>fivenum()</code> uses Tukey hinges. The default quartiles in <code>summary()</code> use interpolation. These conventions can give different values, so specify the method.</p>
-<div class="sourceCode" id="cb548"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb548-1"><a href="descriptive-stats.html#cb548-1" tabindex="-1"></a><span class="co"># Min, Q1, Median, Q3, Max</span></span>
-<span id="cb548-2"><a href="descriptive-stats.html#cb548-2" tabindex="-1"></a><span class="fu">fivenum</span>(scores)</span></code></pre></div>
+<div class="sourceCode" id="cb556"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb556-1"><a href="descriptive-stats.html#cb556-1" tabindex="-1"></a><span class="co"># Min, Q1, Median, Q3, Max</span></span>
+<span id="cb556-2"><a href="descriptive-stats.html#cb556-2" tabindex="-1"></a><span class="fu">fivenum</span>(scores)</span></code></pre></div>
 <pre><code>## [1] 65.0 78.0 85.5 91.0 95.0</code></pre>
-<div class="sourceCode" id="cb550"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb550-1"><a href="descriptive-stats.html#cb550-1" tabindex="-1"></a><span class="co"># Or use summary()</span></span>
-<span id="cb550-2"><a href="descriptive-stats.html#cb550-2" tabindex="-1"></a><span class="fu">summary</span>(scores)</span></code></pre></div>
+<div class="sourceCode" id="cb558"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb558-1"><a href="descriptive-stats.html#cb558-1" tabindex="-1"></a><span class="co"># Or use summary()</span></span>
+<span id="cb558-2"><a href="descriptive-stats.html#cb558-2" tabindex="-1"></a><span class="fu">summary</span>(scores)</span></code></pre></div>
 <pre><code>##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
 ##   65.00   78.75   85.50   83.50   90.50   95.00</code></pre>
 </div>
 <div id="identifying-outliers" class="section level3 hasAnchor" number="4.5.4">
 <h3><span class="header-section-number">4.5.4</span> Identifying Outliers<a href="descriptive-stats.html#identifying-outliers" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Rule:</strong> Values beyond Q1 - 1.5×IQR or Q3 + 1.5×IQR are potential outliers</p>
-<div class="sourceCode" id="cb552"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb552-1"><a href="descriptive-stats.html#cb552-1" tabindex="-1"></a><span class="co"># Calculate outlier boundaries</span></span>
-<span id="cb552-2"><a href="descriptive-stats.html#cb552-2" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.25</span>)</span>
-<span id="cb552-3"><a href="descriptive-stats.html#cb552-3" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.75</span>)</span>
-<span id="cb552-4"><a href="descriptive-stats.html#cb552-4" tabindex="-1"></a>iqr <span class="ot">&lt;-</span> <span class="fu">IQR</span>(scores)</span>
-<span id="cb552-5"><a href="descriptive-stats.html#cb552-5" tabindex="-1"></a></span>
-<span id="cb552-6"><a href="descriptive-stats.html#cb552-6" tabindex="-1"></a>lower_bound <span class="ot">&lt;-</span> q1 <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr</span>
-<span id="cb552-7"><a href="descriptive-stats.html#cb552-7" tabindex="-1"></a>upper_bound <span class="ot">&lt;-</span> q3 <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr</span>
-<span id="cb552-8"><a href="descriptive-stats.html#cb552-8" tabindex="-1"></a></span>
-<span id="cb552-9"><a href="descriptive-stats.html#cb552-9" tabindex="-1"></a><span class="co"># Find outliers</span></span>
-<span id="cb552-10"><a href="descriptive-stats.html#cb552-10" tabindex="-1"></a>scores[scores <span class="sc">&lt;</span> lower_bound <span class="sc">|</span> scores <span class="sc">&gt;</span> upper_bound]</span></code></pre></div>
+<div class="sourceCode" id="cb560"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb560-1"><a href="descriptive-stats.html#cb560-1" tabindex="-1"></a><span class="co"># Calculate outlier boundaries</span></span>
+<span id="cb560-2"><a href="descriptive-stats.html#cb560-2" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.25</span>)</span>
+<span id="cb560-3"><a href="descriptive-stats.html#cb560-3" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(scores, <span class="fl">0.75</span>)</span>
+<span id="cb560-4"><a href="descriptive-stats.html#cb560-4" tabindex="-1"></a>iqr <span class="ot">&lt;-</span> <span class="fu">IQR</span>(scores)</span>
+<span id="cb560-5"><a href="descriptive-stats.html#cb560-5" tabindex="-1"></a></span>
+<span id="cb560-6"><a href="descriptive-stats.html#cb560-6" tabindex="-1"></a>lower_bound <span class="ot">&lt;-</span> q1 <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr</span>
+<span id="cb560-7"><a href="descriptive-stats.html#cb560-7" tabindex="-1"></a>upper_bound <span class="ot">&lt;-</span> q3 <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr</span>
+<span id="cb560-8"><a href="descriptive-stats.html#cb560-8" tabindex="-1"></a></span>
+<span id="cb560-9"><a href="descriptive-stats.html#cb560-9" tabindex="-1"></a><span class="co"># Find outliers</span></span>
+<span id="cb560-10"><a href="descriptive-stats.html#cb560-10" tabindex="-1"></a>scores[scores <span class="sc">&lt;</span> lower_bound <span class="sc">|</span> scores <span class="sc">&gt;</span> upper_bound]</span></code></pre></div>
 <pre><code>## numeric(0)</code></pre>
 <p>A boxplot applies this same 1.5×IQR rule automatically—any point beyond the whiskers is drawn separately as a potential outlier:</p>
-<div class="sourceCode" id="cb554"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb554-1"><a href="descriptive-stats.html#cb554-1" tabindex="-1"></a>salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45000</span>, <span class="dv">48000</span>, <span class="dv">52000</span>, <span class="dv">55000</span>, <span class="dv">58000</span>, <span class="dv">61000</span>, <span class="dv">65000</span>, <span class="dv">125000</span>)</span>
-<span id="cb554-2"><a href="descriptive-stats.html#cb554-2" tabindex="-1"></a></span>
-<span id="cb554-3"><a href="descriptive-stats.html#cb554-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(salaries), <span class="fu">aes</span>(<span class="at">y =</span> salaries)) <span class="sc">+</span></span>
-<span id="cb554-4"><a href="descriptive-stats.html#cb554-4" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;lightcoral&quot;</span>, <span class="at">width =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb554-5"><a href="descriptive-stats.html#cb554-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;The Boxplot Flags the $125k Salary as an Outlier&quot;</span>,</span>
-<span id="cb554-6"><a href="descriptive-stats.html#cb554-6" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Salary ($)&quot;</span>, <span class="at">x =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb554-7"><a href="descriptive-stats.html#cb554-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb554-8"><a href="descriptive-stats.html#cb554-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks.x =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
+<div class="sourceCode" id="cb562"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb562-1"><a href="descriptive-stats.html#cb562-1" tabindex="-1"></a>salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45000</span>, <span class="dv">48000</span>, <span class="dv">52000</span>, <span class="dv">55000</span>, <span class="dv">58000</span>, <span class="dv">61000</span>, <span class="dv">65000</span>, <span class="dv">125000</span>)</span>
+<span id="cb562-2"><a href="descriptive-stats.html#cb562-2" tabindex="-1"></a></span>
+<span id="cb562-3"><a href="descriptive-stats.html#cb562-3" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(salaries), <span class="fu">aes</span>(<span class="at">y =</span> salaries)) <span class="sc">+</span></span>
+<span id="cb562-4"><a href="descriptive-stats.html#cb562-4" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">&quot;lightcoral&quot;</span>, <span class="at">width =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb562-5"><a href="descriptive-stats.html#cb562-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;The Boxplot Flags the $125k Salary as an Outlier&quot;</span>,</span>
+<span id="cb562-6"><a href="descriptive-stats.html#cb562-6" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Salary ($)&quot;</span>, <span class="at">x =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb562-7"><a href="descriptive-stats.html#cb562-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb562-8"><a href="descriptive-stats.html#cb562-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks.x =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
 <p><img src="spm4705_analytics_files/figure-html/ch4-box-outlier-1.png" alt="An unusually high salary appears above the upper whisker." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="your-turn-4.4" class="section level3 exercise hasAnchor" number="4.5.5">
 <h3><span class="header-section-number">4.5.5</span> Your Turn 4.4<a href="descriptive-stats.html#your-turn-4.4" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb555"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb555-1"><a href="descriptive-stats.html#cb555-1" tabindex="-1"></a>salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45000</span>, <span class="dv">48000</span>, <span class="dv">52000</span>, <span class="dv">55000</span>, <span class="dv">58000</span>, <span class="dv">61000</span>, <span class="dv">65000</span>, <span class="dv">125000</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb563"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb563-1"><a href="descriptive-stats.html#cb563-1" tabindex="-1"></a>salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45000</span>, <span class="dv">48000</span>, <span class="dv">52000</span>, <span class="dv">55000</span>, <span class="dv">58000</span>, <span class="dv">61000</span>, <span class="dv">65000</span>, <span class="dv">125000</span>)</span></code></pre></div>
 <ol style="list-style-type: lower-alpha">
 <li>Calculate the median salary</li>
 <li>Calculate Q1 and Q3</li>
@@ -2067,15 +2068,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">4.6</span> Summary Tables<a href="descriptive-stats.html#summary-tables" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="using-summary" class="section level3 hasAnchor" number="4.6.1">
 <h3><span class="header-section-number">4.6.1</span> Using summary()<a href="descriptive-stats.html#using-summary" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb556"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb556-1"><a href="descriptive-stats.html#cb556-1" tabindex="-1"></a><span class="co"># Create dataset</span></span>
-<span id="cb556-2"><a href="descriptive-stats.html#cb556-2" tabindex="-1"></a>player_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb556-3"><a href="descriptive-stats.html#cb556-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">28</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">7</span>, <span class="dv">19</span>, <span class="dv">24</span>, <span class="dv">16</span>),</span>
-<span id="cb556-4"><a href="descriptive-stats.html#cb556-4" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">12</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">10</span>),</span>
-<span id="cb556-5"><a href="descriptive-stats.html#cb556-5" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">4</span>)</span>
-<span id="cb556-6"><a href="descriptive-stats.html#cb556-6" tabindex="-1"></a>)</span>
-<span id="cb556-7"><a href="descriptive-stats.html#cb556-7" tabindex="-1"></a></span>
-<span id="cb556-8"><a href="descriptive-stats.html#cb556-8" tabindex="-1"></a><span class="co"># Quick summary</span></span>
-<span id="cb556-9"><a href="descriptive-stats.html#cb556-9" tabindex="-1"></a><span class="fu">summary</span>(player_stats)</span></code></pre></div>
+<div class="sourceCode" id="cb564"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb564-1"><a href="descriptive-stats.html#cb564-1" tabindex="-1"></a><span class="co"># Create dataset</span></span>
+<span id="cb564-2"><a href="descriptive-stats.html#cb564-2" tabindex="-1"></a>player_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb564-3"><a href="descriptive-stats.html#cb564-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">28</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">7</span>, <span class="dv">19</span>, <span class="dv">24</span>, <span class="dv">16</span>),</span>
+<span id="cb564-4"><a href="descriptive-stats.html#cb564-4" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">7</span>, <span class="dv">12</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">10</span>),</span>
+<span id="cb564-5"><a href="descriptive-stats.html#cb564-5" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">4</span>)</span>
+<span id="cb564-6"><a href="descriptive-stats.html#cb564-6" tabindex="-1"></a>)</span>
+<span id="cb564-7"><a href="descriptive-stats.html#cb564-7" tabindex="-1"></a></span>
+<span id="cb564-8"><a href="descriptive-stats.html#cb564-8" tabindex="-1"></a><span class="co"># Quick summary</span></span>
+<span id="cb564-9"><a href="descriptive-stats.html#cb564-9" tabindex="-1"></a><span class="fu">summary</span>(player_stats)</span></code></pre></div>
 <pre><code>##      points         rebounds        assists    
 ##  Min.   : 7.00   Min.   : 4.00   Min.   :2.00  
 ##  1st Qu.:15.25   1st Qu.: 6.00   1st Qu.:4.00  
@@ -2086,28 +2087,28 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="custom-summary-tables" class="section level3 hasAnchor" number="4.6.2">
 <h3><span class="header-section-number">4.6.2</span> Custom Summary Tables<a href="descriptive-stats.html#custom-summary-tables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb558"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb558-1"><a href="descriptive-stats.html#cb558-1" tabindex="-1"></a><span class="co"># Using dplyr</span></span>
-<span id="cb558-2"><a href="descriptive-stats.html#cb558-2" tabindex="-1"></a>player_stats <span class="sc">%&gt;%</span></span>
-<span id="cb558-3"><a href="descriptive-stats.html#cb558-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb558-4"><a href="descriptive-stats.html#cb558-4" tabindex="-1"></a>    <span class="at">avg_points =</span> <span class="fu">mean</span>(points),</span>
-<span id="cb558-5"><a href="descriptive-stats.html#cb558-5" tabindex="-1"></a>    <span class="at">sd_points =</span> <span class="fu">sd</span>(points),</span>
-<span id="cb558-6"><a href="descriptive-stats.html#cb558-6" tabindex="-1"></a>    <span class="at">min_points =</span> <span class="fu">min</span>(points),</span>
-<span id="cb558-7"><a href="descriptive-stats.html#cb558-7" tabindex="-1"></a>    <span class="at">max_points =</span> <span class="fu">max</span>(points),</span>
-<span id="cb558-8"><a href="descriptive-stats.html#cb558-8" tabindex="-1"></a>    <span class="at">median_points =</span> <span class="fu">median</span>(points)</span>
-<span id="cb558-9"><a href="descriptive-stats.html#cb558-9" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb566"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb566-1"><a href="descriptive-stats.html#cb566-1" tabindex="-1"></a><span class="co"># Using dplyr</span></span>
+<span id="cb566-2"><a href="descriptive-stats.html#cb566-2" tabindex="-1"></a>player_stats <span class="sc">%&gt;%</span></span>
+<span id="cb566-3"><a href="descriptive-stats.html#cb566-3" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb566-4"><a href="descriptive-stats.html#cb566-4" tabindex="-1"></a>    <span class="at">avg_points =</span> <span class="fu">mean</span>(points),</span>
+<span id="cb566-5"><a href="descriptive-stats.html#cb566-5" tabindex="-1"></a>    <span class="at">sd_points =</span> <span class="fu">sd</span>(points),</span>
+<span id="cb566-6"><a href="descriptive-stats.html#cb566-6" tabindex="-1"></a>    <span class="at">min_points =</span> <span class="fu">min</span>(points),</span>
+<span id="cb566-7"><a href="descriptive-stats.html#cb566-7" tabindex="-1"></a>    <span class="at">max_points =</span> <span class="fu">max</span>(points),</span>
+<span id="cb566-8"><a href="descriptive-stats.html#cb566-8" tabindex="-1"></a>    <span class="at">median_points =</span> <span class="fu">median</span>(points)</span>
+<span id="cb566-9"><a href="descriptive-stats.html#cb566-9" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>##   avg_points sd_points min_points max_points median_points
 ## 1       18.3  6.147267          7         28          18.5</code></pre>
-<div class="sourceCode" id="cb560"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb560-1"><a href="descriptive-stats.html#cb560-1" tabindex="-1"></a><span class="co"># Summary by group (if you had groups)</span></span>
-<span id="cb560-2"><a href="descriptive-stats.html#cb560-2" tabindex="-1"></a>player_stats2 <span class="ot">&lt;-</span> player_stats <span class="sc">%&gt;%</span></span>
-<span id="cb560-3"><a href="descriptive-stats.html#cb560-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">position =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>), <span class="at">length.out =</span> <span class="dv">10</span>))</span>
-<span id="cb560-4"><a href="descriptive-stats.html#cb560-4" tabindex="-1"></a></span>
-<span id="cb560-5"><a href="descriptive-stats.html#cb560-5" tabindex="-1"></a>player_stats2 <span class="sc">%&gt;%</span></span>
-<span id="cb560-6"><a href="descriptive-stats.html#cb560-6" tabindex="-1"></a>  <span class="fu">group_by</span>(position) <span class="sc">%&gt;%</span></span>
-<span id="cb560-7"><a href="descriptive-stats.html#cb560-7" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb560-8"><a href="descriptive-stats.html#cb560-8" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb560-9"><a href="descriptive-stats.html#cb560-9" tabindex="-1"></a>    <span class="at">avg_points =</span> <span class="fu">mean</span>(points),</span>
-<span id="cb560-10"><a href="descriptive-stats.html#cb560-10" tabindex="-1"></a>    <span class="at">sd_points =</span> <span class="fu">sd</span>(points)</span>
-<span id="cb560-11"><a href="descriptive-stats.html#cb560-11" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb568"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb568-1"><a href="descriptive-stats.html#cb568-1" tabindex="-1"></a><span class="co"># Summary by group (if you had groups)</span></span>
+<span id="cb568-2"><a href="descriptive-stats.html#cb568-2" tabindex="-1"></a>player_stats2 <span class="ot">&lt;-</span> player_stats <span class="sc">%&gt;%</span></span>
+<span id="cb568-3"><a href="descriptive-stats.html#cb568-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">position =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>), <span class="at">length.out =</span> <span class="dv">10</span>))</span>
+<span id="cb568-4"><a href="descriptive-stats.html#cb568-4" tabindex="-1"></a></span>
+<span id="cb568-5"><a href="descriptive-stats.html#cb568-5" tabindex="-1"></a>player_stats2 <span class="sc">%&gt;%</span></span>
+<span id="cb568-6"><a href="descriptive-stats.html#cb568-6" tabindex="-1"></a>  <span class="fu">group_by</span>(position) <span class="sc">%&gt;%</span></span>
+<span id="cb568-7"><a href="descriptive-stats.html#cb568-7" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb568-8"><a href="descriptive-stats.html#cb568-8" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb568-9"><a href="descriptive-stats.html#cb568-9" tabindex="-1"></a>    <span class="at">avg_points =</span> <span class="fu">mean</span>(points),</span>
+<span id="cb568-10"><a href="descriptive-stats.html#cb568-10" tabindex="-1"></a>    <span class="at">sd_points =</span> <span class="fu">sd</span>(points)</span>
+<span id="cb568-11"><a href="descriptive-stats.html#cb568-11" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>## # A tibble: 3 × 4
 ##   position     n avg_points sd_points
 ##   &lt;chr&gt;    &lt;int&gt;      &lt;dbl&gt;     &lt;dbl&gt;
@@ -2117,19 +2118,19 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="formatting-summary-tables" class="section level3 hasAnchor" number="4.6.3">
 <h3><span class="header-section-number">4.6.3</span> Formatting Summary Tables<a href="descriptive-stats.html#formatting-summary-tables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb562"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb562-1"><a href="descriptive-stats.html#cb562-1" tabindex="-1"></a><span class="co"># Create nicely formatted table</span></span>
-<span id="cb562-2"><a href="descriptive-stats.html#cb562-2" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
-<span id="cb562-3"><a href="descriptive-stats.html#cb562-3" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
-<span id="cb562-4"><a href="descriptive-stats.html#cb562-4" tabindex="-1"></a></span>
-<span id="cb562-5"><a href="descriptive-stats.html#cb562-5" tabindex="-1"></a>summary_table <span class="ot">&lt;-</span> player_stats <span class="sc">%&gt;%</span></span>
-<span id="cb562-6"><a href="descriptive-stats.html#cb562-6" tabindex="-1"></a>  <span class="fu">reframe</span>(</span>
-<span id="cb562-7"><a href="descriptive-stats.html#cb562-7" tabindex="-1"></a>    <span class="at">Statistic =</span> <span class="fu">c</span>(<span class="st">&quot;Mean&quot;</span>, <span class="st">&quot;SD&quot;</span>, <span class="st">&quot;Min&quot;</span>, <span class="st">&quot;Median&quot;</span>, <span class="st">&quot;Max&quot;</span>),</span>
-<span id="cb562-8"><a href="descriptive-stats.html#cb562-8" tabindex="-1"></a>    <span class="at">Points =</span> <span class="fu">c</span>(<span class="fu">mean</span>(points), <span class="fu">sd</span>(points), <span class="fu">min</span>(points), <span class="fu">median</span>(points), <span class="fu">max</span>(points)),</span>
-<span id="cb562-9"><a href="descriptive-stats.html#cb562-9" tabindex="-1"></a>    <span class="at">Rebounds =</span> <span class="fu">c</span>(<span class="fu">mean</span>(rebounds), <span class="fu">sd</span>(rebounds), <span class="fu">min</span>(rebounds), <span class="fu">median</span>(rebounds), <span class="fu">max</span>(rebounds)),</span>
-<span id="cb562-10"><a href="descriptive-stats.html#cb562-10" tabindex="-1"></a>    <span class="at">Assists =</span> <span class="fu">c</span>(<span class="fu">mean</span>(assists), <span class="fu">sd</span>(assists), <span class="fu">min</span>(assists), <span class="fu">median</span>(assists), <span class="fu">max</span>(assists))</span>
-<span id="cb562-11"><a href="descriptive-stats.html#cb562-11" tabindex="-1"></a>  )</span>
-<span id="cb562-12"><a href="descriptive-stats.html#cb562-12" tabindex="-1"></a></span>
-<span id="cb562-13"><a href="descriptive-stats.html#cb562-13" tabindex="-1"></a><span class="fu">kable</span>(summary_table, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb570"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb570-1"><a href="descriptive-stats.html#cb570-1" tabindex="-1"></a><span class="co"># Create nicely formatted table</span></span>
+<span id="cb570-2"><a href="descriptive-stats.html#cb570-2" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb570-3"><a href="descriptive-stats.html#cb570-3" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb570-4"><a href="descriptive-stats.html#cb570-4" tabindex="-1"></a></span>
+<span id="cb570-5"><a href="descriptive-stats.html#cb570-5" tabindex="-1"></a>summary_table <span class="ot">&lt;-</span> player_stats <span class="sc">%&gt;%</span></span>
+<span id="cb570-6"><a href="descriptive-stats.html#cb570-6" tabindex="-1"></a>  <span class="fu">reframe</span>(</span>
+<span id="cb570-7"><a href="descriptive-stats.html#cb570-7" tabindex="-1"></a>    <span class="at">Statistic =</span> <span class="fu">c</span>(<span class="st">&quot;Mean&quot;</span>, <span class="st">&quot;SD&quot;</span>, <span class="st">&quot;Min&quot;</span>, <span class="st">&quot;Median&quot;</span>, <span class="st">&quot;Max&quot;</span>),</span>
+<span id="cb570-8"><a href="descriptive-stats.html#cb570-8" tabindex="-1"></a>    <span class="at">Points =</span> <span class="fu">c</span>(<span class="fu">mean</span>(points), <span class="fu">sd</span>(points), <span class="fu">min</span>(points), <span class="fu">median</span>(points), <span class="fu">max</span>(points)),</span>
+<span id="cb570-9"><a href="descriptive-stats.html#cb570-9" tabindex="-1"></a>    <span class="at">Rebounds =</span> <span class="fu">c</span>(<span class="fu">mean</span>(rebounds), <span class="fu">sd</span>(rebounds), <span class="fu">min</span>(rebounds), <span class="fu">median</span>(rebounds), <span class="fu">max</span>(rebounds)),</span>
+<span id="cb570-10"><a href="descriptive-stats.html#cb570-10" tabindex="-1"></a>    <span class="at">Assists =</span> <span class="fu">c</span>(<span class="fu">mean</span>(assists), <span class="fu">sd</span>(assists), <span class="fu">min</span>(assists), <span class="fu">median</span>(assists), <span class="fu">max</span>(assists))</span>
+<span id="cb570-11"><a href="descriptive-stats.html#cb570-11" tabindex="-1"></a>  )</span>
+<span id="cb570-12"><a href="descriptive-stats.html#cb570-12" tabindex="-1"></a></span>
+<span id="cb570-13"><a href="descriptive-stats.html#cb570-13" tabindex="-1"></a><span class="fu">kable</span>(summary_table, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div>
 <table>
 <thead>
 <tr class="header">
@@ -2184,7 +2185,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </blockquote>
 <p><strong>Interpreting Results:</strong></p>
 <blockquote>
-<p>“I calculated these statistics for player points per game: Mean = 18.3, Median = 19, SD = 5.4. What does this tell me about the distribution of scoring?”</p>
+<p>“The players averaged 18.3 points. The median was 18.5 and the sample standard deviation was 6.1. What can I infer about scoring from these summaries? What would I need a plot to check?”</p>
 </blockquote>
 <p><strong>Choosing Measures:</strong></p>
 <blockquote>
@@ -2209,52 +2210,52 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="real-world-example-team-performance-analysis" class="section level2 hasAnchor" number="4.8">
 <h2><span class="header-section-number">4.8</span> Real-World Example: Team Performance Analysis<a href="descriptive-stats.html#real-world-example-team-performance-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Let’s analyze a complete season:</p>
-<div class="sourceCode" id="cb563"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb563-1"><a href="descriptive-stats.html#cb563-1" tabindex="-1"></a><span class="co"># Load season data</span></span>
-<span id="cb563-2"><a href="descriptive-stats.html#cb563-2" tabindex="-1"></a>season_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb563-3"><a href="descriptive-stats.html#cb563-3" tabindex="-1"></a>  <span class="at">game =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>,</span>
-<span id="cb563-4"><a href="descriptive-stats.html#cb563-4" tabindex="-1"></a>  <span class="at">points_for =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>, <span class="dv">74</span>, <span class="dv">83</span>,</span>
-<span id="cb563-5"><a href="descriptive-stats.html#cb563-5" tabindex="-1"></a>                 <span class="dv">77</span>, <span class="dv">86</span>, <span class="dv">81</span>, <span class="dv">89</span>, <span class="dv">75</span>, <span class="dv">80</span>, <span class="dv">84</span>, <span class="dv">73</span>, <span class="dv">87</span>, <span class="dv">82</span>),</span>
-<span id="cb563-6"><a href="descriptive-stats.html#cb563-6" tabindex="-1"></a>  <span class="at">points_against =</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">80</span>,</span>
-<span id="cb563-7"><a href="descriptive-stats.html#cb563-7" tabindex="-1"></a>                     <span class="dv">75</span>, <span class="dv">83</span>, <span class="dv">79</span>, <span class="dv">85</span>, <span class="dv">78</span>, <span class="dv">77</span>, <span class="dv">81</span>, <span class="dv">75</span>, <span class="dv">84</span>, <span class="dv">79</span>)</span>
-<span id="cb563-8"><a href="descriptive-stats.html#cb563-8" tabindex="-1"></a>)</span>
-<span id="cb563-9"><a href="descriptive-stats.html#cb563-9" tabindex="-1"></a></span>
-<span id="cb563-10"><a href="descriptive-stats.html#cb563-10" tabindex="-1"></a><span class="co"># Calculate statistics</span></span>
-<span id="cb563-11"><a href="descriptive-stats.html#cb563-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Offensive Statistics ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb571"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb571-1"><a href="descriptive-stats.html#cb571-1" tabindex="-1"></a><span class="co"># Load season data</span></span>
+<span id="cb571-2"><a href="descriptive-stats.html#cb571-2" tabindex="-1"></a>season_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb571-3"><a href="descriptive-stats.html#cb571-3" tabindex="-1"></a>  <span class="at">game =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>,</span>
+<span id="cb571-4"><a href="descriptive-stats.html#cb571-4" tabindex="-1"></a>  <span class="at">points_for =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>, <span class="dv">74</span>, <span class="dv">83</span>,</span>
+<span id="cb571-5"><a href="descriptive-stats.html#cb571-5" tabindex="-1"></a>                 <span class="dv">77</span>, <span class="dv">86</span>, <span class="dv">81</span>, <span class="dv">89</span>, <span class="dv">75</span>, <span class="dv">80</span>, <span class="dv">84</span>, <span class="dv">73</span>, <span class="dv">87</span>, <span class="dv">82</span>),</span>
+<span id="cb571-6"><a href="descriptive-stats.html#cb571-6" tabindex="-1"></a>  <span class="at">points_against =</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">80</span>,</span>
+<span id="cb571-7"><a href="descriptive-stats.html#cb571-7" tabindex="-1"></a>                     <span class="dv">75</span>, <span class="dv">83</span>, <span class="dv">79</span>, <span class="dv">85</span>, <span class="dv">78</span>, <span class="dv">77</span>, <span class="dv">81</span>, <span class="dv">75</span>, <span class="dv">84</span>, <span class="dv">79</span>)</span>
+<span id="cb571-8"><a href="descriptive-stats.html#cb571-8" tabindex="-1"></a>)</span>
+<span id="cb571-9"><a href="descriptive-stats.html#cb571-9" tabindex="-1"></a></span>
+<span id="cb571-10"><a href="descriptive-stats.html#cb571-10" tabindex="-1"></a><span class="co"># Calculate statistics</span></span>
+<span id="cb571-11"><a href="descriptive-stats.html#cb571-11" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Offensive Statistics ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## === Offensive Statistics ===</code></pre>
-<div class="sourceCode" id="cb565"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb565-1"><a href="descriptive-stats.html#cb565-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean PPG:&quot;</span>, <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb573"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb573-1"><a href="descriptive-stats.html#cb573-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean PPG:&quot;</span>, <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Mean PPG: 81.05</code></pre>
-<div class="sourceCode" id="cb567"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb567-1"><a href="descriptive-stats.html#cb567-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median PPG:&quot;</span>, <span class="fu">median</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb575"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb575-1"><a href="descriptive-stats.html#cb575-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median PPG:&quot;</span>, <span class="fu">median</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Median PPG: 81.5</code></pre>
-<div class="sourceCode" id="cb569"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb569-1"><a href="descriptive-stats.html#cb569-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, <span class="fu">sd</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb577"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb577-1"><a href="descriptive-stats.html#cb577-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, <span class="fu">sd</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## SD: 5.661272</code></pre>
-<div class="sourceCode" id="cb571"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb571-1"><a href="descriptive-stats.html#cb571-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Range:&quot;</span>, <span class="fu">min</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;-&quot;</span>, <span class="fu">max</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb579"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb579-1"><a href="descriptive-stats.html#cb579-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Range:&quot;</span>, <span class="fu">min</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;-&quot;</span>, <span class="fu">max</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Range: 71 - 91</code></pre>
-<div class="sourceCode" id="cb573"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb573-1"><a href="descriptive-stats.html#cb573-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;IQR:&quot;</span>, <span class="fu">IQR</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb581"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb581-1"><a href="descriptive-stats.html#cb581-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;IQR:&quot;</span>, <span class="fu">IQR</span>(season_stats<span class="sc">$</span>points_for), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## IQR: 8.5</code></pre>
-<div class="sourceCode" id="cb575"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb575-1"><a href="descriptive-stats.html#cb575-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Defensive Statistics ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb583"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb583-1"><a href="descriptive-stats.html#cb583-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Defensive Statistics ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## === Defensive Statistics ===</code></pre>
-<div class="sourceCode" id="cb577"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb577-1"><a href="descriptive-stats.html#cb577-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean Points Allowed:&quot;</span>, <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_against), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb585"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb585-1"><a href="descriptive-stats.html#cb585-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean Points Allowed:&quot;</span>, <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_against), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Mean Points Allowed: 79.15</code></pre>
-<div class="sourceCode" id="cb579"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb579-1"><a href="descriptive-stats.html#cb579-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median Points Allowed:&quot;</span>, <span class="fu">median</span>(season_stats<span class="sc">$</span>points_against), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb587"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb587-1"><a href="descriptive-stats.html#cb587-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median Points Allowed:&quot;</span>, <span class="fu">median</span>(season_stats<span class="sc">$</span>points_against), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Median Points Allowed: 79</code></pre>
-<div class="sourceCode" id="cb581"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb581-1"><a href="descriptive-stats.html#cb581-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, <span class="fu">sd</span>(season_stats<span class="sc">$</span>points_against), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb589"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb589-1"><a href="descriptive-stats.html#cb589-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, <span class="fu">sd</span>(season_stats<span class="sc">$</span>points_against), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## SD: 4.145702</code></pre>
-<div class="sourceCode" id="cb583"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb583-1"><a href="descriptive-stats.html#cb583-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Point Differential ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb591"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb591-1"><a href="descriptive-stats.html#cb591-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;=== Point Differential ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## === Point Differential ===</code></pre>
-<div class="sourceCode" id="cb585"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb585-1"><a href="descriptive-stats.html#cb585-1" tabindex="-1"></a>diff <span class="ot">&lt;-</span> season_stats<span class="sc">$</span>points_for <span class="sc">-</span> season_stats<span class="sc">$</span>points_against</span>
-<span id="cb585-2"><a href="descriptive-stats.html#cb585-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean Margin:&quot;</span>, <span class="fu">mean</span>(diff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb593"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb593-1"><a href="descriptive-stats.html#cb593-1" tabindex="-1"></a>diff <span class="ot">&lt;-</span> season_stats<span class="sc">$</span>points_for <span class="sc">-</span> season_stats<span class="sc">$</span>points_against</span>
+<span id="cb593-2"><a href="descriptive-stats.html#cb593-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Mean Margin:&quot;</span>, <span class="fu">mean</span>(diff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Mean Margin: 1.9</code></pre>
-<div class="sourceCode" id="cb587"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb587-1"><a href="descriptive-stats.html#cb587-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median Margin:&quot;</span>, <span class="fu">median</span>(diff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb595"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb595-1"><a href="descriptive-stats.html#cb595-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Median Margin:&quot;</span>, <span class="fu">median</span>(diff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Median Margin: 3</code></pre>
-<div class="sourceCode" id="cb589"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb589-1"><a href="descriptive-stats.html#cb589-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, <span class="fu">sd</span>(diff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb597"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb597-1"><a href="descriptive-stats.html#cb597-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;SD:&quot;</span>, <span class="fu">sd</span>(diff), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## SD: 2.954034</code></pre>
-<div class="sourceCode" id="cb591"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb591-1"><a href="descriptive-stats.html#cb591-1" tabindex="-1"></a><span class="co"># Consistency analysis</span></span>
-<span id="cb591-2"><a href="descriptive-stats.html#cb591-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">=== Consistency ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb599"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb599-1"><a href="descriptive-stats.html#cb599-1" tabindex="-1"></a><span class="co"># Consistency analysis</span></span>
+<span id="cb599-2"><a href="descriptive-stats.html#cb599-2" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">=== Consistency ===</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ## === Consistency ===</code></pre>
-<div class="sourceCode" id="cb593"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb593-1"><a href="descriptive-stats.html#cb593-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Offensive CV:&quot;</span>, (<span class="fu">sd</span>(season_stats<span class="sc">$</span>points_for) <span class="sc">/</span> <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_for)) <span class="sc">*</span> <span class="dv">100</span>, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb601"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb601-1"><a href="descriptive-stats.html#cb601-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Offensive CV:&quot;</span>, (<span class="fu">sd</span>(season_stats<span class="sc">$</span>points_for) <span class="sc">/</span> <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_for)) <span class="sc">*</span> <span class="dv">100</span>, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Offensive CV: 6.984913 %</code></pre>
-<div class="sourceCode" id="cb595"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb595-1"><a href="descriptive-stats.html#cb595-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Defensive CV:&quot;</span>, (<span class="fu">sd</span>(season_stats<span class="sc">$</span>points_against) <span class="sc">/</span> <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_against)) <span class="sc">*</span> <span class="dv">100</span>, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb603"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb603-1"><a href="descriptive-stats.html#cb603-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;Defensive CV:&quot;</span>, (<span class="fu">sd</span>(season_stats<span class="sc">$</span>points_against) <span class="sc">/</span> <span class="fu">mean</span>(season_stats<span class="sc">$</span>points_against)) <span class="sc">*</span> <span class="dv">100</span>, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## Defensive CV: 5.237778 %</code></pre>
 </div>
 <div id="chapter-summary-3" class="section level2 hasAnchor" number="4.9">
@@ -2286,7 +2287,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="exercise-4.1-basic-statistics" class="section level3 hasAnchor" number="4.10.1">
 <h3><span class="header-section-number">4.10.1</span> Exercise 4.1: Basic Statistics<a href="descriptive-stats.html#exercise-4.1-basic-statistics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Calculate descriptive statistics for this data:</p>
-<div class="sourceCode" id="cb597"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb597-1"><a href="descriptive-stats.html#cb597-1" tabindex="-1"></a>game_attendance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="dv">1567</span>, <span class="dv">1432</span>, <span class="dv">1890</span>, <span class="dv">1654</span>, <span class="dv">1234</span>, <span class="dv">1765</span>, <span class="dv">1543</span>, <span class="dv">1876</span>, <span class="dv">1456</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb605"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb605-1"><a href="descriptive-stats.html#cb605-1" tabindex="-1"></a>game_attendance <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="dv">1567</span>, <span class="dv">1432</span>, <span class="dv">1890</span>, <span class="dv">1654</span>, <span class="dv">1234</span>, <span class="dv">1765</span>, <span class="dv">1543</span>, <span class="dv">1876</span>, <span class="dv">1456</span>)</span></code></pre></div>
 <ol style="list-style-type: lower-alpha">
 <li>Mean, median, mode</li>
 <li>Range, variance, standard deviation</li>
@@ -2308,10 +2309,10 @@ Team B scores: 65, 95, 70, 90, 68, 88, 72, 92</p>
 </div>
 <div id="exercise-4.3-frequency-analysis" class="section level3 hasAnchor" number="4.10.3">
 <h3><span class="header-section-number">4.10.3</span> Exercise 4.3: Frequency Analysis<a href="descriptive-stats.html#exercise-4.3-frequency-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb598"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb598-1"><a href="descriptive-stats.html#cb598-1" tabindex="-1"></a>survey <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb598-2"><a href="descriptive-stats.html#cb598-2" tabindex="-1"></a>  <span class="at">gender =</span> <span class="fu">c</span>(<span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>),</span>
-<span id="cb598-3"><a href="descriptive-stats.html#cb598-3" tabindex="-1"></a>  <span class="at">fan =</span> <span class="fu">c</span>(<span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>, <span class="st">&quot;Yes&quot;</span>)</span>
-<span id="cb598-4"><a href="descriptive-stats.html#cb598-4" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb606"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb606-1"><a href="descriptive-stats.html#cb606-1" tabindex="-1"></a>survey <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb606-2"><a href="descriptive-stats.html#cb606-2" tabindex="-1"></a>  <span class="at">gender =</span> <span class="fu">c</span>(<span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;M&quot;</span>, <span class="st">&quot;F&quot;</span>),</span>
+<span id="cb606-3"><a href="descriptive-stats.html#cb606-3" tabindex="-1"></a>  <span class="at">fan =</span> <span class="fu">c</span>(<span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;Yes&quot;</span>, <span class="st">&quot;No&quot;</span>, <span class="st">&quot;Yes&quot;</span>)</span>
+<span id="cb606-4"><a href="descriptive-stats.html#cb606-4" tabindex="-1"></a>)</span></code></pre></div>
 <ol style="list-style-type: lower-alpha">
 <li>Create frequency table for gender</li>
 <li>Create frequency table for fan status</li>

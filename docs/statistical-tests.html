@@ -256,7 +256,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#chapter-overview-1"><i class="fa fa-check"></i><b>2.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#understanding-data-types"><i class="fa fa-check"></i><b>2.2</b> Understanding Data Types</a>
 <ul>
-<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> The Four Main Data Types</a></li>
+<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> Numbers, text, logical values and categories</a></li>
 <li class="chapter" data-level="2.2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#checking-data-types"><i class="fa fa-check"></i><b>2.2.2</b> Checking Data Types</a></li>
 <li class="chapter" data-level="2.2.3" data-path="r-fundamentals.html"><a href="r-fundamentals.html#your-turn-2.1"><i class="fa fa-check"></i><b>2.2.3</b> Your Turn 2.1</a></li>
 </ul></li>
@@ -829,6 +829,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.10.1" data-path="advanced-plotting.html"><a href="advanced-plotting.html#custom-color-palettes"><i class="fa fa-check"></i><b>9.10.1</b> Custom Color Palettes</a></li>
 <li class="chapter" data-level="9.10.2" data-path="advanced-plotting.html"><a href="advanced-plotting.html#watermark-and-logos"><i class="fa fa-check"></i><b>9.10.2</b> Watermark and Logos</a></li>
+<li class="chapter" data-level="9.10.3" data-path="advanced-plotting.html"><a href="advanced-plotting.html#check-a-multilayer-plot-with-ai"><i class="fa fa-check"></i><b>9.10.3</b> Check a multilayer plot with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="9.11" data-path="advanced-plotting.html"><a href="advanced-plotting.html#chapter-exercises-7"><i class="fa fa-check"></i><b>9.11</b> Chapter Exercises</a>
 <ul>
@@ -859,7 +860,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="10.5" data-path="storytelling.html"><a href="storytelling.html#color-theory-for-data-storytelling"><i class="fa fa-check"></i><b>10.5</b> Color Theory for Data Storytelling</a>
 <ul>
-<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color Psychology in Sports</a></li>
+<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color psychology in sports</a></li>
 <li class="chapter" data-level="10.5.2" data-path="storytelling.html"><a href="storytelling.html#sequential-color-schemes"><i class="fa fa-check"></i><b>10.5.2</b> Sequential Color Schemes</a></li>
 <li class="chapter" data-level="10.5.3" data-path="storytelling.html"><a href="storytelling.html#diverging-color-schemes"><i class="fa fa-check"></i><b>10.5.3</b> Diverging Color Schemes</a></li>
 <li class="chapter" data-level="10.5.4" data-path="storytelling.html"><a href="storytelling.html#qualitative-color-schemes"><i class="fa fa-check"></i><b>10.5.4</b> Qualitative Color Schemes</a></li>
@@ -1588,8 +1589,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>The sports examples use simulated or constructed data. Treat team names as illustrations. Run the code in order, starting with the packages below.</p>
 </blockquote>
-<div class="sourceCode" id="cb599"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb599-1"><a href="statistical-tests.html#cb599-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb599-2"><a href="statistical-tests.html#cb599-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div>
+<div class="sourceCode" id="cb607"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb607-1"><a href="statistical-tests.html#cb607-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb607-2"><a href="statistical-tests.html#cb607-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div>
 <div id="chapter-overview-4" class="section level2 hasAnchor" number="5.1">
 <h2><span class="header-section-number">5.1</span> Chapter Overview<a href="statistical-tests.html#chapter-overview-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Statistical hypothesis testing is one of the most important tools in sport analytics. It allows us to move beyond descriptive statistics and make data-driven decisions about whether observed differences are real or simply due to random chance.</p>
@@ -1741,23 +1742,23 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="conducting-a-t-test-in-r" class="section level3 hasAnchor" number="5.3.2">
 <h3><span class="header-section-number">5.3.2</span> Conducting a T-Test in R<a href="statistical-tests.html#conducting-a-t-test-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Use simulated scores to compare the home and away means.</p>
-<div class="sourceCode" id="cb600"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb600-1"><a href="statistical-tests.html#cb600-1" tabindex="-1"></a><span class="co"># Create data: points scored in each game</span></span>
-<span id="cb600-2"><a href="statistical-tests.html#cb600-2" tabindex="-1"></a>home_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">90</span>, <span class="dv">81</span>, <span class="dv">79</span>, <span class="dv">84</span>, <span class="dv">87</span>)</span>
-<span id="cb600-3"><a href="statistical-tests.html#cb600-3" tabindex="-1"></a>away_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">69</span>, <span class="dv">73</span>, <span class="dv">70</span>, <span class="dv">75</span>, <span class="dv">68</span>, <span class="dv">72</span>, <span class="dv">74</span>, <span class="dv">69</span>, <span class="dv">71</span>)</span>
-<span id="cb600-4"><a href="statistical-tests.html#cb600-4" tabindex="-1"></a></span>
-<span id="cb600-5"><a href="statistical-tests.html#cb600-5" tabindex="-1"></a><span class="co"># Calculate descriptive statistics</span></span>
-<span id="cb600-6"><a href="statistical-tests.html#cb600-6" tabindex="-1"></a><span class="fu">mean</span>(home_points)</span></code></pre></div>
+<div class="sourceCode" id="cb608"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb608-1"><a href="statistical-tests.html#cb608-1" tabindex="-1"></a><span class="co"># Create data: points scored in each game</span></span>
+<span id="cb608-2"><a href="statistical-tests.html#cb608-2" tabindex="-1"></a>home_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">90</span>, <span class="dv">81</span>, <span class="dv">79</span>, <span class="dv">84</span>, <span class="dv">87</span>)</span>
+<span id="cb608-3"><a href="statistical-tests.html#cb608-3" tabindex="-1"></a>away_points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">69</span>, <span class="dv">73</span>, <span class="dv">70</span>, <span class="dv">75</span>, <span class="dv">68</span>, <span class="dv">72</span>, <span class="dv">74</span>, <span class="dv">69</span>, <span class="dv">71</span>)</span>
+<span id="cb608-4"><a href="statistical-tests.html#cb608-4" tabindex="-1"></a></span>
+<span id="cb608-5"><a href="statistical-tests.html#cb608-5" tabindex="-1"></a><span class="co"># Calculate descriptive statistics</span></span>
+<span id="cb608-6"><a href="statistical-tests.html#cb608-6" tabindex="-1"></a><span class="fu">mean</span>(home_points)</span></code></pre></div>
 <pre><code>## [1] 83</code></pre>
-<div class="sourceCode" id="cb602"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb602-1"><a href="statistical-tests.html#cb602-1" tabindex="-1"></a><span class="fu">mean</span>(away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb610"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb610-1"><a href="statistical-tests.html#cb610-1" tabindex="-1"></a><span class="fu">mean</span>(away_points)</span></code></pre></div>
 <pre><code>## [1] 71.2</code></pre>
-<div class="sourceCode" id="cb604"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb604-1"><a href="statistical-tests.html#cb604-1" tabindex="-1"></a><span class="fu">mean</span>(home_points) <span class="sc">-</span> <span class="fu">mean</span>(away_points)  <span class="co"># Difference</span></span></code></pre></div>
+<div class="sourceCode" id="cb612"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb612-1"><a href="statistical-tests.html#cb612-1" tabindex="-1"></a><span class="fu">mean</span>(home_points) <span class="sc">-</span> <span class="fu">mean</span>(away_points)  <span class="co"># Difference</span></span></code></pre></div>
 <pre><code>## [1] 11.8</code></pre>
-<div class="sourceCode" id="cb606"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb606-1"><a href="statistical-tests.html#cb606-1" tabindex="-1"></a><span class="fu">sd</span>(home_points)</span></code></pre></div>
+<div class="sourceCode" id="cb614"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb614-1"><a href="statistical-tests.html#cb614-1" tabindex="-1"></a><span class="fu">sd</span>(home_points)</span></code></pre></div>
 <pre><code>## [1] 4.594683</code></pre>
-<div class="sourceCode" id="cb608"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb608-1"><a href="statistical-tests.html#cb608-1" tabindex="-1"></a><span class="fu">sd</span>(away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb616"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb616-1"><a href="statistical-tests.html#cb616-1" tabindex="-1"></a><span class="fu">sd</span>(away_points)</span></code></pre></div>
 <pre><code>## [1] 2.299758</code></pre>
-<div class="sourceCode" id="cb610"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb610-1"><a href="statistical-tests.html#cb610-1" tabindex="-1"></a><span class="co"># Perform independent samples t-test</span></span>
-<span id="cb610-2"><a href="statistical-tests.html#cb610-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb618"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb618-1"><a href="statistical-tests.html#cb618-1" tabindex="-1"></a><span class="co"># Perform independent samples t-test</span></span>
+<span id="cb618-2"><a href="statistical-tests.html#cb618-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -1788,8 +1789,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="two-tailed-vs.-one-tailed-tests" class="section level3 hasAnchor" number="5.3.4">
 <h3><span class="header-section-number">5.3.4</span> Two-Tailed vs. One-Tailed Tests<a href="statistical-tests.html#two-tailed-vs.-one-tailed-tests" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>By default, <code>t.test()</code> performs a <strong>two-tailed test</strong> (testing if means are different in either direction).</p>
-<div class="sourceCode" id="cb613"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb613-1"><a href="statistical-tests.html#cb613-1" tabindex="-1"></a><span class="co"># Two-tailed (default): H₁: means are different</span></span>
-<span id="cb613-2"><a href="statistical-tests.html#cb613-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb621"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb621-1"><a href="statistical-tests.html#cb621-1" tabindex="-1"></a><span class="co"># Two-tailed (default): H₁: means are different</span></span>
+<span id="cb621-2"><a href="statistical-tests.html#cb621-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -1801,8 +1802,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ## mean of x mean of y 
 ##      83.0      71.2</code></pre>
-<div class="sourceCode" id="cb615"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb615-1"><a href="statistical-tests.html#cb615-1" tabindex="-1"></a><span class="co"># One-tailed: H₁: home &gt; away</span></span>
-<span id="cb615-2"><a href="statistical-tests.html#cb615-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points, <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb623"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb623-1"><a href="statistical-tests.html#cb623-1" tabindex="-1"></a><span class="co"># One-tailed: H₁: home &gt; away</span></span>
+<span id="cb623-2"><a href="statistical-tests.html#cb623-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points, <span class="at">alternative =</span> <span class="st">&quot;greater&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -1814,8 +1815,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ## mean of x mean of y 
 ##      83.0      71.2</code></pre>
-<div class="sourceCode" id="cb617"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb617-1"><a href="statistical-tests.html#cb617-1" tabindex="-1"></a><span class="co"># One-tailed: H₁: home &lt; away</span></span>
-<span id="cb617-2"><a href="statistical-tests.html#cb617-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points, <span class="at">alternative =</span> <span class="st">&quot;less&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb625"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb625-1"><a href="statistical-tests.html#cb625-1" tabindex="-1"></a><span class="co"># One-tailed: H₁: home &lt; away</span></span>
+<span id="cb625-2"><a href="statistical-tests.html#cb625-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points, <span class="at">alternative =</span> <span class="st">&quot;less&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -1834,14 +1835,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="t-test-with-data-frames" class="section level3 hasAnchor" number="5.3.5">
 <h3><span class="header-section-number">5.3.5</span> T-Test with Data Frames<a href="statistical-tests.html#t-test-with-data-frames" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>In practice, your data will be in a data frame:</p>
-<div class="sourceCode" id="cb619"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb619-1"><a href="statistical-tests.html#cb619-1" tabindex="-1"></a><span class="co"># Create a data frame</span></span>
-<span id="cb619-2"><a href="statistical-tests.html#cb619-2" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb619-3"><a href="statistical-tests.html#cb619-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(home_points, away_points),</span>
-<span id="cb619-4"><a href="statistical-tests.html#cb619-4" tabindex="-1"></a>  <span class="at">location =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>))</span>
-<span id="cb619-5"><a href="statistical-tests.html#cb619-5" tabindex="-1"></a>)</span>
-<span id="cb619-6"><a href="statistical-tests.html#cb619-6" tabindex="-1"></a></span>
-<span id="cb619-7"><a href="statistical-tests.html#cb619-7" tabindex="-1"></a><span class="co"># View the data</span></span>
-<span id="cb619-8"><a href="statistical-tests.html#cb619-8" tabindex="-1"></a><span class="fu">head</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb627"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb627-1"><a href="statistical-tests.html#cb627-1" tabindex="-1"></a><span class="co"># Create a data frame</span></span>
+<span id="cb627-2"><a href="statistical-tests.html#cb627-2" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb627-3"><a href="statistical-tests.html#cb627-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(home_points, away_points),</span>
+<span id="cb627-4"><a href="statistical-tests.html#cb627-4" tabindex="-1"></a>  <span class="at">location =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>))</span>
+<span id="cb627-5"><a href="statistical-tests.html#cb627-5" tabindex="-1"></a>)</span>
+<span id="cb627-6"><a href="statistical-tests.html#cb627-6" tabindex="-1"></a></span>
+<span id="cb627-7"><a href="statistical-tests.html#cb627-7" tabindex="-1"></a><span class="co"># View the data</span></span>
+<span id="cb627-8"><a href="statistical-tests.html#cb627-8" tabindex="-1"></a><span class="fu">head</span>(games)</span></code></pre></div>
 <pre><code>##   points location
 ## 1     78     Home
 ## 2     82     Home
@@ -1849,7 +1850,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 4     76     Home
 ## 5     85     Home
 ## 6     90     Home</code></pre>
-<div class="sourceCode" id="cb621"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb621-1"><a href="statistical-tests.html#cb621-1" tabindex="-1"></a><span class="fu">tail</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb629"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb629-1"><a href="statistical-tests.html#cb629-1" tabindex="-1"></a><span class="fu">tail</span>(games)</span></code></pre></div>
 <pre><code>##    points location
 ## 15     75     Away
 ## 16     68     Away
@@ -1857,8 +1858,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 18     74     Away
 ## 19     69     Away
 ## 20     71     Away</code></pre>
-<div class="sourceCode" id="cb623"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb623-1"><a href="statistical-tests.html#cb623-1" tabindex="-1"></a><span class="co"># T-test using formula notation</span></span>
-<span id="cb623-2"><a href="statistical-tests.html#cb623-2" tabindex="-1"></a><span class="fu">t.test</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games)</span></code></pre></div>
+<div class="sourceCode" id="cb631"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb631-1"><a href="statistical-tests.html#cb631-1" tabindex="-1"></a><span class="co"># T-test using formula notation</span></span>
+<span id="cb631-2"><a href="statistical-tests.html#cb631-2" tabindex="-1"></a><span class="fu">t.test</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -1870,15 +1871,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ## mean in group Home mean in group Away 
 ##               83.0               71.2</code></pre>
-<div class="sourceCode" id="cb625"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb625-1"><a href="statistical-tests.html#cb625-1" tabindex="-1"></a><span class="co"># Visualize the difference</span></span>
-<span id="cb625-2"><a href="statistical-tests.html#cb625-2" tabindex="-1"></a><span class="fu">ggplot</span>(games, <span class="fu">aes</span>(<span class="at">x =</span> location, <span class="at">y =</span> points, <span class="at">fill =</span> location)) <span class="sc">+</span></span>
-<span id="cb625-3"><a href="statistical-tests.html#cb625-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb625-4"><a href="statistical-tests.html#cb625-4" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb625-5"><a href="statistical-tests.html#cb625-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Simulated basketball: Home vs. Away Scoring&quot;</span>,</span>
-<span id="cb625-6"><a href="statistical-tests.html#cb625-6" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Location&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Points Scored&quot;</span>) <span class="sc">+</span></span>
-<span id="cb625-7"><a href="statistical-tests.html#cb625-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb625-8"><a href="statistical-tests.html#cb625-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-152-1.png" alt="Home and away scoring distributions for the simulated team." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb633"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb633-1"><a href="statistical-tests.html#cb633-1" tabindex="-1"></a><span class="co"># Visualize the difference</span></span>
+<span id="cb633-2"><a href="statistical-tests.html#cb633-2" tabindex="-1"></a><span class="fu">ggplot</span>(games, <span class="fu">aes</span>(<span class="at">x =</span> location, <span class="at">y =</span> points, <span class="at">fill =</span> location)) <span class="sc">+</span></span>
+<span id="cb633-3"><a href="statistical-tests.html#cb633-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb633-4"><a href="statistical-tests.html#cb633-4" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb633-5"><a href="statistical-tests.html#cb633-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Simulated basketball: Home vs. Away Scoring&quot;</span>,</span>
+<span id="cb633-6"><a href="statistical-tests.html#cb633-6" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Location&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Points Scored&quot;</span>) <span class="sc">+</span></span>
+<span id="cb633-7"><a href="statistical-tests.html#cb633-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb633-8"><a href="statistical-tests.html#cb633-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-153-1.png" alt="Home and away scoring distributions for the simulated team." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="checking-t-test-assumptions" class="section level3 hasAnchor" number="5.3.6">
 <h3><span class="header-section-number">5.3.6</span> Checking T-Test Assumptions<a href="statistical-tests.html#checking-t-test-assumptions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1890,21 +1891,21 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ol>
 <div id="checking-normality" class="section level4 hasAnchor" number="5.3.6.1">
 <h4><span class="header-section-number">5.3.6.1</span> Checking Normality<a href="statistical-tests.html#checking-normality" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<div class="sourceCode" id="cb626"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb626-1"><a href="statistical-tests.html#cb626-1" tabindex="-1"></a><span class="co"># Visual check: histograms</span></span>
-<span id="cb626-2"><a href="statistical-tests.html#cb626-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb626-3"><a href="statistical-tests.html#cb626-3" tabindex="-1"></a><span class="fu">hist</span>(home_points, <span class="at">main =</span> <span class="st">&quot;Home Points&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Points&quot;</span>, <span class="at">col =</span> <span class="st">&quot;lightblue&quot;</span>)</span>
-<span id="cb626-4"><a href="statistical-tests.html#cb626-4" tabindex="-1"></a><span class="fu">hist</span>(away_points, <span class="at">main =</span> <span class="st">&quot;Away Points&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Points&quot;</span>, <span class="at">col =</span> <span class="st">&quot;lightcoral&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-153-1.png" alt="Side-by-side histograms show home and away scoring distributions." width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb627"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb627-1"><a href="statistical-tests.html#cb627-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb627-2"><a href="statistical-tests.html#cb627-2" tabindex="-1"></a></span>
-<span id="cb627-3"><a href="statistical-tests.html#cb627-3" tabindex="-1"></a><span class="co"># Shapiro-Wilk test for normality</span></span>
-<span id="cb627-4"><a href="statistical-tests.html#cb627-4" tabindex="-1"></a><span class="fu">shapiro.test</span>(home_points)  <span class="co"># A large p-value cannot establish normality.</span></span></code></pre></div>
+<div class="sourceCode" id="cb634"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb634-1"><a href="statistical-tests.html#cb634-1" tabindex="-1"></a><span class="co"># Visual check: histograms</span></span>
+<span id="cb634-2"><a href="statistical-tests.html#cb634-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb634-3"><a href="statistical-tests.html#cb634-3" tabindex="-1"></a><span class="fu">hist</span>(home_points, <span class="at">main =</span> <span class="st">&quot;Home Points&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Points&quot;</span>, <span class="at">col =</span> <span class="st">&quot;lightblue&quot;</span>)</span>
+<span id="cb634-4"><a href="statistical-tests.html#cb634-4" tabindex="-1"></a><span class="fu">hist</span>(away_points, <span class="at">main =</span> <span class="st">&quot;Away Points&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Points&quot;</span>, <span class="at">col =</span> <span class="st">&quot;lightcoral&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-154-1.png" alt="Side-by-side histograms show home and away scoring distributions." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb635"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb635-1"><a href="statistical-tests.html#cb635-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb635-2"><a href="statistical-tests.html#cb635-2" tabindex="-1"></a></span>
+<span id="cb635-3"><a href="statistical-tests.html#cb635-3" tabindex="-1"></a><span class="co"># Shapiro-Wilk test for normality</span></span>
+<span id="cb635-4"><a href="statistical-tests.html#cb635-4" tabindex="-1"></a><span class="fu">shapiro.test</span>(home_points)  <span class="co"># A large p-value cannot establish normality.</span></span></code></pre></div>
 <pre><code>## 
 ##  Shapiro-Wilk normality test
 ## 
 ## data:  home_points
 ## W = 0.9746, p-value = 0.9299</code></pre>
-<div class="sourceCode" id="cb629"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb629-1"><a href="statistical-tests.html#cb629-1" tabindex="-1"></a><span class="fu">shapiro.test</span>(away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb637"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb637-1"><a href="statistical-tests.html#cb637-1" tabindex="-1"></a><span class="fu">shapiro.test</span>(away_points)</span></code></pre></div>
 <pre><code>## 
 ##  Shapiro-Wilk normality test
 ## 
@@ -1916,18 +1917,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="checking-equal-variances" class="section level4 hasAnchor" number="5.3.6.2">
 <h4><span class="header-section-number">5.3.6.2</span> Checking Equal Variances<a href="statistical-tests.html#checking-equal-variances" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<div class="sourceCode" id="cb631"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb631-1"><a href="statistical-tests.html#cb631-1" tabindex="-1"></a><span class="co"># Levene&#39;s test (using car package)</span></span>
-<span id="cb631-2"><a href="statistical-tests.html#cb631-2" tabindex="-1"></a><span class="co"># install.packages(&quot;car&quot;)  # Run once if needed</span></span>
-<span id="cb631-3"><a href="statistical-tests.html#cb631-3" tabindex="-1"></a><span class="fu">library</span>(car)</span>
-<span id="cb631-4"><a href="statistical-tests.html#cb631-4" tabindex="-1"></a><span class="fu">leveneTest</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games)</span></code></pre></div>
+<div class="sourceCode" id="cb639"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb639-1"><a href="statistical-tests.html#cb639-1" tabindex="-1"></a><span class="co"># Levene&#39;s test (using car package)</span></span>
+<span id="cb639-2"><a href="statistical-tests.html#cb639-2" tabindex="-1"></a><span class="co"># install.packages(&quot;car&quot;)  # Run once if needed</span></span>
+<span id="cb639-3"><a href="statistical-tests.html#cb639-3" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb639-4"><a href="statistical-tests.html#cb639-4" tabindex="-1"></a><span class="fu">leveneTest</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games)</span></code></pre></div>
 <pre><code>## Levene&#39;s Test for Homogeneity of Variance (center = median)
 ##       Df F value  Pr(&gt;F)  
 ## group  1  5.8824 0.02603 *
 ##       18                  
 ## ---
 ## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
-<div class="sourceCode" id="cb633"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb633-1"><a href="statistical-tests.html#cb633-1" tabindex="-1"></a><span class="co"># Welch&#39;s test allows unequal variances. The pooled test assumes equal variances.</span></span>
-<span id="cb633-2"><a href="statistical-tests.html#cb633-2" tabindex="-1"></a><span class="fu">t.test</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)  <span class="co"># Welch&#39;s (default)</span></span></code></pre></div>
+<div class="sourceCode" id="cb641"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb641-1"><a href="statistical-tests.html#cb641-1" tabindex="-1"></a><span class="co"># Welch&#39;s test allows unequal variances. The pooled test assumes equal variances.</span></span>
+<span id="cb641-2"><a href="statistical-tests.html#cb641-2" tabindex="-1"></a><span class="fu">t.test</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games, <span class="at">var.equal =</span> <span class="cn">FALSE</span>)  <span class="co"># Welch&#39;s (default)</span></span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -1939,7 +1940,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ## mean in group Home mean in group Away 
 ##               83.0               71.2</code></pre>
-<div class="sourceCode" id="cb635"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb635-1"><a href="statistical-tests.html#cb635-1" tabindex="-1"></a><span class="fu">t.test</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)   <span class="co"># Student&#39;s</span></span></code></pre></div>
+<div class="sourceCode" id="cb643"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb643-1"><a href="statistical-tests.html#cb643-1" tabindex="-1"></a><span class="fu">t.test</span>(points <span class="sc">~</span> location, <span class="at">data =</span> games, <span class="at">var.equal =</span> <span class="cn">TRUE</span>)   <span class="co"># Student&#39;s</span></span></code></pre></div>
 <pre><code>## 
 ##  Two Sample t-test
 ## 
@@ -1975,18 +1976,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="example-beforeafter-training-program" class="section level3 hasAnchor" number="5.4.2">
 <h3><span class="header-section-number">5.4.2</span> Example: Before/After Training Program<a href="statistical-tests.html#example-beforeafter-training-program" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb637"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb637-1"><a href="statistical-tests.html#cb637-1" tabindex="-1"></a><span class="co"># Player vertical jump heights (inches)</span></span>
-<span id="cb637-2"><a href="statistical-tests.html#cb637-2" tabindex="-1"></a>before_training <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">30</span>, <span class="dv">26</span>, <span class="dv">29</span>, <span class="dv">27</span>, <span class="dv">31</span>, <span class="dv">25</span>, <span class="dv">28</span>, <span class="dv">30</span>, <span class="dv">29</span>)</span>
-<span id="cb637-3"><a href="statistical-tests.html#cb637-3" tabindex="-1"></a>after_training  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">33</span>, <span class="dv">28</span>, <span class="dv">32</span>, <span class="dv">30</span>, <span class="dv">34</span>, <span class="dv">28</span>, <span class="dv">31</span>, <span class="dv">33</span>, <span class="dv">32</span>)</span>
-<span id="cb637-4"><a href="statistical-tests.html#cb637-4" tabindex="-1"></a></span>
-<span id="cb637-5"><a href="statistical-tests.html#cb637-5" tabindex="-1"></a><span class="co"># Calculate differences</span></span>
-<span id="cb637-6"><a href="statistical-tests.html#cb637-6" tabindex="-1"></a>differences <span class="ot">&lt;-</span> after_training <span class="sc">-</span> before_training</span>
-<span id="cb637-7"><a href="statistical-tests.html#cb637-7" tabindex="-1"></a>differences</span></code></pre></div>
+<div class="sourceCode" id="cb645"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb645-1"><a href="statistical-tests.html#cb645-1" tabindex="-1"></a><span class="co"># Player vertical jump heights (inches)</span></span>
+<span id="cb645-2"><a href="statistical-tests.html#cb645-2" tabindex="-1"></a>before_training <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">30</span>, <span class="dv">26</span>, <span class="dv">29</span>, <span class="dv">27</span>, <span class="dv">31</span>, <span class="dv">25</span>, <span class="dv">28</span>, <span class="dv">30</span>, <span class="dv">29</span>)</span>
+<span id="cb645-3"><a href="statistical-tests.html#cb645-3" tabindex="-1"></a>after_training  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">33</span>, <span class="dv">28</span>, <span class="dv">32</span>, <span class="dv">30</span>, <span class="dv">34</span>, <span class="dv">28</span>, <span class="dv">31</span>, <span class="dv">33</span>, <span class="dv">32</span>)</span>
+<span id="cb645-4"><a href="statistical-tests.html#cb645-4" tabindex="-1"></a></span>
+<span id="cb645-5"><a href="statistical-tests.html#cb645-5" tabindex="-1"></a><span class="co"># Calculate differences</span></span>
+<span id="cb645-6"><a href="statistical-tests.html#cb645-6" tabindex="-1"></a>differences <span class="ot">&lt;-</span> after_training <span class="sc">-</span> before_training</span>
+<span id="cb645-7"><a href="statistical-tests.html#cb645-7" tabindex="-1"></a>differences</span></code></pre></div>
 <pre><code>##  [1] 3 3 2 3 3 3 3 3 3 3</code></pre>
-<div class="sourceCode" id="cb639"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb639-1"><a href="statistical-tests.html#cb639-1" tabindex="-1"></a><span class="fu">mean</span>(differences)</span></code></pre></div>
+<div class="sourceCode" id="cb647"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb647-1"><a href="statistical-tests.html#cb647-1" tabindex="-1"></a><span class="fu">mean</span>(differences)</span></code></pre></div>
 <pre><code>## [1] 2.9</code></pre>
-<div class="sourceCode" id="cb641"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb641-1"><a href="statistical-tests.html#cb641-1" tabindex="-1"></a><span class="co"># Paired t-test</span></span>
-<span id="cb641-2"><a href="statistical-tests.html#cb641-2" tabindex="-1"></a><span class="fu">t.test</span>(after_training, before_training, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb649"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb649-1"><a href="statistical-tests.html#cb649-1" tabindex="-1"></a><span class="co"># Paired t-test</span></span>
+<span id="cb649-2"><a href="statistical-tests.html#cb649-2" tabindex="-1"></a><span class="fu">t.test</span>(after_training, before_training, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Paired t-test
 ## 
@@ -1998,8 +1999,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## sample estimates:
 ## mean difference 
 ##             2.9</code></pre>
-<div class="sourceCode" id="cb643"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb643-1"><a href="statistical-tests.html#cb643-1" tabindex="-1"></a><span class="co"># Alternative: Test if mean difference = 0</span></span>
-<span id="cb643-2"><a href="statistical-tests.html#cb643-2" tabindex="-1"></a><span class="fu">t.test</span>(differences, <span class="at">mu =</span> <span class="dv">0</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb651"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb651-1"><a href="statistical-tests.html#cb651-1" tabindex="-1"></a><span class="co"># Alternative: Test if mean difference = 0</span></span>
+<span id="cb651-2"><a href="statistical-tests.html#cb651-2" tabindex="-1"></a><span class="fu">t.test</span>(differences, <span class="at">mu =</span> <span class="dv">0</span>)</span></code></pre></div>
 <pre><code>## 
 ##  One Sample t-test
 ## 
@@ -2014,39 +2015,39 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="visualizing-paired-data" class="section level3 hasAnchor" number="5.4.3">
 <h3><span class="header-section-number">5.4.3</span> Visualizing Paired Data<a href="statistical-tests.html#visualizing-paired-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb645"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb645-1"><a href="statistical-tests.html#cb645-1" tabindex="-1"></a><span class="co"># Create data frame</span></span>
-<span id="cb645-2"><a href="statistical-tests.html#cb645-2" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb645-3"><a href="statistical-tests.html#cb645-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
-<span id="cb645-4"><a href="statistical-tests.html#cb645-4" tabindex="-1"></a>  <span class="at">before =</span> before_training,</span>
-<span id="cb645-5"><a href="statistical-tests.html#cb645-5" tabindex="-1"></a>  <span class="at">after =</span> after_training</span>
-<span id="cb645-6"><a href="statistical-tests.html#cb645-6" tabindex="-1"></a>)</span>
-<span id="cb645-7"><a href="statistical-tests.html#cb645-7" tabindex="-1"></a></span>
-<span id="cb645-8"><a href="statistical-tests.html#cb645-8" tabindex="-1"></a><span class="co"># Reshape for plotting</span></span>
-<span id="cb645-9"><a href="statistical-tests.html#cb645-9" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb645-10"><a href="statistical-tests.html#cb645-10" tabindex="-1"></a>players_long <span class="ot">&lt;-</span> players <span class="sc">%&gt;%</span></span>
-<span id="cb645-11"><a href="statistical-tests.html#cb645-11" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(before, after),</span>
-<span id="cb645-12"><a href="statistical-tests.html#cb645-12" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">&quot;time&quot;</span>,</span>
-<span id="cb645-13"><a href="statistical-tests.html#cb645-13" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">&quot;jump_height&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb645-14"><a href="statistical-tests.html#cb645-14" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">time =</span> <span class="fu">factor</span>(time, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;before&quot;</span>, <span class="st">&quot;after&quot;</span>)))</span>
-<span id="cb645-15"><a href="statistical-tests.html#cb645-15" tabindex="-1"></a></span>
-<span id="cb645-16"><a href="statistical-tests.html#cb645-16" tabindex="-1"></a><span class="co"># Plot individual changes</span></span>
-<span id="cb645-17"><a href="statistical-tests.html#cb645-17" tabindex="-1"></a><span class="fu">ggplot</span>(players, <span class="fu">aes</span>(<span class="at">x =</span> before, <span class="at">y =</span> after)) <span class="sc">+</span></span>
-<span id="cb645-18"><a href="statistical-tests.html#cb645-18" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb645-19"><a href="statistical-tests.html#cb645-19" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb645-20"><a href="statistical-tests.html#cb645-20" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Vertical Jump: Before vs. After Training&quot;</span>,</span>
-<span id="cb645-21"><a href="statistical-tests.html#cb645-21" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Before Training (inches)&quot;</span>,</span>
-<span id="cb645-22"><a href="statistical-tests.html#cb645-22" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;After Training (inches)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb645-23"><a href="statistical-tests.html#cb645-23" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-156-1.png" alt="Points above the diagonal indicate higher jumps after training." width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb646"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb646-1"><a href="statistical-tests.html#cb646-1" tabindex="-1"></a><span class="co"># Boxplot comparison</span></span>
-<span id="cb646-2"><a href="statistical-tests.html#cb646-2" tabindex="-1"></a><span class="fu">ggplot</span>(players_long, <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> jump_height, <span class="at">fill =</span> time)) <span class="sc">+</span></span>
-<span id="cb646-3"><a href="statistical-tests.html#cb646-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb646-4"><a href="statistical-tests.html#cb646-4" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> player), <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb646-5"><a href="statistical-tests.html#cb646-5" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb646-6"><a href="statistical-tests.html#cb646-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Training Effect on Vertical Jump&quot;</span>,</span>
-<span id="cb646-7"><a href="statistical-tests.html#cb646-7" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Time Point&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Jump Height (inches)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb646-8"><a href="statistical-tests.html#cb646-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-156-2.png" alt="Lines connect each athlete’s vertical jumps before and after training." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb653"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb653-1"><a href="statistical-tests.html#cb653-1" tabindex="-1"></a><span class="co"># Create data frame</span></span>
+<span id="cb653-2"><a href="statistical-tests.html#cb653-2" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb653-3"><a href="statistical-tests.html#cb653-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb653-4"><a href="statistical-tests.html#cb653-4" tabindex="-1"></a>  <span class="at">before =</span> before_training,</span>
+<span id="cb653-5"><a href="statistical-tests.html#cb653-5" tabindex="-1"></a>  <span class="at">after =</span> after_training</span>
+<span id="cb653-6"><a href="statistical-tests.html#cb653-6" tabindex="-1"></a>)</span>
+<span id="cb653-7"><a href="statistical-tests.html#cb653-7" tabindex="-1"></a></span>
+<span id="cb653-8"><a href="statistical-tests.html#cb653-8" tabindex="-1"></a><span class="co"># Reshape for plotting</span></span>
+<span id="cb653-9"><a href="statistical-tests.html#cb653-9" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb653-10"><a href="statistical-tests.html#cb653-10" tabindex="-1"></a>players_long <span class="ot">&lt;-</span> players <span class="sc">%&gt;%</span></span>
+<span id="cb653-11"><a href="statistical-tests.html#cb653-11" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(before, after),</span>
+<span id="cb653-12"><a href="statistical-tests.html#cb653-12" tabindex="-1"></a>               <span class="at">names_to =</span> <span class="st">&quot;time&quot;</span>,</span>
+<span id="cb653-13"><a href="statistical-tests.html#cb653-13" tabindex="-1"></a>               <span class="at">values_to =</span> <span class="st">&quot;jump_height&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb653-14"><a href="statistical-tests.html#cb653-14" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">time =</span> <span class="fu">factor</span>(time, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;before&quot;</span>, <span class="st">&quot;after&quot;</span>)))</span>
+<span id="cb653-15"><a href="statistical-tests.html#cb653-15" tabindex="-1"></a></span>
+<span id="cb653-16"><a href="statistical-tests.html#cb653-16" tabindex="-1"></a><span class="co"># Plot individual changes</span></span>
+<span id="cb653-17"><a href="statistical-tests.html#cb653-17" tabindex="-1"></a><span class="fu">ggplot</span>(players, <span class="fu">aes</span>(<span class="at">x =</span> before, <span class="at">y =</span> after)) <span class="sc">+</span></span>
+<span id="cb653-18"><a href="statistical-tests.html#cb653-18" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb653-19"><a href="statistical-tests.html#cb653-19" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">slope =</span> <span class="dv">1</span>, <span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb653-20"><a href="statistical-tests.html#cb653-20" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Vertical Jump: Before vs. After Training&quot;</span>,</span>
+<span id="cb653-21"><a href="statistical-tests.html#cb653-21" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Before Training (inches)&quot;</span>,</span>
+<span id="cb653-22"><a href="statistical-tests.html#cb653-22" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;After Training (inches)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb653-23"><a href="statistical-tests.html#cb653-23" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-157-1.png" alt="Points above the diagonal indicate higher jumps after training." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb654"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb654-1"><a href="statistical-tests.html#cb654-1" tabindex="-1"></a><span class="co"># Boxplot comparison</span></span>
+<span id="cb654-2"><a href="statistical-tests.html#cb654-2" tabindex="-1"></a><span class="fu">ggplot</span>(players_long, <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> jump_height, <span class="at">fill =</span> time)) <span class="sc">+</span></span>
+<span id="cb654-3"><a href="statistical-tests.html#cb654-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb654-4"><a href="statistical-tests.html#cb654-4" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">group =</span> player), <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb654-5"><a href="statistical-tests.html#cb654-5" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb654-6"><a href="statistical-tests.html#cb654-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Training Effect on Vertical Jump&quot;</span>,</span>
+<span id="cb654-7"><a href="statistical-tests.html#cb654-7" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Time Point&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Jump Height (inches)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb654-8"><a href="statistical-tests.html#cb654-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-157-2.png" alt="Lines connect each athlete’s vertical jumps before and after training." width="672" style="display: block; margin: auto;" /></p>
 <p><strong>Interpretation</strong>: Players showed a significant increase in vertical jump height after training (M_diff = 2.9 inches), t(9) = 29.0, p &lt; 0.001.</p>
 <hr />
 </div>
@@ -2085,50 +2086,50 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="conducting-anova-in-r" class="section level3 hasAnchor" number="5.5.3">
 <h3><span class="header-section-number">5.5.3</span> Conducting ANOVA in R<a href="statistical-tests.html#conducting-anova-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Research Question</strong>: Do NCAA Division I, II, and III teams score different amounts of points?</p>
-<div class="sourceCode" id="cb647"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb647-1"><a href="statistical-tests.html#cb647-1" tabindex="-1"></a><span class="co"># Create sample data</span></span>
-<span id="cb647-2"><a href="statistical-tests.html#cb647-2" tabindex="-1"></a>division_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb647-3"><a href="statistical-tests.html#cb647-3" tabindex="-1"></a>  <span class="at">division =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Division I&quot;</span>, <span class="st">&quot;Division II&quot;</span>, <span class="st">&quot;Division III&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>)),</span>
-<span id="cb647-4"><a href="statistical-tests.html#cb647-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(</span>
-<span id="cb647-5"><a href="statistical-tests.html#cb647-5" tabindex="-1"></a>    <span class="co"># Division I</span></span>
-<span id="cb647-6"><a href="statistical-tests.html#cb647-6" tabindex="-1"></a>    <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">84</span>, <span class="dv">87</span>, <span class="dv">91</span>, <span class="dv">86</span>, <span class="dv">89</span>, <span class="dv">83</span>,</span>
-<span id="cb647-7"><a href="statistical-tests.html#cb647-7" tabindex="-1"></a>    <span class="co"># Division II</span></span>
-<span id="cb647-8"><a href="statistical-tests.html#cb647-8" tabindex="-1"></a>    <span class="dv">75</span>, <span class="dv">78</span>, <span class="dv">72</span>, <span class="dv">76</span>, <span class="dv">74</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">75</span>, <span class="dv">76</span>,</span>
-<span id="cb647-9"><a href="statistical-tests.html#cb647-9" tabindex="-1"></a>    <span class="co"># Division III</span></span>
-<span id="cb647-10"><a href="statistical-tests.html#cb647-10" tabindex="-1"></a>    <span class="dv">65</span>, <span class="dv">68</span>, <span class="dv">62</span>, <span class="dv">66</span>, <span class="dv">70</span>, <span class="dv">64</span>, <span class="dv">67</span>, <span class="dv">69</span>, <span class="dv">63</span>, <span class="dv">66</span></span>
-<span id="cb647-11"><a href="statistical-tests.html#cb647-11" tabindex="-1"></a>  )</span>
-<span id="cb647-12"><a href="statistical-tests.html#cb647-12" tabindex="-1"></a>)</span>
-<span id="cb647-13"><a href="statistical-tests.html#cb647-13" tabindex="-1"></a></span>
-<span id="cb647-14"><a href="statistical-tests.html#cb647-14" tabindex="-1"></a><span class="co"># Calculate group means</span></span>
-<span id="cb647-15"><a href="statistical-tests.html#cb647-15" tabindex="-1"></a>division_data <span class="sc">%&gt;%</span></span>
-<span id="cb647-16"><a href="statistical-tests.html#cb647-16" tabindex="-1"></a>  <span class="fu">group_by</span>(division) <span class="sc">%&gt;%</span></span>
-<span id="cb647-17"><a href="statistical-tests.html#cb647-17" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb647-18"><a href="statistical-tests.html#cb647-18" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
-<span id="cb647-19"><a href="statistical-tests.html#cb647-19" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(points),</span>
-<span id="cb647-20"><a href="statistical-tests.html#cb647-20" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(points)</span>
-<span id="cb647-21"><a href="statistical-tests.html#cb647-21" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb655"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb655-1"><a href="statistical-tests.html#cb655-1" tabindex="-1"></a><span class="co"># Create sample data</span></span>
+<span id="cb655-2"><a href="statistical-tests.html#cb655-2" tabindex="-1"></a>division_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb655-3"><a href="statistical-tests.html#cb655-3" tabindex="-1"></a>  <span class="at">division =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Division I&quot;</span>, <span class="st">&quot;Division II&quot;</span>, <span class="st">&quot;Division III&quot;</span>), <span class="at">each =</span> <span class="dv">10</span>)),</span>
+<span id="cb655-4"><a href="statistical-tests.html#cb655-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(</span>
+<span id="cb655-5"><a href="statistical-tests.html#cb655-5" tabindex="-1"></a>    <span class="co"># Division I</span></span>
+<span id="cb655-6"><a href="statistical-tests.html#cb655-6" tabindex="-1"></a>    <span class="dv">85</span>, <span class="dv">88</span>, <span class="dv">82</span>, <span class="dv">90</span>, <span class="dv">84</span>, <span class="dv">87</span>, <span class="dv">91</span>, <span class="dv">86</span>, <span class="dv">89</span>, <span class="dv">83</span>,</span>
+<span id="cb655-7"><a href="statistical-tests.html#cb655-7" tabindex="-1"></a>    <span class="co"># Division II</span></span>
+<span id="cb655-8"><a href="statistical-tests.html#cb655-8" tabindex="-1"></a>    <span class="dv">75</span>, <span class="dv">78</span>, <span class="dv">72</span>, <span class="dv">76</span>, <span class="dv">74</span>, <span class="dv">77</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">75</span>, <span class="dv">76</span>,</span>
+<span id="cb655-9"><a href="statistical-tests.html#cb655-9" tabindex="-1"></a>    <span class="co"># Division III</span></span>
+<span id="cb655-10"><a href="statistical-tests.html#cb655-10" tabindex="-1"></a>    <span class="dv">65</span>, <span class="dv">68</span>, <span class="dv">62</span>, <span class="dv">66</span>, <span class="dv">70</span>, <span class="dv">64</span>, <span class="dv">67</span>, <span class="dv">69</span>, <span class="dv">63</span>, <span class="dv">66</span></span>
+<span id="cb655-11"><a href="statistical-tests.html#cb655-11" tabindex="-1"></a>  )</span>
+<span id="cb655-12"><a href="statistical-tests.html#cb655-12" tabindex="-1"></a>)</span>
+<span id="cb655-13"><a href="statistical-tests.html#cb655-13" tabindex="-1"></a></span>
+<span id="cb655-14"><a href="statistical-tests.html#cb655-14" tabindex="-1"></a><span class="co"># Calculate group means</span></span>
+<span id="cb655-15"><a href="statistical-tests.html#cb655-15" tabindex="-1"></a>division_data <span class="sc">%&gt;%</span></span>
+<span id="cb655-16"><a href="statistical-tests.html#cb655-16" tabindex="-1"></a>  <span class="fu">group_by</span>(division) <span class="sc">%&gt;%</span></span>
+<span id="cb655-17"><a href="statistical-tests.html#cb655-17" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb655-18"><a href="statistical-tests.html#cb655-18" tabindex="-1"></a>    <span class="at">n =</span> <span class="fu">n</span>(),</span>
+<span id="cb655-19"><a href="statistical-tests.html#cb655-19" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(points),</span>
+<span id="cb655-20"><a href="statistical-tests.html#cb655-20" tabindex="-1"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(points)</span>
+<span id="cb655-21"><a href="statistical-tests.html#cb655-21" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>## # A tibble: 3 × 4
 ##   division         n  mean    sd
 ##   &lt;fct&gt;        &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;
 ## 1 Division I      10  86.5  3.03
 ## 2 Division II     10  75.5  2.17
 ## 3 Division III    10  66    2.58</code></pre>
-<div class="sourceCode" id="cb649"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb649-1"><a href="statistical-tests.html#cb649-1" tabindex="-1"></a><span class="co"># Visualize</span></span>
-<span id="cb649-2"><a href="statistical-tests.html#cb649-2" tabindex="-1"></a><span class="fu">ggplot</span>(division_data, <span class="fu">aes</span>(<span class="at">x =</span> division, <span class="at">y =</span> points, <span class="at">fill =</span> division)) <span class="sc">+</span></span>
-<span id="cb649-3"><a href="statistical-tests.html#cb649-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb649-4"><a href="statistical-tests.html#cb649-4" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb649-5"><a href="statistical-tests.html#cb649-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Points Scored by NCAA Division&quot;</span>,</span>
-<span id="cb649-6"><a href="statistical-tests.html#cb649-6" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Division&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Points per Game&quot;</span>) <span class="sc">+</span></span>
-<span id="cb649-7"><a href="statistical-tests.html#cb649-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb649-8"><a href="statistical-tests.html#cb649-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-157-1.png" alt="Scoring distributions across three divisions." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb657"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb657-1"><a href="statistical-tests.html#cb657-1" tabindex="-1"></a><span class="co"># Visualize</span></span>
+<span id="cb657-2"><a href="statistical-tests.html#cb657-2" tabindex="-1"></a><span class="fu">ggplot</span>(division_data, <span class="fu">aes</span>(<span class="at">x =</span> division, <span class="at">y =</span> points, <span class="at">fill =</span> division)) <span class="sc">+</span></span>
+<span id="cb657-3"><a href="statistical-tests.html#cb657-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb657-4"><a href="statistical-tests.html#cb657-4" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb657-5"><a href="statistical-tests.html#cb657-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Points Scored by NCAA Division&quot;</span>,</span>
+<span id="cb657-6"><a href="statistical-tests.html#cb657-6" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Division&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Points per Game&quot;</span>) <span class="sc">+</span></span>
+<span id="cb657-7"><a href="statistical-tests.html#cb657-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb657-8"><a href="statistical-tests.html#cb657-8" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-158-1.png" alt="Scoring distributions across three divisions." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="running-the-anova" class="section level3 hasAnchor" number="5.5.4">
 <h3><span class="header-section-number">5.5.4</span> Running the ANOVA<a href="statistical-tests.html#running-the-anova" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb650"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb650-1"><a href="statistical-tests.html#cb650-1" tabindex="-1"></a><span class="co"># Fit ANOVA model</span></span>
-<span id="cb650-2"><a href="statistical-tests.html#cb650-2" tabindex="-1"></a>anova_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(points <span class="sc">~</span> division, <span class="at">data =</span> division_data)</span>
-<span id="cb650-3"><a href="statistical-tests.html#cb650-3" tabindex="-1"></a></span>
-<span id="cb650-4"><a href="statistical-tests.html#cb650-4" tabindex="-1"></a><span class="co"># View results</span></span>
-<span id="cb650-5"><a href="statistical-tests.html#cb650-5" tabindex="-1"></a><span class="fu">summary</span>(anova_model)</span></code></pre></div>
+<div class="sourceCode" id="cb658"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb658-1"><a href="statistical-tests.html#cb658-1" tabindex="-1"></a><span class="co"># Fit ANOVA model</span></span>
+<span id="cb658-2"><a href="statistical-tests.html#cb658-2" tabindex="-1"></a>anova_model <span class="ot">&lt;-</span> <span class="fu">aov</span>(points <span class="sc">~</span> division, <span class="at">data =</span> division_data)</span>
+<span id="cb658-3"><a href="statistical-tests.html#cb658-3" tabindex="-1"></a></span>
+<span id="cb658-4"><a href="statistical-tests.html#cb658-4" tabindex="-1"></a><span class="co"># View results</span></span>
+<span id="cb658-5"><a href="statistical-tests.html#cb658-5" tabindex="-1"></a><span class="fu">summary</span>(anova_model)</span></code></pre></div>
 <pre><code>##             Df Sum Sq Mean Sq F value   Pr(&gt;F)    
 ## division     2   2105  1052.5   153.6 1.77e-15 ***
 ## Residuals   27    185     6.9                     
@@ -2137,14 +2138,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="interpreting-anova-output" class="section level3 hasAnchor" number="5.5.5">
 <h3><span class="header-section-number">5.5.5</span> Interpreting ANOVA Output<a href="statistical-tests.html#interpreting-anova-output" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<pre><code>            Df Sum Sq Mean Sq F value   Pr(&gt;F)
-division     2   2105  1052.0   154.0  1.8e-15 ***
-Residuals   27    185     6.9</code></pre>
-<ul>
-<li><strong>F-statistic (154.0)</strong>: Ratio of between-group to within-group variance</li>
-<li><strong>p-value (1.8e-15)</strong>: Extremely strong evidence of differences</li>
-<li><strong>Conclusion</strong>: At least one division differs significantly in scoring</li>
-</ul>
+<div class="sourceCode" id="cb660"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb660-1"><a href="statistical-tests.html#cb660-1" tabindex="-1"></a>division_table <span class="ot">&lt;-</span> <span class="fu">summary</span>(anova_model)[[<span class="dv">1</span>]]</span>
+<span id="cb660-2"><a href="statistical-tests.html#cb660-2" tabindex="-1"></a>division_table[<span class="st">&quot;division&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Mean Sq&quot;</span>, <span class="st">&quot;F value&quot;</span>, <span class="st">&quot;Pr(&gt;F)&quot;</span>)]</span></code></pre></div>
+<pre><code>##             Mean Sq F value    Pr(&gt;F)    
+## division     1052.5  153.61 1.774e-15 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p>The division mean square is 1052.5. Divide it by the residual mean square before rounding to get F = 153.6. The p-value of 1.8e-15 provides evidence that at least one division differs in mean scoring. We still need follow-up comparisons to identify the differences.</p>
 <div class="rmdnote">
 <p><strong>Important</strong>: ANOVA only tells us that <em>some</em> groups differ, not <em>which</em> groups differ. For that, we need post-hoc tests.</p>
 </div>
@@ -2156,21 +2156,21 @@ Residuals   27    185     6.9</code></pre>
 <li><strong>Normality</strong>: Data in each group is approximately normal</li>
 <li><strong>Homogeneity of variance</strong>: Variances are equal across groups</li>
 </ol>
-<div class="sourceCode" id="cb653"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb653-1"><a href="statistical-tests.html#cb653-1" tabindex="-1"></a><span class="co"># Check normality of residuals</span></span>
-<span id="cb653-2"><a href="statistical-tests.html#cb653-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
-<span id="cb653-3"><a href="statistical-tests.html#cb653-3" tabindex="-1"></a><span class="fu">plot</span>(anova_model)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-159-1.png" alt="Four diagnostic plots check the one-way model for unusual observations and patterns." width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb654"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb654-1"><a href="statistical-tests.html#cb654-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb654-2"><a href="statistical-tests.html#cb654-2" tabindex="-1"></a></span>
-<span id="cb654-3"><a href="statistical-tests.html#cb654-3" tabindex="-1"></a><span class="co"># Shapiro-Wilk test on residuals</span></span>
-<span id="cb654-4"><a href="statistical-tests.html#cb654-4" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(anova_model))</span></code></pre></div>
+<div class="sourceCode" id="cb662"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb662-1"><a href="statistical-tests.html#cb662-1" tabindex="-1"></a><span class="co"># Check normality of residuals</span></span>
+<span id="cb662-2"><a href="statistical-tests.html#cb662-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>))</span>
+<span id="cb662-3"><a href="statistical-tests.html#cb662-3" tabindex="-1"></a><span class="fu">plot</span>(anova_model)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-161-1.png" alt="Four diagnostic plots check the one-way model for unusual observations and patterns." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb663"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb663-1"><a href="statistical-tests.html#cb663-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb663-2"><a href="statistical-tests.html#cb663-2" tabindex="-1"></a></span>
+<span id="cb663-3"><a href="statistical-tests.html#cb663-3" tabindex="-1"></a><span class="co"># Shapiro-Wilk test on residuals</span></span>
+<span id="cb663-4"><a href="statistical-tests.html#cb663-4" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(anova_model))</span></code></pre></div>
 <pre><code>## 
 ##  Shapiro-Wilk normality test
 ## 
 ## data:  residuals(anova_model)
 ## W = 0.97236, p-value = 0.6055</code></pre>
-<div class="sourceCode" id="cb656"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb656-1"><a href="statistical-tests.html#cb656-1" tabindex="-1"></a><span class="co"># Levene&#39;s test for equal variances</span></span>
-<span id="cb656-2"><a href="statistical-tests.html#cb656-2" tabindex="-1"></a><span class="fu">leveneTest</span>(points <span class="sc">~</span> division, <span class="at">data =</span> division_data)</span></code></pre></div>
+<div class="sourceCode" id="cb665"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb665-1"><a href="statistical-tests.html#cb665-1" tabindex="-1"></a><span class="co"># Levene&#39;s test for equal variances</span></span>
+<span id="cb665-2"><a href="statistical-tests.html#cb665-2" tabindex="-1"></a><span class="fu">leveneTest</span>(points <span class="sc">~</span> division, <span class="at">data =</span> division_data)</span></code></pre></div>
 <pre><code>## Levene&#39;s Test for Homogeneity of Variance (center = median)
 ##       Df F value Pr(&gt;F)
 ## group  2  0.8228 0.4499
@@ -2184,9 +2184,9 @@ Residuals   27    185     6.9</code></pre>
 <div id="tukeys-honestly-significant-difference-hsd" class="section level3 hasAnchor" number="5.6.1">
 <h3><span class="header-section-number">5.6.1</span> Tukey’s Honestly Significant Difference (HSD)<a href="statistical-tests.html#tukeys-honestly-significant-difference-hsd" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Tukey HSD compares all possible pairs of groups while controlling for the family-wise error rate.</p>
-<div class="sourceCode" id="cb658"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb658-1"><a href="statistical-tests.html#cb658-1" tabindex="-1"></a><span class="co"># Perform Tukey HSD</span></span>
-<span id="cb658-2"><a href="statistical-tests.html#cb658-2" tabindex="-1"></a>tukey_results <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(anova_model)</span>
-<span id="cb658-3"><a href="statistical-tests.html#cb658-3" tabindex="-1"></a>tukey_results</span></code></pre></div>
+<div class="sourceCode" id="cb667"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb667-1"><a href="statistical-tests.html#cb667-1" tabindex="-1"></a><span class="co"># Perform Tukey HSD</span></span>
+<span id="cb667-2"><a href="statistical-tests.html#cb667-2" tabindex="-1"></a>tukey_results <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(anova_model)</span>
+<span id="cb667-3"><a href="statistical-tests.html#cb667-3" tabindex="-1"></a>tukey_results</span></code></pre></div>
 <pre><code>##   Tukey multiple comparisons of means
 ##     95% family-wise confidence level
 ## 
@@ -2197,9 +2197,9 @@ Residuals   27    185     6.9</code></pre>
 ## Division II-Division I   -11.0 -13.90248  -8.097524     0
 ## Division III-Division I  -20.5 -23.40248 -17.597524     0
 ## Division III-Division II  -9.5 -12.40248  -6.597524     0</code></pre>
-<div class="sourceCode" id="cb660"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb660-1"><a href="statistical-tests.html#cb660-1" tabindex="-1"></a><span class="co"># Plot the results</span></span>
-<span id="cb660-2"><a href="statistical-tests.html#cb660-2" tabindex="-1"></a><span class="fu">plot</span>(tukey_results, <span class="at">las =</span> <span class="dv">1</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-160-1.png" alt="Tukey intervals compare pairs of division means against zero." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb669"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb669-1"><a href="statistical-tests.html#cb669-1" tabindex="-1"></a><span class="co"># Plot the results</span></span>
+<span id="cb669-2"><a href="statistical-tests.html#cb669-2" tabindex="-1"></a><span class="fu">plot</span>(tukey_results, <span class="at">las =</span> <span class="dv">1</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-162-1.png" alt="Tukey intervals compare pairs of division means against zero." width="672" style="display: block; margin: auto;" /></p>
 </div>
 <div id="interpreting-tukey-hsd-output" class="section level3 hasAnchor" number="5.6.2">
 <h3><span class="header-section-number">5.6.2</span> Interpreting Tukey HSD Output<a href="statistical-tests.html#interpreting-tukey-hsd-output" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -2221,9 +2221,9 @@ Division III-Division II  -9.5   -12.40    -6.60      0</code></pre>
 </div>
 <div id="alternative-post-hoc-tests" class="section level3 hasAnchor" number="5.6.3">
 <h3><span class="header-section-number">5.6.3</span> Alternative Post-Hoc Tests<a href="statistical-tests.html#alternative-post-hoc-tests" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb662"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb662-1"><a href="statistical-tests.html#cb662-1" tabindex="-1"></a><span class="co"># Bonferroni correction (more conservative)</span></span>
-<span id="cb662-2"><a href="statistical-tests.html#cb662-2" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(division_data<span class="sc">$</span>points, division_data<span class="sc">$</span>division,</span>
-<span id="cb662-3"><a href="statistical-tests.html#cb662-3" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb671"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb671-1"><a href="statistical-tests.html#cb671-1" tabindex="-1"></a><span class="co"># Bonferroni correction (more conservative)</span></span>
+<span id="cb671-2"><a href="statistical-tests.html#cb671-2" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(division_data<span class="sc">$</span>points, division_data<span class="sc">$</span>division,</span>
+<span id="cb671-3"><a href="statistical-tests.html#cb671-3" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;bonferroni&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Pairwise comparisons using t tests with pooled SD 
 ## 
@@ -2234,9 +2234,9 @@ Division III-Division II  -9.5   -12.40    -6.60      0</code></pre>
 ## Division III 8.6e-16    3.1e-08    
 ## 
 ## P value adjustment method: bonferroni</code></pre>
-<div class="sourceCode" id="cb664"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb664-1"><a href="statistical-tests.html#cb664-1" tabindex="-1"></a><span class="co"># No correction (not recommended)</span></span>
-<span id="cb664-2"><a href="statistical-tests.html#cb664-2" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(division_data<span class="sc">$</span>points, division_data<span class="sc">$</span>division,</span>
-<span id="cb664-3"><a href="statistical-tests.html#cb664-3" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb673"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb673-1"><a href="statistical-tests.html#cb673-1" tabindex="-1"></a><span class="co"># No correction (not recommended)</span></span>
+<span id="cb673-2"><a href="statistical-tests.html#cb673-2" tabindex="-1"></a><span class="fu">pairwise.t.test</span>(division_data<span class="sc">$</span>points, division_data<span class="sc">$</span>division,</span>
+<span id="cb673-3"><a href="statistical-tests.html#cb673-3" tabindex="-1"></a>                <span class="at">p.adjust.method =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Pairwise comparisons using t tests with pooled SD 
 ## 
@@ -2257,8 +2257,8 @@ Division III-Division II  -9.5   -12.40    -6.60      0</code></pre>
 <h3><span class="header-section-number">5.7.1</span> Why Effect Size Matters<a href="statistical-tests.html#why-effect-size-matters" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>With large sample sizes, even tiny differences can be “statistically significant” but not practically meaningful.</p>
 <ul>
-<li><strong>p-value</strong>: Is there an effect? (Depends on sample size)</li>
-<li><strong>Effect size</strong>: How big is the effect? (Independent of sample size)</li>
+<li>A p-value measures how incompatible the data are with a null model under its assumptions.</li>
+<li>An effect size describes the magnitude of a difference. Its precision depends on the sample size.</li>
 </ul>
 </div>
 <div id="cohens-d-for-t-tests" class="section level3 hasAnchor" number="5.7.2">
@@ -2269,15 +2269,15 @@ Division III-Division II  -9.5   -12.40    -6.60      0</code></pre>
 <li><strong>d = 0.5</strong>: Medium effect</li>
 <li><strong>d = 0.8</strong>: Large effect</li>
 </ul>
-<div class="sourceCode" id="cb666"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb666-1"><a href="statistical-tests.html#cb666-1" tabindex="-1"></a><span class="co"># Calculate Cohen&#39;s d manually</span></span>
-<span id="cb666-2"><a href="statistical-tests.html#cb666-2" tabindex="-1"></a>cohens_d <span class="ot">&lt;-</span> (<span class="fu">mean</span>(home_points) <span class="sc">-</span> <span class="fu">mean</span>(away_points)) <span class="sc">/</span></span>
-<span id="cb666-3"><a href="statistical-tests.html#cb666-3" tabindex="-1"></a>            <span class="fu">sqrt</span>((<span class="fu">sd</span>(home_points)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">sd</span>(away_points)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb666-4"><a href="statistical-tests.html#cb666-4" tabindex="-1"></a>cohens_d</span></code></pre></div>
+<div class="sourceCode" id="cb675"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb675-1"><a href="statistical-tests.html#cb675-1" tabindex="-1"></a><span class="co"># Calculate Cohen&#39;s d manually</span></span>
+<span id="cb675-2"><a href="statistical-tests.html#cb675-2" tabindex="-1"></a>cohens_d <span class="ot">&lt;-</span> (<span class="fu">mean</span>(home_points) <span class="sc">-</span> <span class="fu">mean</span>(away_points)) <span class="sc">/</span></span>
+<span id="cb675-3"><a href="statistical-tests.html#cb675-3" tabindex="-1"></a>            <span class="fu">sqrt</span>((<span class="fu">sd</span>(home_points)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">sd</span>(away_points)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb675-4"><a href="statistical-tests.html#cb675-4" tabindex="-1"></a>cohens_d</span></code></pre></div>
 <pre><code>## [1] 3.247843</code></pre>
-<div class="sourceCode" id="cb668"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb668-1"><a href="statistical-tests.html#cb668-1" tabindex="-1"></a><span class="co"># Using effsize package</span></span>
-<span id="cb668-2"><a href="statistical-tests.html#cb668-2" tabindex="-1"></a><span class="co"># install.packages(&quot;effsize&quot;)  # Run once if needed</span></span>
-<span id="cb668-3"><a href="statistical-tests.html#cb668-3" tabindex="-1"></a><span class="fu">library</span>(effsize)</span>
-<span id="cb668-4"><a href="statistical-tests.html#cb668-4" tabindex="-1"></a><span class="fu">cohen.d</span>(home_points, away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb677"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb677-1"><a href="statistical-tests.html#cb677-1" tabindex="-1"></a><span class="co"># Using effsize package</span></span>
+<span id="cb677-2"><a href="statistical-tests.html#cb677-2" tabindex="-1"></a><span class="co"># install.packages(&quot;effsize&quot;)  # Run once if needed</span></span>
+<span id="cb677-3"><a href="statistical-tests.html#cb677-3" tabindex="-1"></a><span class="fu">library</span>(effsize)</span>
+<span id="cb677-4"><a href="statistical-tests.html#cb677-4" tabindex="-1"></a><span class="fu">cohen.d</span>(home_points, away_points)</span></code></pre></div>
 <pre><code>## 
 ## Cohen&#39;s d
 ## 
@@ -2285,7 +2285,7 @@ Division III-Division II  -9.5   -12.40    -6.60      0</code></pre>
 ## 95 percent confidence interval:
 ##    lower    upper 
 ## 1.817191 4.678496</code></pre>
-<p><strong>Interpretation</strong>: The home court advantage has a very large effect (d = 3.25), meaning home teams score over 3 standard deviations more than away teams.</p>
+<p>In this simulation the home group scored 3.25 pooled standard deviations more than the away group. The groups have equal sample sizes here. As in the earlier t-test, differences in schedules and opponents could also explain a gap in real data.</p>
 </div>
 <div id="eta-squared-for-anova" class="section level3 hasAnchor" number="5.7.3">
 <h3><span class="header-section-number">5.7.3</span> Eta-Squared for ANOVA<a href="statistical-tests.html#eta-squared-for-anova" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -2295,10 +2295,10 @@ Division III-Division II  -9.5   -12.40    -6.60      0</code></pre>
 <li><strong>η² = 0.06</strong>: Medium effect (6% of variance)</li>
 <li><strong>η² = 0.14</strong>: Large effect (14% of variance)</li>
 </ul>
-<div class="sourceCode" id="cb670"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb670-1"><a href="statistical-tests.html#cb670-1" tabindex="-1"></a><span class="co"># Calculate eta-squared</span></span>
-<span id="cb670-2"><a href="statistical-tests.html#cb670-2" tabindex="-1"></a><span class="co"># install.packages(&quot;lsr&quot;)  # Run once if needed</span></span>
-<span id="cb670-3"><a href="statistical-tests.html#cb670-3" tabindex="-1"></a><span class="fu">library</span>(lsr)</span>
-<span id="cb670-4"><a href="statistical-tests.html#cb670-4" tabindex="-1"></a><span class="fu">etaSquared</span>(anova_model)</span></code></pre></div>
+<div class="sourceCode" id="cb679"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb679-1"><a href="statistical-tests.html#cb679-1" tabindex="-1"></a><span class="co"># Calculate eta-squared</span></span>
+<span id="cb679-2"><a href="statistical-tests.html#cb679-2" tabindex="-1"></a><span class="co"># install.packages(&quot;lsr&quot;)  # Run once if needed</span></span>
+<span id="cb679-3"><a href="statistical-tests.html#cb679-3" tabindex="-1"></a><span class="fu">library</span>(lsr)</span>
+<span id="cb679-4"><a href="statistical-tests.html#cb679-4" tabindex="-1"></a><span class="fu">etaSquared</span>(anova_model)</span></code></pre></div>
 <pre><code>##            eta.sq eta.sq.part
 ## division 0.919214    0.919214</code></pre>
 <hr />
@@ -2354,31 +2354,31 @@ assumptions in R and what to do if they&#39;re violated?</code></pre>
 <div id="exercise-1-independent-samples-t-test" class="section level3 hasAnchor" number="5.9.1">
 <h3><span class="header-section-number">5.9.1</span> Exercise 1: Independent Samples T-Test<a href="statistical-tests.html#exercise-1-independent-samples-t-test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A sport analyst wants to compare the average salaries of NBA vs. WNBA players.</p>
-<div class="sourceCode" id="cb675"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb675-1"><a href="statistical-tests.html#cb675-1" tabindex="-1"></a><span class="co"># Salary data (in thousands)</span></span>
-<span id="cb675-2"><a href="statistical-tests.html#cb675-2" tabindex="-1"></a>nba_salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">8000</span>, <span class="dv">9500</span>, <span class="dv">7200</span>, <span class="dv">10500</span>, <span class="dv">8800</span>, <span class="dv">9200</span>, <span class="dv">11000</span>, <span class="dv">7800</span>, <span class="dv">9000</span>, <span class="dv">8500</span>)</span>
-<span id="cb675-3"><a href="statistical-tests.html#cb675-3" tabindex="-1"></a>wnba_salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">150</span>, <span class="dv">100</span>, <span class="dv">180</span>, <span class="dv">140</span>, <span class="dv">130</span>, <span class="dv">160</span>, <span class="dv">110</span>, <span class="dv">125</span>, <span class="dv">145</span>)</span>
-<span id="cb675-4"><a href="statistical-tests.html#cb675-4" tabindex="-1"></a></span>
-<span id="cb675-5"><a href="statistical-tests.html#cb675-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
-<span id="cb675-6"><a href="statistical-tests.html#cb675-6" tabindex="-1"></a><span class="co"># 1. Calculate mean and SD for each group</span></span>
-<span id="cb675-7"><a href="statistical-tests.html#cb675-7" tabindex="-1"></a><span class="co"># 2. Conduct an independent samples t-test</span></span>
-<span id="cb675-8"><a href="statistical-tests.html#cb675-8" tabindex="-1"></a><span class="co"># 3. Interpret the results (p-value, confidence interval)</span></span>
-<span id="cb675-9"><a href="statistical-tests.html#cb675-9" tabindex="-1"></a><span class="co"># 4. Calculate Cohen&#39;s d</span></span>
-<span id="cb675-10"><a href="statistical-tests.html#cb675-10" tabindex="-1"></a><span class="co"># 5. Write a 1-sentence conclusion</span></span></code></pre></div>
+<div class="sourceCode" id="cb684"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb684-1"><a href="statistical-tests.html#cb684-1" tabindex="-1"></a><span class="co"># Salary data (in thousands)</span></span>
+<span id="cb684-2"><a href="statistical-tests.html#cb684-2" tabindex="-1"></a>nba_salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">8000</span>, <span class="dv">9500</span>, <span class="dv">7200</span>, <span class="dv">10500</span>, <span class="dv">8800</span>, <span class="dv">9200</span>, <span class="dv">11000</span>, <span class="dv">7800</span>, <span class="dv">9000</span>, <span class="dv">8500</span>)</span>
+<span id="cb684-3"><a href="statistical-tests.html#cb684-3" tabindex="-1"></a>wnba_salaries <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">150</span>, <span class="dv">100</span>, <span class="dv">180</span>, <span class="dv">140</span>, <span class="dv">130</span>, <span class="dv">160</span>, <span class="dv">110</span>, <span class="dv">125</span>, <span class="dv">145</span>)</span>
+<span id="cb684-4"><a href="statistical-tests.html#cb684-4" tabindex="-1"></a></span>
+<span id="cb684-5"><a href="statistical-tests.html#cb684-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
+<span id="cb684-6"><a href="statistical-tests.html#cb684-6" tabindex="-1"></a><span class="co"># 1. Calculate mean and SD for each group</span></span>
+<span id="cb684-7"><a href="statistical-tests.html#cb684-7" tabindex="-1"></a><span class="co"># 2. Conduct an independent samples t-test</span></span>
+<span id="cb684-8"><a href="statistical-tests.html#cb684-8" tabindex="-1"></a><span class="co"># 3. Interpret the results (p-value, confidence interval)</span></span>
+<span id="cb684-9"><a href="statistical-tests.html#cb684-9" tabindex="-1"></a><span class="co"># 4. Calculate Cohen&#39;s d</span></span>
+<span id="cb684-10"><a href="statistical-tests.html#cb684-10" tabindex="-1"></a><span class="co"># 5. Write a 1-sentence conclusion</span></span></code></pre></div>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
-<div class="sourceCode" id="cb676"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb676-1"><a href="statistical-tests.html#cb676-1" tabindex="-1"></a><span class="co"># 1. Descriptive statistics</span></span>
-<span id="cb676-2"><a href="statistical-tests.html#cb676-2" tabindex="-1"></a><span class="fu">mean</span>(nba_salaries)</span></code></pre></div>
+<div class="sourceCode" id="cb685"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb685-1"><a href="statistical-tests.html#cb685-1" tabindex="-1"></a><span class="co"># 1. Descriptive statistics</span></span>
+<span id="cb685-2"><a href="statistical-tests.html#cb685-2" tabindex="-1"></a><span class="fu">mean</span>(nba_salaries)</span></code></pre></div>
 <pre><code>## [1] 8950</code></pre>
-<div class="sourceCode" id="cb678"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb678-1"><a href="statistical-tests.html#cb678-1" tabindex="-1"></a><span class="fu">sd</span>(nba_salaries)</span></code></pre></div>
+<div class="sourceCode" id="cb687"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb687-1"><a href="statistical-tests.html#cb687-1" tabindex="-1"></a><span class="fu">sd</span>(nba_salaries)</span></code></pre></div>
 <pre><code>## [1] 1177.804</code></pre>
-<div class="sourceCode" id="cb680"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb680-1"><a href="statistical-tests.html#cb680-1" tabindex="-1"></a><span class="fu">mean</span>(wnba_salaries)</span></code></pre></div>
+<div class="sourceCode" id="cb689"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb689-1"><a href="statistical-tests.html#cb689-1" tabindex="-1"></a><span class="fu">mean</span>(wnba_salaries)</span></code></pre></div>
 <pre><code>## [1] 136</code></pre>
-<div class="sourceCode" id="cb682"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb682-1"><a href="statistical-tests.html#cb682-1" tabindex="-1"></a><span class="fu">sd</span>(wnba_salaries)</span></code></pre></div>
+<div class="sourceCode" id="cb691"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb691-1"><a href="statistical-tests.html#cb691-1" tabindex="-1"></a><span class="fu">sd</span>(wnba_salaries)</span></code></pre></div>
 <pre><code>## [1] 24.01388</code></pre>
-<div class="sourceCode" id="cb684"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb684-1"><a href="statistical-tests.html#cb684-1" tabindex="-1"></a><span class="co"># 2. T-test</span></span>
-<span id="cb684-2"><a href="statistical-tests.html#cb684-2" tabindex="-1"></a><span class="fu">t.test</span>(nba_salaries, wnba_salaries)</span></code></pre></div>
+<div class="sourceCode" id="cb693"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb693-1"><a href="statistical-tests.html#cb693-1" tabindex="-1"></a><span class="co"># 2. T-test</span></span>
+<span id="cb693-2"><a href="statistical-tests.html#cb693-2" tabindex="-1"></a><span class="fu">t.test</span>(nba_salaries, wnba_salaries)</span></code></pre></div>
 <pre><code>## 
 ##  Welch Two Sample t-test
 ## 
@@ -2390,13 +2390,13 @@ assumptions in R and what to do if they&#39;re violated?</code></pre>
 ## sample estimates:
 ## mean of x mean of y 
 ##      8950       136</code></pre>
-<div class="sourceCode" id="cb686"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb686-1"><a href="statistical-tests.html#cb686-1" tabindex="-1"></a><span class="co"># 3. Interpretation:</span></span>
-<span id="cb686-2"><a href="statistical-tests.html#cb686-2" tabindex="-1"></a><span class="co"># p &lt; 0.001, so salaries differ significantly</span></span>
-<span id="cb686-3"><a href="statistical-tests.html#cb686-3" tabindex="-1"></a><span class="co"># 95% CI: [7,971 to 9,657] thousand dollars</span></span>
-<span id="cb686-4"><a href="statistical-tests.html#cb686-4" tabindex="-1"></a></span>
-<span id="cb686-5"><a href="statistical-tests.html#cb686-5" tabindex="-1"></a><span class="co"># 4. Effect size</span></span>
-<span id="cb686-6"><a href="statistical-tests.html#cb686-6" tabindex="-1"></a><span class="fu">library</span>(effsize)</span>
-<span id="cb686-7"><a href="statistical-tests.html#cb686-7" tabindex="-1"></a><span class="fu">cohen.d</span>(nba_salaries, wnba_salaries)</span></code></pre></div>
+<div class="sourceCode" id="cb695"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb695-1"><a href="statistical-tests.html#cb695-1" tabindex="-1"></a><span class="co"># 3. Interpretation:</span></span>
+<span id="cb695-2"><a href="statistical-tests.html#cb695-2" tabindex="-1"></a><span class="co"># p &lt; 0.001, so salaries differ significantly</span></span>
+<span id="cb695-3"><a href="statistical-tests.html#cb695-3" tabindex="-1"></a><span class="co"># 95% CI: [7,971 to 9,657] thousand dollars</span></span>
+<span id="cb695-4"><a href="statistical-tests.html#cb695-4" tabindex="-1"></a></span>
+<span id="cb695-5"><a href="statistical-tests.html#cb695-5" tabindex="-1"></a><span class="co"># 4. Effect size</span></span>
+<span id="cb695-6"><a href="statistical-tests.html#cb695-6" tabindex="-1"></a><span class="fu">library</span>(effsize)</span>
+<span id="cb695-7"><a href="statistical-tests.html#cb695-7" tabindex="-1"></a><span class="fu">cohen.d</span>(nba_salaries, wnba_salaries)</span></code></pre></div>
 <pre><code>## 
 ## Cohen&#39;s d
 ## 
@@ -2404,34 +2404,34 @@ assumptions in R and what to do if they&#39;re violated?</code></pre>
 ## 95 percent confidence interval:
 ##     lower     upper 
 ##  6.942708 14.219198</code></pre>
-<div class="sourceCode" id="cb688"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb688-1"><a href="statistical-tests.html#cb688-1" tabindex="-1"></a><span class="co"># d = 10.6 (extremely large effect)</span></span>
-<span id="cb688-2"><a href="statistical-tests.html#cb688-2" tabindex="-1"></a></span>
-<span id="cb688-3"><a href="statistical-tests.html#cb688-3" tabindex="-1"></a><span class="co"># 5. Conclusion:</span></span>
-<span id="cb688-4"><a href="statistical-tests.html#cb688-4" tabindex="-1"></a><span class="co"># NBA players earn significantly more than WNBA players</span></span>
-<span id="cb688-5"><a href="statistical-tests.html#cb688-5" tabindex="-1"></a><span class="co"># (M_NBA = 8,950k vs. M_WNBA = 136k), t(9.0) = 23.7, p &lt; 0.001, d = 10.6</span></span></code></pre></div>
+<div class="sourceCode" id="cb697"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb697-1"><a href="statistical-tests.html#cb697-1" tabindex="-1"></a><span class="co"># d = 10.6 (extremely large effect)</span></span>
+<span id="cb697-2"><a href="statistical-tests.html#cb697-2" tabindex="-1"></a></span>
+<span id="cb697-3"><a href="statistical-tests.html#cb697-3" tabindex="-1"></a><span class="co"># 5. Conclusion:</span></span>
+<span id="cb697-4"><a href="statistical-tests.html#cb697-4" tabindex="-1"></a><span class="co"># NBA players earn significantly more than WNBA players</span></span>
+<span id="cb697-5"><a href="statistical-tests.html#cb697-5" tabindex="-1"></a><span class="co"># (M_NBA = 8,950k vs. M_WNBA = 136k), t(9.0) = 23.7, p &lt; 0.001, d = 10.6</span></span></code></pre></div>
 </details>
 </div>
 <div id="exercise-2-paired-t-test" class="section level3 hasAnchor" number="5.9.2">
 <h3><span class="header-section-number">5.9.2</span> Exercise 2: Paired T-Test<a href="statistical-tests.html#exercise-2-paired-t-test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A strength coach measures 10 athletes’ bench press before and after an 8-week program.</p>
-<div class="sourceCode" id="cb689"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb689-1"><a href="statistical-tests.html#cb689-1" tabindex="-1"></a><span class="co"># Bench press max (pounds)</span></span>
-<span id="cb689-2"><a href="statistical-tests.html#cb689-2" tabindex="-1"></a>before <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">185</span>, <span class="dv">200</span>, <span class="dv">175</span>, <span class="dv">195</span>, <span class="dv">180</span>, <span class="dv">190</span>, <span class="dv">185</span>, <span class="dv">205</span>, <span class="dv">178</span>, <span class="dv">192</span>)</span>
-<span id="cb689-3"><a href="statistical-tests.html#cb689-3" tabindex="-1"></a>after  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">195</span>, <span class="dv">215</span>, <span class="dv">185</span>, <span class="dv">205</span>, <span class="dv">192</span>, <span class="dv">198</span>, <span class="dv">195</span>, <span class="dv">220</span>, <span class="dv">188</span>, <span class="dv">200</span>)</span>
-<span id="cb689-4"><a href="statistical-tests.html#cb689-4" tabindex="-1"></a></span>
-<span id="cb689-5"><a href="statistical-tests.html#cb689-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
-<span id="cb689-6"><a href="statistical-tests.html#cb689-6" tabindex="-1"></a><span class="co"># 1. Calculate the mean improvement</span></span>
-<span id="cb689-7"><a href="statistical-tests.html#cb689-7" tabindex="-1"></a><span class="co"># 2. Conduct a paired t-test</span></span>
-<span id="cb689-8"><a href="statistical-tests.html#cb689-8" tabindex="-1"></a><span class="co"># 3. Create a before/after visualization</span></span>
-<span id="cb689-9"><a href="statistical-tests.html#cb689-9" tabindex="-1"></a><span class="co"># 4. Report the results in APA format</span></span></code></pre></div>
+<div class="sourceCode" id="cb698"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb698-1"><a href="statistical-tests.html#cb698-1" tabindex="-1"></a><span class="co"># Bench press max (pounds)</span></span>
+<span id="cb698-2"><a href="statistical-tests.html#cb698-2" tabindex="-1"></a>before <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">185</span>, <span class="dv">200</span>, <span class="dv">175</span>, <span class="dv">195</span>, <span class="dv">180</span>, <span class="dv">190</span>, <span class="dv">185</span>, <span class="dv">205</span>, <span class="dv">178</span>, <span class="dv">192</span>)</span>
+<span id="cb698-3"><a href="statistical-tests.html#cb698-3" tabindex="-1"></a>after  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">195</span>, <span class="dv">215</span>, <span class="dv">185</span>, <span class="dv">205</span>, <span class="dv">192</span>, <span class="dv">198</span>, <span class="dv">195</span>, <span class="dv">220</span>, <span class="dv">188</span>, <span class="dv">200</span>)</span>
+<span id="cb698-4"><a href="statistical-tests.html#cb698-4" tabindex="-1"></a></span>
+<span id="cb698-5"><a href="statistical-tests.html#cb698-5" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
+<span id="cb698-6"><a href="statistical-tests.html#cb698-6" tabindex="-1"></a><span class="co"># 1. Calculate the mean improvement</span></span>
+<span id="cb698-7"><a href="statistical-tests.html#cb698-7" tabindex="-1"></a><span class="co"># 2. Conduct a paired t-test</span></span>
+<span id="cb698-8"><a href="statistical-tests.html#cb698-8" tabindex="-1"></a><span class="co"># 3. Create a before/after visualization</span></span>
+<span id="cb698-9"><a href="statistical-tests.html#cb698-9" tabindex="-1"></a><span class="co"># 4. Report the results in APA format</span></span></code></pre></div>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
-<div class="sourceCode" id="cb690"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb690-1"><a href="statistical-tests.html#cb690-1" tabindex="-1"></a><span class="co"># 1. Mean improvement</span></span>
-<span id="cb690-2"><a href="statistical-tests.html#cb690-2" tabindex="-1"></a><span class="fu">mean</span>(after <span class="sc">-</span> before)</span></code></pre></div>
+<div class="sourceCode" id="cb699"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb699-1"><a href="statistical-tests.html#cb699-1" tabindex="-1"></a><span class="co"># 1. Mean improvement</span></span>
+<span id="cb699-2"><a href="statistical-tests.html#cb699-2" tabindex="-1"></a><span class="fu">mean</span>(after <span class="sc">-</span> before)</span></code></pre></div>
 <pre><code>## [1] 10.8</code></pre>
-<div class="sourceCode" id="cb692"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb692-1"><a href="statistical-tests.html#cb692-1" tabindex="-1"></a><span class="co"># 2. Paired t-test</span></span>
-<span id="cb692-2"><a href="statistical-tests.html#cb692-2" tabindex="-1"></a><span class="fu">t.test</span>(after, before, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb701"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb701-1"><a href="statistical-tests.html#cb701-1" tabindex="-1"></a><span class="co"># 2. Paired t-test</span></span>
+<span id="cb701-2"><a href="statistical-tests.html#cb701-2" tabindex="-1"></a><span class="fu">t.test</span>(after, before, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Paired t-test
 ## 
@@ -2443,64 +2443,64 @@ assumptions in R and what to do if they&#39;re violated?</code></pre>
 ## sample estimates:
 ## mean difference 
 ##            10.8</code></pre>
-<div class="sourceCode" id="cb694"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb694-1"><a href="statistical-tests.html#cb694-1" tabindex="-1"></a><span class="co"># 3. Visualization</span></span>
-<span id="cb694-2"><a href="statistical-tests.html#cb694-2" tabindex="-1"></a>athletes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb694-3"><a href="statistical-tests.html#cb694-3" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
-<span id="cb694-4"><a href="statistical-tests.html#cb694-4" tabindex="-1"></a>  <span class="at">before =</span> before,</span>
-<span id="cb694-5"><a href="statistical-tests.html#cb694-5" tabindex="-1"></a>  <span class="at">after =</span> after</span>
-<span id="cb694-6"><a href="statistical-tests.html#cb694-6" tabindex="-1"></a>)</span>
-<span id="cb694-7"><a href="statistical-tests.html#cb694-7" tabindex="-1"></a></span>
-<span id="cb694-8"><a href="statistical-tests.html#cb694-8" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb694-9"><a href="statistical-tests.html#cb694-9" tabindex="-1"></a>athletes_long <span class="ot">&lt;-</span> athletes <span class="sc">%&gt;%</span></span>
-<span id="cb694-10"><a href="statistical-tests.html#cb694-10" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(before, after), <span class="at">names_to =</span> <span class="st">&quot;time&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;weight&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb694-11"><a href="statistical-tests.html#cb694-11" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">time =</span> <span class="fu">factor</span>(time, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;before&quot;</span>, <span class="st">&quot;after&quot;</span>)))</span>
-<span id="cb694-12"><a href="statistical-tests.html#cb694-12" tabindex="-1"></a></span>
-<span id="cb694-13"><a href="statistical-tests.html#cb694-13" tabindex="-1"></a><span class="fu">ggplot</span>(athletes_long, <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> weight, <span class="at">group =</span> id)) <span class="sc">+</span></span>
-<span id="cb694-14"><a href="statistical-tests.html#cb694-14" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb694-15"><a href="statistical-tests.html#cb694-15" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> time), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb694-16"><a href="statistical-tests.html#cb694-16" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Bench Press Improvements After 8-Week Program&quot;</span>,</span>
-<span id="cb694-17"><a href="statistical-tests.html#cb694-17" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Time Point&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Bench Press Max (lbs)&quot;</span>) <span class="sc">+</span></span>
-<span id="cb694-18"><a href="statistical-tests.html#cb694-18" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-167-1.png" alt="Paired bench press measurements before and after eight weeks." width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb695"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb695-1"><a href="statistical-tests.html#cb695-1" tabindex="-1"></a><span class="co"># 4. APA Format:</span></span>
-<span id="cb695-2"><a href="statistical-tests.html#cb695-2" tabindex="-1"></a><span class="co"># Athletes showed significant improvements in bench press strength</span></span>
-<span id="cb695-3"><a href="statistical-tests.html#cb695-3" tabindex="-1"></a><span class="co"># after the 8-week program (M_before = 188.5 lbs, M_after = 199.3 lbs),</span></span>
-<span id="cb695-4"><a href="statistical-tests.html#cb695-4" tabindex="-1"></a><span class="co"># t(9) = 13.74, p &lt; 0.001.</span></span></code></pre></div>
+<div class="sourceCode" id="cb703"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb703-1"><a href="statistical-tests.html#cb703-1" tabindex="-1"></a><span class="co"># 3. Visualization</span></span>
+<span id="cb703-2"><a href="statistical-tests.html#cb703-2" tabindex="-1"></a>athletes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb703-3"><a href="statistical-tests.html#cb703-3" tabindex="-1"></a>  <span class="at">id =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb703-4"><a href="statistical-tests.html#cb703-4" tabindex="-1"></a>  <span class="at">before =</span> before,</span>
+<span id="cb703-5"><a href="statistical-tests.html#cb703-5" tabindex="-1"></a>  <span class="at">after =</span> after</span>
+<span id="cb703-6"><a href="statistical-tests.html#cb703-6" tabindex="-1"></a>)</span>
+<span id="cb703-7"><a href="statistical-tests.html#cb703-7" tabindex="-1"></a></span>
+<span id="cb703-8"><a href="statistical-tests.html#cb703-8" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb703-9"><a href="statistical-tests.html#cb703-9" tabindex="-1"></a>athletes_long <span class="ot">&lt;-</span> athletes <span class="sc">%&gt;%</span></span>
+<span id="cb703-10"><a href="statistical-tests.html#cb703-10" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(before, after), <span class="at">names_to =</span> <span class="st">&quot;time&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;weight&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb703-11"><a href="statistical-tests.html#cb703-11" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">time =</span> <span class="fu">factor</span>(time, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;before&quot;</span>, <span class="st">&quot;after&quot;</span>)))</span>
+<span id="cb703-12"><a href="statistical-tests.html#cb703-12" tabindex="-1"></a></span>
+<span id="cb703-13"><a href="statistical-tests.html#cb703-13" tabindex="-1"></a><span class="fu">ggplot</span>(athletes_long, <span class="fu">aes</span>(<span class="at">x =</span> time, <span class="at">y =</span> weight, <span class="at">group =</span> id)) <span class="sc">+</span></span>
+<span id="cb703-14"><a href="statistical-tests.html#cb703-14" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb703-15"><a href="statistical-tests.html#cb703-15" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">color =</span> time), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb703-16"><a href="statistical-tests.html#cb703-16" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Bench Press Improvements After 8-Week Program&quot;</span>,</span>
+<span id="cb703-17"><a href="statistical-tests.html#cb703-17" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Time Point&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Bench Press Max (lbs)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb703-18"><a href="statistical-tests.html#cb703-18" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-169-1.png" alt="Paired bench press measurements before and after eight weeks." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb704"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb704-1"><a href="statistical-tests.html#cb704-1" tabindex="-1"></a><span class="co"># 4. APA Format:</span></span>
+<span id="cb704-2"><a href="statistical-tests.html#cb704-2" tabindex="-1"></a><span class="co"># Athletes showed significant improvements in bench press strength</span></span>
+<span id="cb704-3"><a href="statistical-tests.html#cb704-3" tabindex="-1"></a><span class="co"># after the 8-week program (M_before = 188.5 lbs, M_after = 199.3 lbs),</span></span>
+<span id="cb704-4"><a href="statistical-tests.html#cb704-4" tabindex="-1"></a><span class="co"># t(9) = 13.74, p &lt; 0.001.</span></span></code></pre></div>
 </details>
 </div>
 <div id="exercise-3-one-way-anova" class="section level3 hasAnchor" number="5.9.3">
 <h3><span class="header-section-number">5.9.3</span> Exercise 3: One-Way ANOVA<a href="statistical-tests.html#exercise-3-one-way-anova" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Compare average game attendance across four different sports at UNF.</p>
-<div class="sourceCode" id="cb696"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb696-1"><a href="statistical-tests.html#cb696-1" tabindex="-1"></a><span class="co"># Create attendance data</span></span>
-<span id="cb696-2"><a href="statistical-tests.html#cb696-2" tabindex="-1"></a>attendance_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb696-3"><a href="statistical-tests.html#cb696-3" tabindex="-1"></a>  <span class="at">sport =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Basketball&quot;</span>, <span class="st">&quot;Baseball&quot;</span>, <span class="st">&quot;Volleyball&quot;</span>, <span class="st">&quot;Soccer&quot;</span>), <span class="at">each =</span> <span class="dv">8</span>),</span>
-<span id="cb696-4"><a href="statistical-tests.html#cb696-4" tabindex="-1"></a>  <span class="at">attendance =</span> <span class="fu">c</span>(</span>
-<span id="cb696-5"><a href="statistical-tests.html#cb696-5" tabindex="-1"></a>    <span class="co"># Basketball</span></span>
-<span id="cb696-6"><a href="statistical-tests.html#cb696-6" tabindex="-1"></a>    <span class="dv">1450</span>, <span class="dv">1520</span>, <span class="dv">1380</span>, <span class="dv">1590</span>, <span class="dv">1420</span>, <span class="dv">1480</span>, <span class="dv">1510</span>, <span class="dv">1460</span>,</span>
-<span id="cb696-7"><a href="statistical-tests.html#cb696-7" tabindex="-1"></a>    <span class="co"># Baseball</span></span>
-<span id="cb696-8"><a href="statistical-tests.html#cb696-8" tabindex="-1"></a>    <span class="dv">980</span>, <span class="dv">1020</span>, <span class="dv">950</span>, <span class="dv">1080</span>, <span class="dv">1010</span>, <span class="dv">990</span>, <span class="dv">1040</span>, <span class="dv">970</span>,</span>
-<span id="cb696-9"><a href="statistical-tests.html#cb696-9" tabindex="-1"></a>    <span class="co"># Volleyball</span></span>
-<span id="cb696-10"><a href="statistical-tests.html#cb696-10" tabindex="-1"></a>    <span class="dv">520</span>, <span class="dv">580</span>, <span class="dv">490</span>, <span class="dv">610</span>, <span class="dv">550</span>, <span class="dv">530</span>, <span class="dv">590</span>, <span class="dv">510</span>,</span>
-<span id="cb696-11"><a href="statistical-tests.html#cb696-11" tabindex="-1"></a>    <span class="co"># Soccer</span></span>
-<span id="cb696-12"><a href="statistical-tests.html#cb696-12" tabindex="-1"></a>    <span class="dv">720</span>, <span class="dv">780</span>, <span class="dv">690</span>, <span class="dv">810</span>, <span class="dv">750</span>, <span class="dv">730</span>, <span class="dv">770</span>, <span class="dv">740</span></span>
-<span id="cb696-13"><a href="statistical-tests.html#cb696-13" tabindex="-1"></a>  )</span>
-<span id="cb696-14"><a href="statistical-tests.html#cb696-14" tabindex="-1"></a>)</span>
-<span id="cb696-15"><a href="statistical-tests.html#cb696-15" tabindex="-1"></a></span>
-<span id="cb696-16"><a href="statistical-tests.html#cb696-16" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
-<span id="cb696-17"><a href="statistical-tests.html#cb696-17" tabindex="-1"></a><span class="co"># 1. Calculate mean attendance for each sport</span></span>
-<span id="cb696-18"><a href="statistical-tests.html#cb696-18" tabindex="-1"></a><span class="co"># 2. Create a boxplot comparing the four sports</span></span>
-<span id="cb696-19"><a href="statistical-tests.html#cb696-19" tabindex="-1"></a><span class="co"># 3. Conduct a one-way ANOVA</span></span>
-<span id="cb696-20"><a href="statistical-tests.html#cb696-20" tabindex="-1"></a><span class="co"># 4. If significant, perform Tukey HSD</span></span>
-<span id="cb696-21"><a href="statistical-tests.html#cb696-21" tabindex="-1"></a><span class="co"># 5. Calculate eta-squared</span></span></code></pre></div>
+<p>Compare simulated game attendance for four UNF sports. These invented counts do not describe actual crowds.</p>
+<div class="sourceCode" id="cb705"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb705-1"><a href="statistical-tests.html#cb705-1" tabindex="-1"></a><span class="co"># Create attendance data</span></span>
+<span id="cb705-2"><a href="statistical-tests.html#cb705-2" tabindex="-1"></a>attendance_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb705-3"><a href="statistical-tests.html#cb705-3" tabindex="-1"></a>  <span class="at">sport =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">&quot;Basketball&quot;</span>, <span class="st">&quot;Baseball&quot;</span>, <span class="st">&quot;Volleyball&quot;</span>, <span class="st">&quot;Soccer&quot;</span>), <span class="at">each =</span> <span class="dv">8</span>),</span>
+<span id="cb705-4"><a href="statistical-tests.html#cb705-4" tabindex="-1"></a>  <span class="at">attendance =</span> <span class="fu">c</span>(</span>
+<span id="cb705-5"><a href="statistical-tests.html#cb705-5" tabindex="-1"></a>    <span class="co"># Basketball</span></span>
+<span id="cb705-6"><a href="statistical-tests.html#cb705-6" tabindex="-1"></a>    <span class="dv">1450</span>, <span class="dv">1520</span>, <span class="dv">1380</span>, <span class="dv">1590</span>, <span class="dv">1420</span>, <span class="dv">1480</span>, <span class="dv">1510</span>, <span class="dv">1460</span>,</span>
+<span id="cb705-7"><a href="statistical-tests.html#cb705-7" tabindex="-1"></a>    <span class="co"># Baseball</span></span>
+<span id="cb705-8"><a href="statistical-tests.html#cb705-8" tabindex="-1"></a>    <span class="dv">980</span>, <span class="dv">1020</span>, <span class="dv">950</span>, <span class="dv">1080</span>, <span class="dv">1010</span>, <span class="dv">990</span>, <span class="dv">1040</span>, <span class="dv">970</span>,</span>
+<span id="cb705-9"><a href="statistical-tests.html#cb705-9" tabindex="-1"></a>    <span class="co"># Volleyball</span></span>
+<span id="cb705-10"><a href="statistical-tests.html#cb705-10" tabindex="-1"></a>    <span class="dv">520</span>, <span class="dv">580</span>, <span class="dv">490</span>, <span class="dv">610</span>, <span class="dv">550</span>, <span class="dv">530</span>, <span class="dv">590</span>, <span class="dv">510</span>,</span>
+<span id="cb705-11"><a href="statistical-tests.html#cb705-11" tabindex="-1"></a>    <span class="co"># Soccer</span></span>
+<span id="cb705-12"><a href="statistical-tests.html#cb705-12" tabindex="-1"></a>    <span class="dv">720</span>, <span class="dv">780</span>, <span class="dv">690</span>, <span class="dv">810</span>, <span class="dv">750</span>, <span class="dv">730</span>, <span class="dv">770</span>, <span class="dv">740</span></span>
+<span id="cb705-13"><a href="statistical-tests.html#cb705-13" tabindex="-1"></a>  )</span>
+<span id="cb705-14"><a href="statistical-tests.html#cb705-14" tabindex="-1"></a>)</span>
+<span id="cb705-15"><a href="statistical-tests.html#cb705-15" tabindex="-1"></a></span>
+<span id="cb705-16"><a href="statistical-tests.html#cb705-16" tabindex="-1"></a><span class="co"># Your tasks:</span></span>
+<span id="cb705-17"><a href="statistical-tests.html#cb705-17" tabindex="-1"></a><span class="co"># 1. Calculate mean attendance for each sport</span></span>
+<span id="cb705-18"><a href="statistical-tests.html#cb705-18" tabindex="-1"></a><span class="co"># 2. Create a boxplot comparing the four sports</span></span>
+<span id="cb705-19"><a href="statistical-tests.html#cb705-19" tabindex="-1"></a><span class="co"># 3. Conduct a one-way ANOVA</span></span>
+<span id="cb705-20"><a href="statistical-tests.html#cb705-20" tabindex="-1"></a><span class="co"># 4. If significant, perform Tukey HSD</span></span>
+<span id="cb705-21"><a href="statistical-tests.html#cb705-21" tabindex="-1"></a><span class="co"># 5. Calculate eta-squared</span></span></code></pre></div>
 <details>
 <summary>
 <strong>Click to see solution</strong>
 </summary>
-<div class="sourceCode" id="cb697"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb697-1"><a href="statistical-tests.html#cb697-1" tabindex="-1"></a><span class="co"># 1. Mean attendance by sport</span></span>
-<span id="cb697-2"><a href="statistical-tests.html#cb697-2" tabindex="-1"></a>attendance_data <span class="sc">%&gt;%</span></span>
-<span id="cb697-3"><a href="statistical-tests.html#cb697-3" tabindex="-1"></a>  <span class="fu">group_by</span>(sport) <span class="sc">%&gt;%</span></span>
-<span id="cb697-4"><a href="statistical-tests.html#cb697-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_attendance =</span> <span class="fu">mean</span>(attendance),</span>
-<span id="cb697-5"><a href="statistical-tests.html#cb697-5" tabindex="-1"></a>            <span class="at">sd_attendance =</span> <span class="fu">sd</span>(attendance))</span></code></pre></div>
+<div class="sourceCode" id="cb706"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb706-1"><a href="statistical-tests.html#cb706-1" tabindex="-1"></a><span class="co"># 1. Mean attendance by sport</span></span>
+<span id="cb706-2"><a href="statistical-tests.html#cb706-2" tabindex="-1"></a>attendance_data <span class="sc">%&gt;%</span></span>
+<span id="cb706-3"><a href="statistical-tests.html#cb706-3" tabindex="-1"></a>  <span class="fu">group_by</span>(sport) <span class="sc">%&gt;%</span></span>
+<span id="cb706-4"><a href="statistical-tests.html#cb706-4" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_attendance =</span> <span class="fu">mean</span>(attendance),</span>
+<span id="cb706-5"><a href="statistical-tests.html#cb706-5" tabindex="-1"></a>            <span class="at">sd_attendance =</span> <span class="fu">sd</span>(attendance))</span></code></pre></div>
 <pre><code>## # A tibble: 4 × 3
 ##   sport      mean_attendance sd_attendance
 ##   &lt;chr&gt;                &lt;dbl&gt;         &lt;dbl&gt;
@@ -2508,24 +2508,24 @@ assumptions in R and what to do if they&#39;re violated?</code></pre>
 ## 2 Basketball           1476.          64.8
 ## 3 Soccer                749.          37.6
 ## 4 Volleyball            548.          42.3</code></pre>
-<div class="sourceCode" id="cb699"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb699-1"><a href="statistical-tests.html#cb699-1" tabindex="-1"></a><span class="co"># 2. Boxplot</span></span>
-<span id="cb699-2"><a href="statistical-tests.html#cb699-2" tabindex="-1"></a><span class="fu">ggplot</span>(attendance_data, <span class="fu">aes</span>(<span class="at">x =</span> sport, <span class="at">y =</span> attendance, <span class="at">fill =</span> sport)) <span class="sc">+</span></span>
-<span id="cb699-3"><a href="statistical-tests.html#cb699-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb699-4"><a href="statistical-tests.html#cb699-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Simulated attendance by Sport&quot;</span>,</span>
-<span id="cb699-5"><a href="statistical-tests.html#cb699-5" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Sport&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Average Attendance&quot;</span>) <span class="sc">+</span></span>
-<span id="cb699-6"><a href="statistical-tests.html#cb699-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb699-7"><a href="statistical-tests.html#cb699-7" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-169-1.png" alt="Attendance distributions for the simulated sports." width="672" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb700"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb700-1"><a href="statistical-tests.html#cb700-1" tabindex="-1"></a><span class="co"># 3. ANOVA</span></span>
-<span id="cb700-2"><a href="statistical-tests.html#cb700-2" tabindex="-1"></a>attendance_anova <span class="ot">&lt;-</span> <span class="fu">aov</span>(attendance <span class="sc">~</span> sport, <span class="at">data =</span> attendance_data)</span>
-<span id="cb700-3"><a href="statistical-tests.html#cb700-3" tabindex="-1"></a><span class="fu">summary</span>(attendance_anova)</span></code></pre></div>
+<div class="sourceCode" id="cb708"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb708-1"><a href="statistical-tests.html#cb708-1" tabindex="-1"></a><span class="co"># 2. Boxplot</span></span>
+<span id="cb708-2"><a href="statistical-tests.html#cb708-2" tabindex="-1"></a><span class="fu">ggplot</span>(attendance_data, <span class="fu">aes</span>(<span class="at">x =</span> sport, <span class="at">y =</span> attendance, <span class="at">fill =</span> sport)) <span class="sc">+</span></span>
+<span id="cb708-3"><a href="statistical-tests.html#cb708-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb708-4"><a href="statistical-tests.html#cb708-4" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Simulated attendance by Sport&quot;</span>,</span>
+<span id="cb708-5"><a href="statistical-tests.html#cb708-5" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Sport&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Fans per game&quot;</span>) <span class="sc">+</span></span>
+<span id="cb708-6"><a href="statistical-tests.html#cb708-6" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb708-7"><a href="statistical-tests.html#cb708-7" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/unnamed-chunk-171-1.png" alt="Attendance distributions for the simulated sports." width="672" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb709"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb709-1"><a href="statistical-tests.html#cb709-1" tabindex="-1"></a><span class="co"># 3. ANOVA</span></span>
+<span id="cb709-2"><a href="statistical-tests.html#cb709-2" tabindex="-1"></a>attendance_anova <span class="ot">&lt;-</span> <span class="fu">aov</span>(attendance <span class="sc">~</span> sport, <span class="at">data =</span> attendance_data)</span>
+<span id="cb709-3"><a href="statistical-tests.html#cb709-3" tabindex="-1"></a><span class="fu">summary</span>(attendance_anova)</span></code></pre></div>
 <pre><code>##             Df  Sum Sq Mean Sq F value Pr(&gt;F)    
 ## sport        3 3858762 1286254   562.5 &lt;2e-16 ***
 ## Residuals   28   64025    2287                   
 ## ---
 ## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
-<div class="sourceCode" id="cb702"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb702-1"><a href="statistical-tests.html#cb702-1" tabindex="-1"></a><span class="co"># 4. Tukey HSD</span></span>
-<span id="cb702-2"><a href="statistical-tests.html#cb702-2" tabindex="-1"></a><span class="fu">TukeyHSD</span>(attendance_anova)</span></code></pre></div>
+<div class="sourceCode" id="cb711"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb711-1"><a href="statistical-tests.html#cb711-1" tabindex="-1"></a><span class="co"># 4. Tukey HSD</span></span>
+<span id="cb711-2"><a href="statistical-tests.html#cb711-2" tabindex="-1"></a><span class="fu">TukeyHSD</span>(attendance_anova)</span></code></pre></div>
 <pre><code>##   Tukey multiple comparisons of means
 ##     95% family-wise confidence level
 ## 
@@ -2539,17 +2539,25 @@ assumptions in R and what to do if they&#39;re violated?</code></pre>
 ## Soccer-Basketball     -727.50 -792.7797 -662.2203     0
 ## Volleyball-Basketball -928.75 -994.0297 -863.4703     0
 ## Volleyball-Soccer     -201.25 -266.5297 -135.9703     0</code></pre>
-<div class="sourceCode" id="cb704"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb704-1"><a href="statistical-tests.html#cb704-1" tabindex="-1"></a><span class="co"># 5. Effect size</span></span>
-<span id="cb704-2"><a href="statistical-tests.html#cb704-2" tabindex="-1"></a><span class="fu">library</span>(lsr)</span>
-<span id="cb704-3"><a href="statistical-tests.html#cb704-3" tabindex="-1"></a><span class="fu">etaSquared</span>(attendance_anova)</span></code></pre></div>
+<div class="sourceCode" id="cb713"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb713-1"><a href="statistical-tests.html#cb713-1" tabindex="-1"></a><span class="co"># 5. Effect size</span></span>
+<span id="cb713-2"><a href="statistical-tests.html#cb713-2" tabindex="-1"></a><span class="fu">library</span>(lsr)</span>
+<span id="cb713-3"><a href="statistical-tests.html#cb713-3" tabindex="-1"></a><span class="fu">etaSquared</span>(attendance_anova)</span></code></pre></div>
 <pre><code>##          eta.sq eta.sq.part
 ## sport 0.9836787   0.9836787</code></pre>
-<div class="sourceCode" id="cb706"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb706-1"><a href="statistical-tests.html#cb706-1" tabindex="-1"></a><span class="co"># Interpretation:</span></span>
-<span id="cb706-2"><a href="statistical-tests.html#cb706-2" tabindex="-1"></a><span class="co"># There was a significant effect of sport on attendance,</span></span>
-<span id="cb706-3"><a href="statistical-tests.html#cb706-3" tabindex="-1"></a><span class="co"># F(3, 28) = 562.5, p &lt; 0.001, η² = 0.98.</span></span>
-<span id="cb706-4"><a href="statistical-tests.html#cb706-4" tabindex="-1"></a><span class="co"># Post-hoc tests revealed all sports differed significantly from each other.</span></span>
-<span id="cb706-5"><a href="statistical-tests.html#cb706-5" tabindex="-1"></a><span class="co"># Basketball had highest attendance (M = 1,476), followed by Baseball (M = 1,006),</span></span>
-<span id="cb706-6"><a href="statistical-tests.html#cb706-6" tabindex="-1"></a><span class="co"># Soccer (M = 748), and Volleyball (M = 548).</span></span></code></pre></div>
+<div class="sourceCode" id="cb715"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb715-1"><a href="statistical-tests.html#cb715-1" tabindex="-1"></a><span class="co"># Report the same data used in the test.</span></span>
+<span id="cb715-2"><a href="statistical-tests.html#cb715-2" tabindex="-1"></a>sport_means <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">tapply</span>(attendance_data<span class="sc">$</span>attendance, attendance_data<span class="sc">$</span>sport, mean),</span>
+<span id="cb715-3"><a href="statistical-tests.html#cb715-3" tabindex="-1"></a>                    <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb715-4"><a href="statistical-tests.html#cb715-4" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">sport =</span> <span class="fu">names</span>(sport_means),</span>
+<span id="cb715-5"><a href="statistical-tests.html#cb715-5" tabindex="-1"></a>           <span class="at">fans_per_game =</span> <span class="fu">format</span>(<span class="fu">round</span>(sport_means), <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
+<span id="cb715-6"><a href="statistical-tests.html#cb715-6" tabindex="-1"></a>           <span class="at">row.names =</span> <span class="cn">NULL</span>)</span></code></pre></div>
+<pre><code>##        sport fans_per_game
+## 1 Basketball         1,476
+## 2   Baseball         1,005
+## 3     Soccer           749
+## 4 Volleyball           548</code></pre>
+<div class="sourceCode" id="cb717"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb717-1"><a href="statistical-tests.html#cb717-1" tabindex="-1"></a>attendance_table <span class="ot">&lt;-</span> <span class="fu">summary</span>(attendance_anova)[[<span class="dv">1</span>]]</span>
+<span id="cb717-2"><a href="statistical-tests.html#cb717-2" tabindex="-1"></a>attendance_eta <span class="ot">&lt;-</span> attendance_table[<span class="dv">1</span>, <span class="st">&quot;Sum Sq&quot;</span>] <span class="sc">/</span> <span class="fu">sum</span>(attendance_table[, <span class="st">&quot;Sum Sq&quot;</span>])</span></code></pre></div>
+<p>In this simulation, average attendance differed by sport, F(3, 28) = 562.5, p &lt; 0.001, η² = 0.98. All six Tukey comparisons had adjusted p-values below 0.05. The table ranks the sports by average crowd size.</p>
 </details>
 </div>
 <div id="exercise-4-choosing-the-right-test" class="section level3 hasAnchor" number="5.9.4">

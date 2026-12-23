@@ -462,6 +462,7 @@ adding-annotations-to-composition
 advanced-customization
 custom-color-palettes
 watermark-and-logos
+check-a-multilayer-plot-with-ai
 chapter-exercises-7
 exercise-1-density-plot-comparison
 exercise-2-labeled-scatterplot

@@ -256,7 +256,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#chapter-overview-1"><i class="fa fa-check"></i><b>2.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#understanding-data-types"><i class="fa fa-check"></i><b>2.2</b> Understanding Data Types</a>
 <ul>
-<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> The Four Main Data Types</a></li>
+<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> Numbers, text, logical values and categories</a></li>
 <li class="chapter" data-level="2.2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#checking-data-types"><i class="fa fa-check"></i><b>2.2.2</b> Checking Data Types</a></li>
 <li class="chapter" data-level="2.2.3" data-path="r-fundamentals.html"><a href="r-fundamentals.html#your-turn-2.1"><i class="fa fa-check"></i><b>2.2.3</b> Your Turn 2.1</a></li>
 </ul></li>
@@ -829,6 +829,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.10.1" data-path="advanced-plotting.html"><a href="advanced-plotting.html#custom-color-palettes"><i class="fa fa-check"></i><b>9.10.1</b> Custom Color Palettes</a></li>
 <li class="chapter" data-level="9.10.2" data-path="advanced-plotting.html"><a href="advanced-plotting.html#watermark-and-logos"><i class="fa fa-check"></i><b>9.10.2</b> Watermark and Logos</a></li>
+<li class="chapter" data-level="9.10.3" data-path="advanced-plotting.html"><a href="advanced-plotting.html#check-a-multilayer-plot-with-ai"><i class="fa fa-check"></i><b>9.10.3</b> Check a multilayer plot with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="9.11" data-path="advanced-plotting.html"><a href="advanced-plotting.html#chapter-exercises-7"><i class="fa fa-check"></i><b>9.11</b> Chapter Exercises</a>
 <ul>
@@ -859,7 +860,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="10.5" data-path="storytelling.html"><a href="storytelling.html#color-theory-for-data-storytelling"><i class="fa fa-check"></i><b>10.5</b> Color Theory for Data Storytelling</a>
 <ul>
-<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color Psychology in Sports</a></li>
+<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color psychology in sports</a></li>
 <li class="chapter" data-level="10.5.2" data-path="storytelling.html"><a href="storytelling.html#sequential-color-schemes"><i class="fa fa-check"></i><b>10.5.2</b> Sequential Color Schemes</a></li>
 <li class="chapter" data-level="10.5.3" data-path="storytelling.html"><a href="storytelling.html#diverging-color-schemes"><i class="fa fa-check"></i><b>10.5.3</b> Diverging Color Schemes</a></li>
 <li class="chapter" data-level="10.5.4" data-path="storytelling.html"><a href="storytelling.html#qualitative-color-schemes"><i class="fa fa-check"></i><b>10.5.4</b> Qualitative Color Schemes</a></li>
@@ -1652,8 +1653,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </tr>
 <tr class="even">
 <td><strong>Cost</strong></td>
-<td>Subscription required</td>
-<td>Free forever</td>
+<td>Depends on the edition and campus license</td>
+<td>Free</td>
 </tr>
 <tr class="odd">
 <td><strong>Dataset Size</strong></td>
@@ -1961,11 +1962,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="installing-packages" class="section level3 hasAnchor" number="1.8.1">
 <h3><span class="header-section-number">1.8.1</span> Installing Packages<a href="getting-started.html#installing-packages" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>You only need to install a package <strong>once</strong>. Use <code>install.packages()</code>:</p>
-<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="getting-started.html#cb44-1" tabindex="-1"></a><span class="co"># Install the tidyverse package (collection of useful packages)</span></span>
-<span id="cb44-2"><a href="getting-started.html#cb44-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
-<span id="cb44-3"><a href="getting-started.html#cb44-3" tabindex="-1"></a></span>
-<span id="cb44-4"><a href="getting-started.html#cb44-4" tabindex="-1"></a><span class="co"># Install ggplot2 for visualization</span></span>
-<span id="cb44-5"><a href="getting-started.html#cb44-5" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;ggplot2&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="getting-started.html#cb44-1" tabindex="-1"></a><span class="co"># The tidyverse includes ggplot2, dplyr and readr.</span></span>
+<span id="cb44-2"><a href="getting-started.html#cb44-2" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;tidyverse&quot;</span>)</span></code></pre></div>
 <p><strong>Note:</strong> Package names must be in quotes!</p>
 </div>
 <div id="loading-packages" class="section level3 hasAnchor" number="1.8.2">
@@ -1985,8 +1983,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="essential-packages-for-this-course" class="section level3 hasAnchor" number="1.8.3">
 <h3><span class="header-section-number">1.8.3</span> Essential Packages for This Course<a href="getting-started.html#essential-packages-for-this-course" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Install these packages now (you’ll use them throughout the course):</p>
-<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="getting-started.html#cb46-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tidyverse&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;readr&quot;</span>,</span>
+<p>Run this command once to install the course packages. If you installed the tidyverse above, omit it here. Chapter 8 uses ggplot2 4.0 or later. Check your version with <code>packageVersion("ggplot2")</code>.</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="getting-started.html#cb46-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;tidyverse&quot;</span>,</span>
 <span id="cb46-2"><a href="getting-started.html#cb46-2" tabindex="-1"></a>                   <span class="st">&quot;ggrepel&quot;</span>, <span class="st">&quot;usmap&quot;</span>, <span class="st">&quot;scales&quot;</span>, <span class="st">&quot;knitr&quot;</span>, <span class="st">&quot;kableExtra&quot;</span>,</span>
 <span id="cb46-3"><a href="getting-started.html#cb46-3" tabindex="-1"></a>                   <span class="st">&quot;car&quot;</span>, <span class="st">&quot;effsize&quot;</span>, <span class="st">&quot;lsr&quot;</span>, <span class="st">&quot;ppcor&quot;</span>, <span class="st">&quot;Hmisc&quot;</span>, <span class="st">&quot;GGally&quot;</span>,</span>
 <span id="cb46-4"><a href="getting-started.html#cb46-4" tabindex="-1"></a>                   <span class="st">&quot;corrplot&quot;</span>, <span class="st">&quot;reshape2&quot;</span>, <span class="st">&quot;patchwork&quot;</span>, <span class="st">&quot;ggridges&quot;</span>, <span class="st">&quot;hexbin&quot;</span>,</span>
@@ -2029,7 +2027,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ol style="list-style-type: decimal">
 <li><strong>Google your error message</strong> - Often leads to Stack Overflow solutions</li>
 <li><strong>Stack Overflow</strong> - <a href="https://stackoverflow.com/questions/tagged/r">https://stackoverflow.com/questions/tagged/r</a></li>
-<li><strong>RStudio Community</strong> - <a href="https://community.rstudio.com/">https://community.rstudio.com/</a></li>
+<li><a href="https://forum.posit.co/">Posit Community</a></li>
 <li><strong>R Documentation</strong> - <a href="https://www.rdocumentation.org/">https://www.rdocumentation.org/</a></li>
 </ol>
 </div>

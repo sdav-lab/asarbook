@@ -256,7 +256,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#chapter-overview-1"><i class="fa fa-check"></i><b>2.1</b> Chapter Overview</a></li>
 <li class="chapter" data-level="2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#understanding-data-types"><i class="fa fa-check"></i><b>2.2</b> Understanding Data Types</a>
 <ul>
-<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> The Four Main Data Types</a></li>
+<li class="chapter" data-level="2.2.1" data-path="r-fundamentals.html"><a href="r-fundamentals.html#the-four-main-data-types"><i class="fa fa-check"></i><b>2.2.1</b> Numbers, text, logical values and categories</a></li>
 <li class="chapter" data-level="2.2.2" data-path="r-fundamentals.html"><a href="r-fundamentals.html#checking-data-types"><i class="fa fa-check"></i><b>2.2.2</b> Checking Data Types</a></li>
 <li class="chapter" data-level="2.2.3" data-path="r-fundamentals.html"><a href="r-fundamentals.html#your-turn-2.1"><i class="fa fa-check"></i><b>2.2.3</b> Your Turn 2.1</a></li>
 </ul></li>
@@ -829,6 +829,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li class="chapter" data-level="9.10.1" data-path="advanced-plotting.html"><a href="advanced-plotting.html#custom-color-palettes"><i class="fa fa-check"></i><b>9.10.1</b> Custom Color Palettes</a></li>
 <li class="chapter" data-level="9.10.2" data-path="advanced-plotting.html"><a href="advanced-plotting.html#watermark-and-logos"><i class="fa fa-check"></i><b>9.10.2</b> Watermark and Logos</a></li>
+<li class="chapter" data-level="9.10.3" data-path="advanced-plotting.html"><a href="advanced-plotting.html#check-a-multilayer-plot-with-ai"><i class="fa fa-check"></i><b>9.10.3</b> Check a multilayer plot with AI</a></li>
 </ul></li>
 <li class="chapter" data-level="9.11" data-path="advanced-plotting.html"><a href="advanced-plotting.html#chapter-exercises-7"><i class="fa fa-check"></i><b>9.11</b> Chapter Exercises</a>
 <ul>
@@ -859,7 +860,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="10.5" data-path="storytelling.html"><a href="storytelling.html#color-theory-for-data-storytelling"><i class="fa fa-check"></i><b>10.5</b> Color Theory for Data Storytelling</a>
 <ul>
-<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color Psychology in Sports</a></li>
+<li class="chapter" data-level="10.5.1" data-path="storytelling.html"><a href="storytelling.html#color-psychology-in-sports"><i class="fa fa-check"></i><b>10.5.1</b> Color psychology in sports</a></li>
 <li class="chapter" data-level="10.5.2" data-path="storytelling.html"><a href="storytelling.html#sequential-color-schemes"><i class="fa fa-check"></i><b>10.5.2</b> Sequential Color Schemes</a></li>
 <li class="chapter" data-level="10.5.3" data-path="storytelling.html"><a href="storytelling.html#diverging-color-schemes"><i class="fa fa-check"></i><b>10.5.3</b> Diverging Color Schemes</a></li>
 <li class="chapter" data-level="10.5.4" data-path="storytelling.html"><a href="storytelling.html#qualitative-color-schemes"><i class="fa fa-check"></i><b>10.5.4</b> Qualitative Color Schemes</a></li>
@@ -1588,8 +1589,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <blockquote>
 <p>The college athletics CSV is a historical course file. Other examples use constructed sports data. Run the code in order, starting with the packages below.</p>
 </blockquote>
-<div class="sourceCode" id="cb298"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb298-1"><a href="data-structures.html#cb298-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb298-2"><a href="data-structures.html#cb298-2" tabindex="-1"></a><span class="fu">library</span>(readr)</span></code></pre></div>
+<div class="sourceCode" id="cb306"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb306-1"><a href="data-structures.html#cb306-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb306-2"><a href="data-structures.html#cb306-2" tabindex="-1"></a><span class="fu">library</span>(readr)</span></code></pre></div>
 <div id="chapter-overview-2" class="section level2 hasAnchor" number="3.1">
 <h2><span class="header-section-number">3.1</span> Chapter Overview<a href="data-structures.html#chapter-overview-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>In this chapter, you’ll learn:</p>
@@ -1646,22 +1647,22 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="method-1-from-vectors" class="section level3 hasAnchor" number="3.3.1">
 <h3><span class="header-section-number">3.3.1</span> Method 1: From Vectors<a href="data-structures.html#method-1-from-vectors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Combine vectors into a data frame:</p>
-<div class="sourceCode" id="cb300"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb300-1"><a href="data-structures.html#cb300-1" tabindex="-1"></a><span class="co"># Create individual vectors</span></span>
-<span id="cb300-2"><a href="data-structures.html#cb300-2" tabindex="-1"></a>team <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>, <span class="st">&quot;Liberty&quot;</span>)</span>
-<span id="cb300-3"><a href="data-structures.html#cb300-3" tabindex="-1"></a>points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>)</span>
-<span id="cb300-4"><a href="data-structures.html#cb300-4" tabindex="-1"></a>rebounds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">42</span>, <span class="dv">38</span>, <span class="dv">45</span>, <span class="dv">40</span>, <span class="dv">41</span>)</span>
-<span id="cb300-5"><a href="data-structures.html#cb300-5" tabindex="-1"></a>assists <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">19</span>)</span>
-<span id="cb300-6"><a href="data-structures.html#cb300-6" tabindex="-1"></a></span>
-<span id="cb300-7"><a href="data-structures.html#cb300-7" tabindex="-1"></a><span class="co"># Combine into data frame</span></span>
-<span id="cb300-8"><a href="data-structures.html#cb300-8" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb300-9"><a href="data-structures.html#cb300-9" tabindex="-1"></a>  <span class="at">team =</span> team,</span>
-<span id="cb300-10"><a href="data-structures.html#cb300-10" tabindex="-1"></a>  <span class="at">points =</span> points,</span>
-<span id="cb300-11"><a href="data-structures.html#cb300-11" tabindex="-1"></a>  <span class="at">rebounds =</span> rebounds,</span>
-<span id="cb300-12"><a href="data-structures.html#cb300-12" tabindex="-1"></a>  <span class="at">assists =</span> assists</span>
-<span id="cb300-13"><a href="data-structures.html#cb300-13" tabindex="-1"></a>)</span>
-<span id="cb300-14"><a href="data-structures.html#cb300-14" tabindex="-1"></a></span>
-<span id="cb300-15"><a href="data-structures.html#cb300-15" tabindex="-1"></a><span class="co"># View it</span></span>
-<span id="cb300-16"><a href="data-structures.html#cb300-16" tabindex="-1"></a>games</span></code></pre></div>
+<div class="sourceCode" id="cb308"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb308-1"><a href="data-structures.html#cb308-1" tabindex="-1"></a><span class="co"># Create individual vectors</span></span>
+<span id="cb308-2"><a href="data-structures.html#cb308-2" tabindex="-1"></a>team <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>, <span class="st">&quot;Liberty&quot;</span>)</span>
+<span id="cb308-3"><a href="data-structures.html#cb308-3" tabindex="-1"></a>points <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>)</span>
+<span id="cb308-4"><a href="data-structures.html#cb308-4" tabindex="-1"></a>rebounds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">42</span>, <span class="dv">38</span>, <span class="dv">45</span>, <span class="dv">40</span>, <span class="dv">41</span>)</span>
+<span id="cb308-5"><a href="data-structures.html#cb308-5" tabindex="-1"></a>assists <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">19</span>)</span>
+<span id="cb308-6"><a href="data-structures.html#cb308-6" tabindex="-1"></a></span>
+<span id="cb308-7"><a href="data-structures.html#cb308-7" tabindex="-1"></a><span class="co"># Combine into data frame</span></span>
+<span id="cb308-8"><a href="data-structures.html#cb308-8" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb308-9"><a href="data-structures.html#cb308-9" tabindex="-1"></a>  <span class="at">team =</span> team,</span>
+<span id="cb308-10"><a href="data-structures.html#cb308-10" tabindex="-1"></a>  <span class="at">points =</span> points,</span>
+<span id="cb308-11"><a href="data-structures.html#cb308-11" tabindex="-1"></a>  <span class="at">rebounds =</span> rebounds,</span>
+<span id="cb308-12"><a href="data-structures.html#cb308-12" tabindex="-1"></a>  <span class="at">assists =</span> assists</span>
+<span id="cb308-13"><a href="data-structures.html#cb308-13" tabindex="-1"></a>)</span>
+<span id="cb308-14"><a href="data-structures.html#cb308-14" tabindex="-1"></a></span>
+<span id="cb308-15"><a href="data-structures.html#cb308-15" tabindex="-1"></a><span class="co"># View it</span></span>
+<span id="cb308-16"><a href="data-structures.html#cb308-16" tabindex="-1"></a>games</span></code></pre></div>
 <pre><code>##           team points rebounds assists
 ## 1          UNF     78       42      18
 ## 2         FGCU     82       38      22
@@ -1671,16 +1672,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="method-2-create-directly" class="section level3 hasAnchor" number="3.3.2">
 <h3><span class="header-section-number">3.3.2</span> Method 2: Create Directly<a href="data-structures.html#method-2-create-directly" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb302"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb302-1"><a href="data-structures.html#cb302-1" tabindex="-1"></a><span class="co"># Create data frame in one step</span></span>
-<span id="cb302-2"><a href="data-structures.html#cb302-2" tabindex="-1"></a>player_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb302-3"><a href="data-structures.html#cb302-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>, <span class="st">&quot;Brown&quot;</span>, <span class="st">&quot;Wilson&quot;</span>),</span>
-<span id="cb302-4"><a href="data-structures.html#cb302-4" tabindex="-1"></a>  <span class="at">position =</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>),</span>
-<span id="cb302-5"><a href="data-structures.html#cb302-5" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">21</span>),</span>
-<span id="cb302-6"><a href="data-structures.html#cb302-6" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">4</span>, <span class="dv">9</span>),</span>
-<span id="cb302-7"><a href="data-structures.html#cb302-7" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">4</span>)</span>
-<span id="cb302-8"><a href="data-structures.html#cb302-8" tabindex="-1"></a>)</span>
-<span id="cb302-9"><a href="data-structures.html#cb302-9" tabindex="-1"></a></span>
-<span id="cb302-10"><a href="data-structures.html#cb302-10" tabindex="-1"></a>player_stats</span></code></pre></div>
+<div class="sourceCode" id="cb310"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb310-1"><a href="data-structures.html#cb310-1" tabindex="-1"></a><span class="co"># Create data frame in one step</span></span>
+<span id="cb310-2"><a href="data-structures.html#cb310-2" tabindex="-1"></a>player_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb310-3"><a href="data-structures.html#cb310-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>, <span class="st">&quot;Brown&quot;</span>, <span class="st">&quot;Wilson&quot;</span>),</span>
+<span id="cb310-4"><a href="data-structures.html#cb310-4" tabindex="-1"></a>  <span class="at">position =</span> <span class="fu">c</span>(<span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>, <span class="st">&quot;C&quot;</span>, <span class="st">&quot;G&quot;</span>, <span class="st">&quot;F&quot;</span>),</span>
+<span id="cb310-5"><a href="data-structures.html#cb310-5" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">21</span>),</span>
+<span id="cb310-6"><a href="data-structures.html#cb310-6" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">4</span>, <span class="dv">9</span>),</span>
+<span id="cb310-7"><a href="data-structures.html#cb310-7" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">4</span>)</span>
+<span id="cb310-8"><a href="data-structures.html#cb310-8" tabindex="-1"></a>)</span>
+<span id="cb310-9"><a href="data-structures.html#cb310-9" tabindex="-1"></a></span>
+<span id="cb310-10"><a href="data-structures.html#cb310-10" tabindex="-1"></a>player_stats</span></code></pre></div>
 <pre><code>##   player position points rebounds assists
 ## 1  Smith        G     23        5       7
 ## 2  Jones        F     18        8       3
@@ -1691,30 +1692,30 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="viewing-data-frames" class="section level3 hasAnchor" number="3.3.3">
 <h3><span class="header-section-number">3.3.3</span> Viewing Data Frames<a href="data-structures.html#viewing-data-frames" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Several ways to view your data:</p>
-<div class="sourceCode" id="cb304"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb304-1"><a href="data-structures.html#cb304-1" tabindex="-1"></a><span class="co"># Print entire data frame</span></span>
-<span id="cb304-2"><a href="data-structures.html#cb304-2" tabindex="-1"></a>games</span>
-<span id="cb304-3"><a href="data-structures.html#cb304-3" tabindex="-1"></a></span>
-<span id="cb304-4"><a href="data-structures.html#cb304-4" tabindex="-1"></a><span class="co"># View in spreadsheet format (RStudio)</span></span>
-<span id="cb304-5"><a href="data-structures.html#cb304-5" tabindex="-1"></a><span class="fu">View</span>(games)</span>
-<span id="cb304-6"><a href="data-structures.html#cb304-6" tabindex="-1"></a></span>
-<span id="cb304-7"><a href="data-structures.html#cb304-7" tabindex="-1"></a><span class="co"># First few rows</span></span>
-<span id="cb304-8"><a href="data-structures.html#cb304-8" tabindex="-1"></a><span class="fu">head</span>(games)</span>
-<span id="cb304-9"><a href="data-structures.html#cb304-9" tabindex="-1"></a><span class="fu">head</span>(games, <span class="at">n =</span> <span class="dv">3</span>)  <span class="co"># First 3 rows</span></span>
-<span id="cb304-10"><a href="data-structures.html#cb304-10" tabindex="-1"></a></span>
-<span id="cb304-11"><a href="data-structures.html#cb304-11" tabindex="-1"></a><span class="co"># Last few rows</span></span>
-<span id="cb304-12"><a href="data-structures.html#cb304-12" tabindex="-1"></a><span class="fu">tail</span>(games)</span>
-<span id="cb304-13"><a href="data-structures.html#cb304-13" tabindex="-1"></a></span>
-<span id="cb304-14"><a href="data-structures.html#cb304-14" tabindex="-1"></a><span class="co"># Quick glimpse (from dplyr)</span></span>
-<span id="cb304-15"><a href="data-structures.html#cb304-15" tabindex="-1"></a><span class="fu">glimpse</span>(games)</span></code></pre></div>
-<div class="sourceCode" id="cb305"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb305-1"><a href="data-structures.html#cb305-1" tabindex="-1"></a><span class="co"># Display structure</span></span>
-<span id="cb305-2"><a href="data-structures.html#cb305-2" tabindex="-1"></a><span class="fu">str</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb312"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb312-1"><a href="data-structures.html#cb312-1" tabindex="-1"></a><span class="co"># Print entire data frame</span></span>
+<span id="cb312-2"><a href="data-structures.html#cb312-2" tabindex="-1"></a>games</span>
+<span id="cb312-3"><a href="data-structures.html#cb312-3" tabindex="-1"></a></span>
+<span id="cb312-4"><a href="data-structures.html#cb312-4" tabindex="-1"></a><span class="co"># View in spreadsheet format (RStudio)</span></span>
+<span id="cb312-5"><a href="data-structures.html#cb312-5" tabindex="-1"></a><span class="fu">View</span>(games)</span>
+<span id="cb312-6"><a href="data-structures.html#cb312-6" tabindex="-1"></a></span>
+<span id="cb312-7"><a href="data-structures.html#cb312-7" tabindex="-1"></a><span class="co"># First few rows</span></span>
+<span id="cb312-8"><a href="data-structures.html#cb312-8" tabindex="-1"></a><span class="fu">head</span>(games)</span>
+<span id="cb312-9"><a href="data-structures.html#cb312-9" tabindex="-1"></a><span class="fu">head</span>(games, <span class="at">n =</span> <span class="dv">3</span>)  <span class="co"># First 3 rows</span></span>
+<span id="cb312-10"><a href="data-structures.html#cb312-10" tabindex="-1"></a></span>
+<span id="cb312-11"><a href="data-structures.html#cb312-11" tabindex="-1"></a><span class="co"># Last few rows</span></span>
+<span id="cb312-12"><a href="data-structures.html#cb312-12" tabindex="-1"></a><span class="fu">tail</span>(games)</span>
+<span id="cb312-13"><a href="data-structures.html#cb312-13" tabindex="-1"></a></span>
+<span id="cb312-14"><a href="data-structures.html#cb312-14" tabindex="-1"></a><span class="co"># Quick glimpse (from dplyr)</span></span>
+<span id="cb312-15"><a href="data-structures.html#cb312-15" tabindex="-1"></a><span class="fu">glimpse</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb313"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb313-1"><a href="data-structures.html#cb313-1" tabindex="-1"></a><span class="co"># Display structure</span></span>
+<span id="cb313-2"><a href="data-structures.html#cb313-2" tabindex="-1"></a><span class="fu">str</span>(games)</span></code></pre></div>
 <pre><code>## &#39;data.frame&#39;:    5 obs. of  4 variables:
 ##  $ team    : chr  &quot;UNF&quot; &quot;FGCU&quot; &quot;Jacksonville&quot; &quot;Stetson&quot; ...
 ##  $ points  : num  78 82 71 88 76
 ##  $ rebounds: num  42 38 45 40 41
 ##  $ assists : num  18 22 15 25 19</code></pre>
-<div class="sourceCode" id="cb307"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb307-1"><a href="data-structures.html#cb307-1" tabindex="-1"></a><span class="co"># Summary statistics</span></span>
-<span id="cb307-2"><a href="data-structures.html#cb307-2" tabindex="-1"></a><span class="fu">summary</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb315"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb315-1"><a href="data-structures.html#cb315-1" tabindex="-1"></a><span class="co"># Summary statistics</span></span>
+<span id="cb315-2"><a href="data-structures.html#cb315-2" tabindex="-1"></a><span class="fu">summary</span>(games)</span></code></pre></div>
 <pre><code>##         team        points      rebounds       assists    
 ##  Length   : 5   Min.   :71   Min.   :38.0   Min.   :15.0  
 ##  N.unique : 5   1st Qu.:76   1st Qu.:40.0   1st Qu.:18.0  
@@ -1725,20 +1726,20 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </div>
 <div id="data-frame-properties" class="section level3 hasAnchor" number="3.3.4">
 <h3><span class="header-section-number">3.3.4</span> Data Frame Properties<a href="data-structures.html#data-frame-properties" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb309"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb309-1"><a href="data-structures.html#cb309-1" tabindex="-1"></a><span class="co"># Dimensions</span></span>
-<span id="cb309-2"><a href="data-structures.html#cb309-2" tabindex="-1"></a><span class="fu">nrow</span>(games)      <span class="co"># Number of rows</span></span></code></pre></div>
+<div class="sourceCode" id="cb317"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb317-1"><a href="data-structures.html#cb317-1" tabindex="-1"></a><span class="co"># Dimensions</span></span>
+<span id="cb317-2"><a href="data-structures.html#cb317-2" tabindex="-1"></a><span class="fu">nrow</span>(games)      <span class="co"># Number of rows</span></span></code></pre></div>
 <pre><code>## [1] 5</code></pre>
-<div class="sourceCode" id="cb311"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb311-1"><a href="data-structures.html#cb311-1" tabindex="-1"></a><span class="fu">ncol</span>(games)      <span class="co"># Number of columns</span></span></code></pre></div>
+<div class="sourceCode" id="cb319"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb319-1"><a href="data-structures.html#cb319-1" tabindex="-1"></a><span class="fu">ncol</span>(games)      <span class="co"># Number of columns</span></span></code></pre></div>
 <pre><code>## [1] 4</code></pre>
-<div class="sourceCode" id="cb313"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb313-1"><a href="data-structures.html#cb313-1" tabindex="-1"></a><span class="fu">dim</span>(games)       <span class="co"># Both at once</span></span></code></pre></div>
+<div class="sourceCode" id="cb321"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb321-1"><a href="data-structures.html#cb321-1" tabindex="-1"></a><span class="fu">dim</span>(games)       <span class="co"># Both at once</span></span></code></pre></div>
 <pre><code>## [1] 5 4</code></pre>
-<div class="sourceCode" id="cb315"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb315-1"><a href="data-structures.html#cb315-1" tabindex="-1"></a><span class="co"># Column names</span></span>
-<span id="cb315-2"><a href="data-structures.html#cb315-2" tabindex="-1"></a><span class="fu">names</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb323"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb323-1"><a href="data-structures.html#cb323-1" tabindex="-1"></a><span class="co"># Column names</span></span>
+<span id="cb323-2"><a href="data-structures.html#cb323-2" tabindex="-1"></a><span class="fu">names</span>(games)</span></code></pre></div>
 <pre><code>## [1] &quot;team&quot;     &quot;points&quot;   &quot;rebounds&quot; &quot;assists&quot;</code></pre>
-<div class="sourceCode" id="cb317"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb317-1"><a href="data-structures.html#cb317-1" tabindex="-1"></a><span class="fu">colnames</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb325"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb325-1"><a href="data-structures.html#cb325-1" tabindex="-1"></a><span class="fu">colnames</span>(games)</span></code></pre></div>
 <pre><code>## [1] &quot;team&quot;     &quot;points&quot;   &quot;rebounds&quot; &quot;assists&quot;</code></pre>
-<div class="sourceCode" id="cb319"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb319-1"><a href="data-structures.html#cb319-1" tabindex="-1"></a><span class="co"># Row names</span></span>
-<span id="cb319-2"><a href="data-structures.html#cb319-2" tabindex="-1"></a><span class="fu">rownames</span>(games)</span></code></pre></div>
+<div class="sourceCode" id="cb327"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb327-1"><a href="data-structures.html#cb327-1" tabindex="-1"></a><span class="co"># Row names</span></span>
+<span id="cb327-2"><a href="data-structures.html#cb327-2" tabindex="-1"></a><span class="fu">rownames</span>(games)</span></code></pre></div>
 <pre><code>## [1] &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot;4&quot; &quot;5&quot;</code></pre>
 </div>
 <div id="your-turn-3.1" class="section level3 exercise hasAnchor" number="3.3.5">
@@ -1768,47 +1769,47 @@ Jacksonville,71,45,15</code></pre>
 <h3><span class="header-section-number">3.4.2</span> Reading CSV Files<a href="data-structures.html#reading-csv-files" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><a href="data/Chapter%202%20data.csv">Download the college athletics file</a> and save it as <code>data/Chapter 2 data.csv</code> inside your project. The original filename comes from the course materials. We use it here in Chapter 3 and again in Chapter 4.</p>
 <p><strong>Base R method:</strong></p>
-<div class="sourceCode" id="cb322"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb322-1"><a href="data-structures.html#cb322-1" tabindex="-1"></a><span class="co"># Read CSV file</span></span>
-<span id="cb322-2"><a href="data-structures.html#cb322-2" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>)</span>
-<span id="cb322-3"><a href="data-structures.html#cb322-3" tabindex="-1"></a></span>
-<span id="cb322-4"><a href="data-structures.html#cb322-4" tabindex="-1"></a><span class="co"># With options</span></span>
-<span id="cb322-5"><a href="data-structures.html#cb322-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>,</span>
-<span id="cb322-6"><a href="data-structures.html#cb322-6" tabindex="-1"></a>                <span class="at">header =</span> <span class="cn">TRUE</span>,        <span class="co"># First row is column names</span></span>
-<span id="cb322-7"><a href="data-structures.html#cb322-7" tabindex="-1"></a>                <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)  <span class="co"># Don&#39;t convert text to factors</span></span></code></pre></div>
+<div class="sourceCode" id="cb330"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb330-1"><a href="data-structures.html#cb330-1" tabindex="-1"></a><span class="co"># Read CSV file</span></span>
+<span id="cb330-2"><a href="data-structures.html#cb330-2" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>)</span>
+<span id="cb330-3"><a href="data-structures.html#cb330-3" tabindex="-1"></a></span>
+<span id="cb330-4"><a href="data-structures.html#cb330-4" tabindex="-1"></a><span class="co"># With options</span></span>
+<span id="cb330-5"><a href="data-structures.html#cb330-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>,</span>
+<span id="cb330-6"><a href="data-structures.html#cb330-6" tabindex="-1"></a>                <span class="at">header =</span> <span class="cn">TRUE</span>,        <span class="co"># First row is column names</span></span>
+<span id="cb330-7"><a href="data-structures.html#cb330-7" tabindex="-1"></a>                <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)  <span class="co"># Don&#39;t convert text to factors</span></span></code></pre></div>
 <p><strong>tidyverse method (recommended):</strong></p>
-<div class="sourceCode" id="cb323"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb323-1"><a href="data-structures.html#cb323-1" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
-<span id="cb323-2"><a href="data-structures.html#cb323-2" tabindex="-1"></a></span>
-<span id="cb323-3"><a href="data-structures.html#cb323-3" tabindex="-1"></a><span class="co"># Read CSV</span></span>
-<span id="cb323-4"><a href="data-structures.html#cb323-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>)</span>
-<span id="cb323-5"><a href="data-structures.html#cb323-5" tabindex="-1"></a></span>
-<span id="cb323-6"><a href="data-structures.html#cb323-6" tabindex="-1"></a><span class="co"># read_csv is smarter:</span></span>
-<span id="cb323-7"><a href="data-structures.html#cb323-7" tabindex="-1"></a><span class="co"># - Faster</span></span>
-<span id="cb323-8"><a href="data-structures.html#cb323-8" tabindex="-1"></a><span class="co"># - Better type detection</span></span>
-<span id="cb323-9"><a href="data-structures.html#cb323-9" tabindex="-1"></a><span class="co"># - Doesn&#39;t convert strings to factors</span></span>
-<span id="cb323-10"><a href="data-structures.html#cb323-10" tabindex="-1"></a><span class="co"># - Shows progress for large files</span></span></code></pre></div>
+<div class="sourceCode" id="cb331"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb331-1"><a href="data-structures.html#cb331-1" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb331-2"><a href="data-structures.html#cb331-2" tabindex="-1"></a></span>
+<span id="cb331-3"><a href="data-structures.html#cb331-3" tabindex="-1"></a><span class="co"># Read CSV</span></span>
+<span id="cb331-4"><a href="data-structures.html#cb331-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>)</span>
+<span id="cb331-5"><a href="data-structures.html#cb331-5" tabindex="-1"></a></span>
+<span id="cb331-6"><a href="data-structures.html#cb331-6" tabindex="-1"></a><span class="co"># read_csv is smarter:</span></span>
+<span id="cb331-7"><a href="data-structures.html#cb331-7" tabindex="-1"></a><span class="co"># - Faster</span></span>
+<span id="cb331-8"><a href="data-structures.html#cb331-8" tabindex="-1"></a><span class="co"># - Better type detection</span></span>
+<span id="cb331-9"><a href="data-structures.html#cb331-9" tabindex="-1"></a><span class="co"># - Doesn&#39;t convert strings to factors</span></span>
+<span id="cb331-10"><a href="data-structures.html#cb331-10" tabindex="-1"></a><span class="co"># - Shows progress for large files</span></span></code></pre></div>
 </div>
 <div id="setting-working-directory" class="section level3 hasAnchor" number="3.4.3">
 <h3><span class="header-section-number">3.4.3</span> Setting Working Directory<a href="data-structures.html#setting-working-directory" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>R looks for files in your <strong>working directory</strong>. Check and set it:</p>
-<div class="sourceCode" id="cb324"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb324-1"><a href="data-structures.html#cb324-1" tabindex="-1"></a><span class="co"># Check current directory</span></span>
-<span id="cb324-2"><a href="data-structures.html#cb324-2" tabindex="-1"></a><span class="fu">getwd</span>()</span>
-<span id="cb324-3"><a href="data-structures.html#cb324-3" tabindex="-1"></a></span>
-<span id="cb324-4"><a href="data-structures.html#cb324-4" tabindex="-1"></a><span class="co"># Set working directory</span></span>
-<span id="cb324-5"><a href="data-structures.html#cb324-5" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">&quot;/path/to/your/folder&quot;</span>)</span>
-<span id="cb324-6"><a href="data-structures.html#cb324-6" tabindex="-1"></a></span>
-<span id="cb324-7"><a href="data-structures.html#cb324-7" tabindex="-1"></a><span class="co"># Or in RStudio: Session → Set Working Directory → Choose Directory</span></span></code></pre></div>
+<div class="sourceCode" id="cb332"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb332-1"><a href="data-structures.html#cb332-1" tabindex="-1"></a><span class="co"># Check current directory</span></span>
+<span id="cb332-2"><a href="data-structures.html#cb332-2" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb332-3"><a href="data-structures.html#cb332-3" tabindex="-1"></a></span>
+<span id="cb332-4"><a href="data-structures.html#cb332-4" tabindex="-1"></a><span class="co"># Set working directory</span></span>
+<span id="cb332-5"><a href="data-structures.html#cb332-5" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">&quot;/path/to/your/folder&quot;</span>)</span>
+<span id="cb332-6"><a href="data-structures.html#cb332-6" tabindex="-1"></a></span>
+<span id="cb332-7"><a href="data-structures.html#cb332-7" tabindex="-1"></a><span class="co"># Or in RStudio: Session → Set Working Directory → Choose Directory</span></span></code></pre></div>
 <p><strong>Better approach:</strong> Use RStudio Projects! (File → New Project)</p>
 </div>
 <div id="example-importing-real-data" class="section level3 hasAnchor" number="3.4.4">
 <h3><span class="header-section-number">3.4.4</span> Example: Importing Real Data<a href="data-structures.html#example-importing-real-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Let’s import the Chapter 2 dataset from the course:</p>
-<div class="sourceCode" id="cb325"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb325-1"><a href="data-structures.html#cb325-1" tabindex="-1"></a><span class="co"># Open the project containing the data folder</span></span>
-<span id="cb325-2"><a href="data-structures.html#cb325-2" tabindex="-1"></a>colleges <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>)</span>
-<span id="cb325-3"><a href="data-structures.html#cb325-3" tabindex="-1"></a></span>
-<span id="cb325-4"><a href="data-structures.html#cb325-4" tabindex="-1"></a><span class="co"># Inspect the full dimensions and preview a few columns</span></span>
-<span id="cb325-5"><a href="data-structures.html#cb325-5" tabindex="-1"></a><span class="fu">dim</span>(colleges)</span></code></pre></div>
+<div class="sourceCode" id="cb333"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb333-1"><a href="data-structures.html#cb333-1" tabindex="-1"></a><span class="co"># Open the project containing the data folder</span></span>
+<span id="cb333-2"><a href="data-structures.html#cb333-2" tabindex="-1"></a>colleges <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/Chapter 2 data.csv&quot;</span>)</span>
+<span id="cb333-3"><a href="data-structures.html#cb333-3" tabindex="-1"></a></span>
+<span id="cb333-4"><a href="data-structures.html#cb333-4" tabindex="-1"></a><span class="co"># Inspect the full dimensions and preview a few columns</span></span>
+<span id="cb333-5"><a href="data-structures.html#cb333-5" tabindex="-1"></a><span class="fu">dim</span>(colleges)</span></code></pre></div>
 <pre><code>## [1] 348  47</code></pre>
-<div class="sourceCode" id="cb327"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb327-1"><a href="data-structures.html#cb327-1" tabindex="-1"></a><span class="fu">head</span>(colleges[<span class="fu">c</span>(<span class="st">&quot;school&quot;</span>, <span class="st">&quot;div&quot;</span>, <span class="st">&quot;expmf&quot;</span>, <span class="st">&quot;ntotf&quot;</span>)])</span></code></pre></div>
+<div class="sourceCode" id="cb335"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb335-1"><a href="data-structures.html#cb335-1" tabindex="-1"></a><span class="fu">head</span>(colleges[<span class="fu">c</span>(<span class="st">&quot;school&quot;</span>, <span class="st">&quot;div&quot;</span>, <span class="st">&quot;expmf&quot;</span>, <span class="st">&quot;ntotf&quot;</span>)])</span></code></pre></div>
 <pre><code>## # A tibble: 6 × 4
 ##   school            div     expmf ntotf
 ##   &lt;chr&gt;             &lt;chr&gt;   &lt;dbl&gt; &lt;dbl&gt;
@@ -1818,7 +1819,7 @@ Jacksonville,71,45,15</code></pre>
 ## 4 Alabama A&amp;M       FCS      18.8    0 
 ## 5 Alabama State     FCS      19.8  180 
 ## 6 Albany            FCS      44.2  387</code></pre>
-<div class="sourceCode" id="cb329"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb329-1"><a href="data-structures.html#cb329-1" tabindex="-1"></a><span class="fu">glimpse</span>(colleges[<span class="fu">c</span>(<span class="st">&quot;school&quot;</span>, <span class="st">&quot;div&quot;</span>, <span class="st">&quot;expmf&quot;</span>, <span class="st">&quot;ntotf&quot;</span>)])</span></code></pre></div>
+<div class="sourceCode" id="cb337"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb337-1"><a href="data-structures.html#cb337-1" tabindex="-1"></a><span class="fu">glimpse</span>(colleges[<span class="fu">c</span>(<span class="st">&quot;school&quot;</span>, <span class="st">&quot;div&quot;</span>, <span class="st">&quot;expmf&quot;</span>, <span class="st">&quot;ntotf&quot;</span>)])</span></code></pre></div>
 <pre><code>## Rows: 348
 ## Columns: 4
 ## $ school &lt;chr&gt; &quot;Abilene Christian&quot;, &quot;Akron&quot;, &quot;Alabama&quot;, &quot;Alabama A&amp;M&quot;, &quot;Alabam…
@@ -1829,8 +1830,8 @@ Jacksonville,71,45,15</code></pre>
 <div id="handling-import-issues" class="section level3 hasAnchor" number="3.4.5">
 <h3><span class="header-section-number">3.4.5</span> Handling Import Issues<a href="data-structures.html#handling-import-issues" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Problem: File not found</strong></p>
-<div class="sourceCode" id="cb331"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb331-1"><a href="data-structures.html#cb331-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;mydata.csv&quot;</span>)</span>
-<span id="cb331-2"><a href="data-structures.html#cb331-2" tabindex="-1"></a><span class="co"># Error: &#39;mydata.csv&#39; does not exist</span></span></code></pre></div>
+<div class="sourceCode" id="cb339"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb339-1"><a href="data-structures.html#cb339-1" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;mydata.csv&quot;</span>)</span>
+<span id="cb339-2"><a href="data-structures.html#cb339-2" tabindex="-1"></a><span class="co"># Error: &#39;mydata.csv&#39; does not exist</span></span></code></pre></div>
 <p><strong>Solutions:</strong></p>
 <ul>
 <li>Check file name spelling</li>
@@ -1839,12 +1840,12 @@ Jacksonville,71,45,15</code></pre>
 <li>Use <code>file.choose()</code> to browse: <code>data &lt;- read_csv(file.choose())</code></li>
 </ul>
 <p><strong>Problem: Column names have spaces</strong></p>
-<div class="sourceCode" id="cb332"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb332-1"><a href="data-structures.html#cb332-1" tabindex="-1"></a><span class="co"># Column name: &quot;Player Name&quot;</span></span>
-<span id="cb332-2"><a href="data-structures.html#cb332-2" tabindex="-1"></a><span class="co"># Access with backticks</span></span>
-<span id="cb332-3"><a href="data-structures.html#cb332-3" tabindex="-1"></a>data<span class="sc">$</span><span class="st">`</span><span class="at">Player Name</span><span class="st">`</span></span>
-<span id="cb332-4"><a href="data-structures.html#cb332-4" tabindex="-1"></a></span>
-<span id="cb332-5"><a href="data-structures.html#cb332-5" tabindex="-1"></a><span class="co"># Or use make.names() to clean</span></span>
-<span id="cb332-6"><a href="data-structures.html#cb332-6" tabindex="-1"></a><span class="fu">names</span>(data) <span class="ot">&lt;-</span> <span class="fu">make.names</span>(<span class="fu">names</span>(data))</span></code></pre></div>
+<div class="sourceCode" id="cb340"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb340-1"><a href="data-structures.html#cb340-1" tabindex="-1"></a><span class="co"># Column name: &quot;Player Name&quot;</span></span>
+<span id="cb340-2"><a href="data-structures.html#cb340-2" tabindex="-1"></a><span class="co"># Access with backticks</span></span>
+<span id="cb340-3"><a href="data-structures.html#cb340-3" tabindex="-1"></a>data<span class="sc">$</span><span class="st">`</span><span class="at">Player Name</span><span class="st">`</span></span>
+<span id="cb340-4"><a href="data-structures.html#cb340-4" tabindex="-1"></a></span>
+<span id="cb340-5"><a href="data-structures.html#cb340-5" tabindex="-1"></a><span class="co"># Or use make.names() to clean</span></span>
+<span id="cb340-6"><a href="data-structures.html#cb340-6" tabindex="-1"></a><span class="fu">names</span>(data) <span class="ot">&lt;-</span> <span class="fu">make.names</span>(<span class="fu">names</span>(data))</span></code></pre></div>
 </div>
 <div id="your-turn-3.2" class="section level3 exercise hasAnchor" number="3.4.6">
 <h3><span class="header-section-number">3.4.6</span> Your Turn 3.2<a href="data-structures.html#your-turn-3.2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -1863,78 +1864,78 @@ Jacksonville,71,45,15</code></pre>
 <div id="accessing-columns" class="section level3 hasAnchor" number="3.5.1">
 <h3><span class="header-section-number">3.5.1</span> Accessing Columns<a href="data-structures.html#accessing-columns" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Multiple ways to get columns:</p>
-<div class="sourceCode" id="cb333"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb333-1"><a href="data-structures.html#cb333-1" tabindex="-1"></a><span class="co"># Create example data</span></span>
-<span id="cb333-2"><a href="data-structures.html#cb333-2" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb333-3"><a href="data-structures.html#cb333-3" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>),</span>
-<span id="cb333-4"><a href="data-structures.html#cb333-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>),</span>
-<span id="cb333-5"><a href="data-structures.html#cb333-5" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">42</span>, <span class="dv">38</span>, <span class="dv">45</span>)</span>
-<span id="cb333-6"><a href="data-structures.html#cb333-6" tabindex="-1"></a>)</span>
-<span id="cb333-7"><a href="data-structures.html#cb333-7" tabindex="-1"></a></span>
-<span id="cb333-8"><a href="data-structures.html#cb333-8" tabindex="-1"></a><span class="co"># Method 1: $ operator (most common)</span></span>
-<span id="cb333-9"><a href="data-structures.html#cb333-9" tabindex="-1"></a>games<span class="sc">$</span>points</span></code></pre></div>
+<div class="sourceCode" id="cb341"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb341-1"><a href="data-structures.html#cb341-1" tabindex="-1"></a><span class="co"># Create example data</span></span>
+<span id="cb341-2"><a href="data-structures.html#cb341-2" tabindex="-1"></a>games <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb341-3"><a href="data-structures.html#cb341-3" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>),</span>
+<span id="cb341-4"><a href="data-structures.html#cb341-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>),</span>
+<span id="cb341-5"><a href="data-structures.html#cb341-5" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">42</span>, <span class="dv">38</span>, <span class="dv">45</span>)</span>
+<span id="cb341-6"><a href="data-structures.html#cb341-6" tabindex="-1"></a>)</span>
+<span id="cb341-7"><a href="data-structures.html#cb341-7" tabindex="-1"></a></span>
+<span id="cb341-8"><a href="data-structures.html#cb341-8" tabindex="-1"></a><span class="co"># Method 1: $ operator (most common)</span></span>
+<span id="cb341-9"><a href="data-structures.html#cb341-9" tabindex="-1"></a>games<span class="sc">$</span>points</span></code></pre></div>
 <pre><code>## [1] 78 82 71</code></pre>
-<div class="sourceCode" id="cb335"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb335-1"><a href="data-structures.html#cb335-1" tabindex="-1"></a><span class="co"># Method 2: [[ ]] with name</span></span>
-<span id="cb335-2"><a href="data-structures.html#cb335-2" tabindex="-1"></a>games[[<span class="st">&quot;points&quot;</span>]]</span></code></pre></div>
+<div class="sourceCode" id="cb343"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb343-1"><a href="data-structures.html#cb343-1" tabindex="-1"></a><span class="co"># Method 2: [[ ]] with name</span></span>
+<span id="cb343-2"><a href="data-structures.html#cb343-2" tabindex="-1"></a>games[[<span class="st">&quot;points&quot;</span>]]</span></code></pre></div>
 <pre><code>## [1] 78 82 71</code></pre>
-<div class="sourceCode" id="cb337"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb337-1"><a href="data-structures.html#cb337-1" tabindex="-1"></a><span class="co"># Method 3: [[ ]] with position</span></span>
-<span id="cb337-2"><a href="data-structures.html#cb337-2" tabindex="-1"></a>games[[<span class="dv">2</span>]]  <span class="co"># Second column</span></span></code></pre></div>
+<div class="sourceCode" id="cb345"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb345-1"><a href="data-structures.html#cb345-1" tabindex="-1"></a><span class="co"># Method 3: [[ ]] with position</span></span>
+<span id="cb345-2"><a href="data-structures.html#cb345-2" tabindex="-1"></a>games[[<span class="dv">2</span>]]  <span class="co"># Second column</span></span></code></pre></div>
 <pre><code>## [1] 78 82 71</code></pre>
-<div class="sourceCode" id="cb339"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb339-1"><a href="data-structures.html#cb339-1" tabindex="-1"></a><span class="co"># Method 4: [ ] returns data frame</span></span>
-<span id="cb339-2"><a href="data-structures.html#cb339-2" tabindex="-1"></a>games[<span class="st">&quot;points&quot;</span>]  <span class="co"># Returns 1-column data frame</span></span></code></pre></div>
+<div class="sourceCode" id="cb347"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb347-1"><a href="data-structures.html#cb347-1" tabindex="-1"></a><span class="co"># Method 4: [ ] returns data frame</span></span>
+<span id="cb347-2"><a href="data-structures.html#cb347-2" tabindex="-1"></a>games[<span class="st">&quot;points&quot;</span>]  <span class="co"># Returns 1-column data frame</span></span></code></pre></div>
 <pre><code>##   points
 ## 1     78
 ## 2     82
 ## 3     71</code></pre>
-<div class="sourceCode" id="cb341"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb341-1"><a href="data-structures.html#cb341-1" tabindex="-1"></a>games[, <span class="st">&quot;points&quot;</span>]  <span class="co"># Returns vector</span></span></code></pre></div>
+<div class="sourceCode" id="cb349"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb349-1"><a href="data-structures.html#cb349-1" tabindex="-1"></a>games[, <span class="st">&quot;points&quot;</span>]  <span class="co"># Returns vector</span></span></code></pre></div>
 <pre><code>## [1] 78 82 71</code></pre>
 <p><strong>Best practice:</strong> Use <code>$</code> for single columns in interactive work, <code>[[ ]]</code> in functions.</p>
 </div>
 <div id="accessing-rows" class="section level3 hasAnchor" number="3.5.2">
 <h3><span class="header-section-number">3.5.2</span> Accessing Rows<a href="data-structures.html#accessing-rows" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb343"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb343-1"><a href="data-structures.html#cb343-1" tabindex="-1"></a><span class="co"># Single row</span></span>
-<span id="cb343-2"><a href="data-structures.html#cb343-2" tabindex="-1"></a>games[<span class="dv">1</span>, ]  <span class="co"># First row (comma says &quot;all columns&quot;)</span></span></code></pre></div>
+<div class="sourceCode" id="cb351"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb351-1"><a href="data-structures.html#cb351-1" tabindex="-1"></a><span class="co"># Single row</span></span>
+<span id="cb351-2"><a href="data-structures.html#cb351-2" tabindex="-1"></a>games[<span class="dv">1</span>, ]  <span class="co"># First row (comma says &quot;all columns&quot;)</span></span></code></pre></div>
 <pre><code>##   team points rebounds
 ## 1  UNF     78       42</code></pre>
-<div class="sourceCode" id="cb345"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb345-1"><a href="data-structures.html#cb345-1" tabindex="-1"></a><span class="co"># Multiple rows</span></span>
-<span id="cb345-2"><a href="data-structures.html#cb345-2" tabindex="-1"></a>games[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, ]  <span class="co"># First two rows</span></span></code></pre></div>
+<div class="sourceCode" id="cb353"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb353-1"><a href="data-structures.html#cb353-1" tabindex="-1"></a><span class="co"># Multiple rows</span></span>
+<span id="cb353-2"><a href="data-structures.html#cb353-2" tabindex="-1"></a>games[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, ]  <span class="co"># First two rows</span></span></code></pre></div>
 <pre><code>##   team points rebounds
 ## 1  UNF     78       42
 ## 2 FGCU     82       38</code></pre>
-<div class="sourceCode" id="cb347"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb347-1"><a href="data-structures.html#cb347-1" tabindex="-1"></a><span class="co"># Specific rows</span></span>
-<span id="cb347-2"><a href="data-structures.html#cb347-2" tabindex="-1"></a>games[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), ]  <span class="co"># First and third rows</span></span></code></pre></div>
+<div class="sourceCode" id="cb355"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb355-1"><a href="data-structures.html#cb355-1" tabindex="-1"></a><span class="co"># Specific rows</span></span>
+<span id="cb355-2"><a href="data-structures.html#cb355-2" tabindex="-1"></a>games[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), ]  <span class="co"># First and third rows</span></span></code></pre></div>
 <pre><code>##           team points rebounds
 ## 1          UNF     78       42
 ## 3 Jacksonville     71       45</code></pre>
 </div>
 <div id="accessing-cells" class="section level3 hasAnchor" number="3.5.3">
 <h3><span class="header-section-number">3.5.3</span> Accessing Cells<a href="data-structures.html#accessing-cells" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb349"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb349-1"><a href="data-structures.html#cb349-1" tabindex="-1"></a><span class="co"># Single cell [row, column]</span></span>
-<span id="cb349-2"><a href="data-structures.html#cb349-2" tabindex="-1"></a>games[<span class="dv">1</span>, <span class="dv">2</span>]  <span class="co"># Row 1, column 2</span></span></code></pre></div>
+<div class="sourceCode" id="cb357"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb357-1"><a href="data-structures.html#cb357-1" tabindex="-1"></a><span class="co"># Single cell [row, column]</span></span>
+<span id="cb357-2"><a href="data-structures.html#cb357-2" tabindex="-1"></a>games[<span class="dv">1</span>, <span class="dv">2</span>]  <span class="co"># Row 1, column 2</span></span></code></pre></div>
 <pre><code>## [1] 78</code></pre>
-<div class="sourceCode" id="cb351"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb351-1"><a href="data-structures.html#cb351-1" tabindex="-1"></a><span class="co"># Multiple cells</span></span>
-<span id="cb351-2"><a href="data-structures.html#cb351-2" tabindex="-1"></a>games[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]  <span class="co"># Rows 1-2, columns 2-3</span></span></code></pre></div>
+<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="data-structures.html#cb359-1" tabindex="-1"></a><span class="co"># Multiple cells</span></span>
+<span id="cb359-2"><a href="data-structures.html#cb359-2" tabindex="-1"></a>games[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]  <span class="co"># Rows 1-2, columns 2-3</span></span></code></pre></div>
 <pre><code>##   points rebounds
 ## 1     78       42
 ## 2     82       38</code></pre>
-<div class="sourceCode" id="cb353"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb353-1"><a href="data-structures.html#cb353-1" tabindex="-1"></a><span class="co"># By name</span></span>
-<span id="cb353-2"><a href="data-structures.html#cb353-2" tabindex="-1"></a>games[<span class="dv">1</span>, <span class="st">&quot;points&quot;</span>]  <span class="co"># Row 1, points column</span></span></code></pre></div>
+<div class="sourceCode" id="cb361"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb361-1"><a href="data-structures.html#cb361-1" tabindex="-1"></a><span class="co"># By name</span></span>
+<span id="cb361-2"><a href="data-structures.html#cb361-2" tabindex="-1"></a>games[<span class="dv">1</span>, <span class="st">&quot;points&quot;</span>]  <span class="co"># Row 1, points column</span></span></code></pre></div>
 <pre><code>## [1] 78</code></pre>
 </div>
 <div id="accessing-subsets" class="section level3 hasAnchor" number="3.5.4">
 <h3><span class="header-section-number">3.5.4</span> Accessing Subsets<a href="data-structures.html#accessing-subsets" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb355"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb355-1"><a href="data-structures.html#cb355-1" tabindex="-1"></a><span class="co"># Specific rows and columns</span></span>
-<span id="cb355-2"><a href="data-structures.html#cb355-2" tabindex="-1"></a>games[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">c</span>(<span class="st">&quot;team&quot;</span>, <span class="st">&quot;points&quot;</span>)]</span></code></pre></div>
+<div class="sourceCode" id="cb363"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb363-1"><a href="data-structures.html#cb363-1" tabindex="-1"></a><span class="co"># Specific rows and columns</span></span>
+<span id="cb363-2"><a href="data-structures.html#cb363-2" tabindex="-1"></a>games[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="fu">c</span>(<span class="st">&quot;team&quot;</span>, <span class="st">&quot;points&quot;</span>)]</span></code></pre></div>
 <pre><code>##   team points
 ## 1  UNF     78
 ## 2 FGCU     82</code></pre>
-<div class="sourceCode" id="cb357"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb357-1"><a href="data-structures.html#cb357-1" tabindex="-1"></a><span class="co"># All rows, some columns</span></span>
-<span id="cb357-2"><a href="data-structures.html#cb357-2" tabindex="-1"></a>games[, <span class="fu">c</span>(<span class="st">&quot;team&quot;</span>, <span class="st">&quot;rebounds&quot;</span>)]</span></code></pre></div>
+<div class="sourceCode" id="cb365"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb365-1"><a href="data-structures.html#cb365-1" tabindex="-1"></a><span class="co"># All rows, some columns</span></span>
+<span id="cb365-2"><a href="data-structures.html#cb365-2" tabindex="-1"></a>games[, <span class="fu">c</span>(<span class="st">&quot;team&quot;</span>, <span class="st">&quot;rebounds&quot;</span>)]</span></code></pre></div>
 <pre><code>##           team rebounds
 ## 1          UNF       42
 ## 2         FGCU       38
 ## 3 Jacksonville       45</code></pre>
-<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="data-structures.html#cb359-1" tabindex="-1"></a><span class="co"># Some rows, all columns</span></span>
-<span id="cb359-2"><a href="data-structures.html#cb359-2" tabindex="-1"></a>games[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>), ]</span></code></pre></div>
+<div class="sourceCode" id="cb367"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb367-1"><a href="data-structures.html#cb367-1" tabindex="-1"></a><span class="co"># Some rows, all columns</span></span>
+<span id="cb367-2"><a href="data-structures.html#cb367-2" tabindex="-1"></a>games[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>), ]</span></code></pre></div>
 <pre><code>##           team points rebounds
 ## 1          UNF     78       42
 ## 3 Jacksonville     71       45</code></pre>
@@ -1956,50 +1957,50 @@ Jacksonville,71,45,15</code></pre>
 <div id="filtering-rows-by-condition" class="section level3 hasAnchor" number="3.6.1">
 <h3><span class="header-section-number">3.6.1</span> Filtering Rows by Condition<a href="data-structures.html#filtering-rows-by-condition" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Use logical conditions to filter rows:</p>
-<div class="sourceCode" id="cb361"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb361-1"><a href="data-structures.html#cb361-1" tabindex="-1"></a><span class="co"># Create larger dataset</span></span>
-<span id="cb361-2"><a href="data-structures.html#cb361-2" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb361-3"><a href="data-structures.html#cb361-3" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>, <span class="st">&quot;Liberty&quot;</span>, <span class="st">&quot;Kennesaw&quot;</span>),</span>
-<span id="cb361-4"><a href="data-structures.html#cb361-4" tabindex="-1"></a>  <span class="at">wins =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">16</span>, <span class="dv">14</span>),</span>
-<span id="cb361-5"><a href="data-structures.html#cb361-5" tabindex="-1"></a>  <span class="at">losses =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">11</span>),</span>
-<span id="cb361-6"><a href="data-structures.html#cb361-6" tabindex="-1"></a>  <span class="at">points_per_game =</span> <span class="fu">c</span>(<span class="fl">78.5</span>, <span class="fl">82.3</span>, <span class="fl">71.2</span>, <span class="fl">85.1</span>, <span class="fl">76.8</span>, <span class="fl">74.3</span>)</span>
-<span id="cb361-7"><a href="data-structures.html#cb361-7" tabindex="-1"></a>)</span>
-<span id="cb361-8"><a href="data-structures.html#cb361-8" tabindex="-1"></a></span>
-<span id="cb361-9"><a href="data-structures.html#cb361-9" tabindex="-1"></a><span class="co"># Teams with 15+ wins</span></span>
-<span id="cb361-10"><a href="data-structures.html#cb361-10" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">15</span>, ]</span></code></pre></div>
+<div class="sourceCode" id="cb369"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb369-1"><a href="data-structures.html#cb369-1" tabindex="-1"></a><span class="co"># Create larger dataset</span></span>
+<span id="cb369-2"><a href="data-structures.html#cb369-2" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb369-3"><a href="data-structures.html#cb369-3" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>, <span class="st">&quot;Liberty&quot;</span>, <span class="st">&quot;Kennesaw&quot;</span>),</span>
+<span id="cb369-4"><a href="data-structures.html#cb369-4" tabindex="-1"></a>  <span class="at">wins =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">18</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">16</span>, <span class="dv">14</span>),</span>
+<span id="cb369-5"><a href="data-structures.html#cb369-5" tabindex="-1"></a>  <span class="at">losses =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">9</span>, <span class="dv">11</span>),</span>
+<span id="cb369-6"><a href="data-structures.html#cb369-6" tabindex="-1"></a>  <span class="at">points_per_game =</span> <span class="fu">c</span>(<span class="fl">78.5</span>, <span class="fl">82.3</span>, <span class="fl">71.2</span>, <span class="fl">85.1</span>, <span class="fl">76.8</span>, <span class="fl">74.3</span>)</span>
+<span id="cb369-7"><a href="data-structures.html#cb369-7" tabindex="-1"></a>)</span>
+<span id="cb369-8"><a href="data-structures.html#cb369-8" tabindex="-1"></a></span>
+<span id="cb369-9"><a href="data-structures.html#cb369-9" tabindex="-1"></a><span class="co"># Teams with 15+ wins</span></span>
+<span id="cb369-10"><a href="data-structures.html#cb369-10" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">15</span>, ]</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1
 ## 5 Liberty   16      9            76.8</code></pre>
-<div class="sourceCode" id="cb363"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb363-1"><a href="data-structures.html#cb363-1" tabindex="-1"></a><span class="co"># Teams with winning percentage &gt; .700</span></span>
-<span id="cb363-2"><a href="data-structures.html#cb363-2" tabindex="-1"></a>winning_teams <span class="ot">&lt;-</span> team_stats[team_stats<span class="sc">$</span>wins <span class="sc">/</span> (team_stats<span class="sc">$</span>wins <span class="sc">+</span> team_stats<span class="sc">$</span>losses) <span class="sc">&gt;</span> <span class="fl">0.7</span>, ]</span>
-<span id="cb363-3"><a href="data-structures.html#cb363-3" tabindex="-1"></a>winning_teams</span></code></pre></div>
+<div class="sourceCode" id="cb371"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb371-1"><a href="data-structures.html#cb371-1" tabindex="-1"></a><span class="co"># Teams with winning percentage &gt; .700</span></span>
+<span id="cb371-2"><a href="data-structures.html#cb371-2" tabindex="-1"></a>winning_teams <span class="ot">&lt;-</span> team_stats[team_stats<span class="sc">$</span>wins <span class="sc">/</span> (team_stats<span class="sc">$</span>wins <span class="sc">+</span> team_stats<span class="sc">$</span>losses) <span class="sc">&gt;</span> <span class="fl">0.7</span>, ]</span>
+<span id="cb371-3"><a href="data-structures.html#cb371-3" tabindex="-1"></a>winning_teams</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1</code></pre>
-<div class="sourceCode" id="cb365"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb365-1"><a href="data-structures.html#cb365-1" tabindex="-1"></a><span class="co"># Teams scoring over 80 ppg</span></span>
-<span id="cb365-2"><a href="data-structures.html#cb365-2" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>points_per_game <span class="sc">&gt;</span> <span class="dv">80</span>, ]</span></code></pre></div>
+<div class="sourceCode" id="cb373"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb373-1"><a href="data-structures.html#cb373-1" tabindex="-1"></a><span class="co"># Teams scoring over 80 ppg</span></span>
+<span id="cb373-2"><a href="data-structures.html#cb373-2" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>points_per_game <span class="sc">&gt;</span> <span class="dv">80</span>, ]</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1</code></pre>
 </div>
 <div id="multiple-conditions" class="section level3 hasAnchor" number="3.6.2">
 <h3><span class="header-section-number">3.6.2</span> Multiple Conditions<a href="data-structures.html#multiple-conditions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb367"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb367-1"><a href="data-structures.html#cb367-1" tabindex="-1"></a><span class="co"># AND: Both conditions must be TRUE</span></span>
-<span id="cb367-2"><a href="data-structures.html#cb367-2" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">15</span> <span class="sc">&amp;</span> team_stats<span class="sc">$</span>points_per_game <span class="sc">&gt;</span> <span class="dv">75</span>, ]</span></code></pre></div>
+<div class="sourceCode" id="cb375"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb375-1"><a href="data-structures.html#cb375-1" tabindex="-1"></a><span class="co"># AND: Both conditions must be TRUE</span></span>
+<span id="cb375-2"><a href="data-structures.html#cb375-2" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">15</span> <span class="sc">&amp;</span> team_stats<span class="sc">$</span>points_per_game <span class="sc">&gt;</span> <span class="dv">75</span>, ]</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1
 ## 5 Liberty   16      9            76.8</code></pre>
-<div class="sourceCode" id="cb369"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb369-1"><a href="data-structures.html#cb369-1" tabindex="-1"></a><span class="co"># OR: Either condition can be TRUE</span></span>
-<span id="cb369-2"><a href="data-structures.html#cb369-2" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">18</span> <span class="sc">|</span> team_stats<span class="sc">$</span>points_per_game <span class="sc">&gt;=</span> <span class="dv">85</span>, ]</span></code></pre></div>
+<div class="sourceCode" id="cb377"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb377-1"><a href="data-structures.html#cb377-1" tabindex="-1"></a><span class="co"># OR: Either condition can be TRUE</span></span>
+<span id="cb377-2"><a href="data-structures.html#cb377-2" tabindex="-1"></a>team_stats[team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">18</span> <span class="sc">|</span> team_stats<span class="sc">$</span>points_per_game <span class="sc">&gt;=</span> <span class="dv">85</span>, ]</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1</code></pre>
-<div class="sourceCode" id="cb371"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb371-1"><a href="data-structures.html#cb371-1" tabindex="-1"></a><span class="co"># NOT: Reverse a condition</span></span>
-<span id="cb371-2"><a href="data-structures.html#cb371-2" tabindex="-1"></a>team_stats[<span class="sc">!</span>(team_stats<span class="sc">$</span>wins <span class="sc">&lt;</span> <span class="dv">15</span>), ]  <span class="co"># Same as wins &gt;= 15</span></span></code></pre></div>
+<div class="sourceCode" id="cb379"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb379-1"><a href="data-structures.html#cb379-1" tabindex="-1"></a><span class="co"># NOT: Reverse a condition</span></span>
+<span id="cb379-2"><a href="data-structures.html#cb379-2" tabindex="-1"></a>team_stats[<span class="sc">!</span>(team_stats<span class="sc">$</span>wins <span class="sc">&lt;</span> <span class="dv">15</span>), ]  <span class="co"># Same as wins &gt;= 15</span></span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
@@ -2009,31 +2010,31 @@ Jacksonville,71,45,15</code></pre>
 <div id="using-subset" class="section level3 hasAnchor" number="3.6.3">
 <h3><span class="header-section-number">3.6.3</span> Using subset()<a href="data-structures.html#using-subset" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The <code>subset()</code> function is cleaner:</p>
-<div class="sourceCode" id="cb373"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb373-1"><a href="data-structures.html#cb373-1" tabindex="-1"></a><span class="co"># subset(data, condition, select = columns)</span></span>
-<span id="cb373-2"><a href="data-structures.html#cb373-2" tabindex="-1"></a></span>
-<span id="cb373-3"><a href="data-structures.html#cb373-3" tabindex="-1"></a><span class="co"># Teams with 15+ wins</span></span>
-<span id="cb373-4"><a href="data-structures.html#cb373-4" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb381"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb381-1"><a href="data-structures.html#cb381-1" tabindex="-1"></a><span class="co"># subset(data, condition, select = columns)</span></span>
+<span id="cb381-2"><a href="data-structures.html#cb381-2" tabindex="-1"></a></span>
+<span id="cb381-3"><a href="data-structures.html#cb381-3" tabindex="-1"></a><span class="co"># Teams with 15+ wins</span></span>
+<span id="cb381-4"><a href="data-structures.html#cb381-4" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span>)</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1
 ## 5 Liberty   16      9            76.8</code></pre>
-<div class="sourceCode" id="cb375"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb375-1"><a href="data-structures.html#cb375-1" tabindex="-1"></a><span class="co"># Select specific columns</span></span>
-<span id="cb375-2"><a href="data-structures.html#cb375-2" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="at">select =</span> <span class="fu">c</span>(team, wins, points_per_game))</span></code></pre></div>
+<div class="sourceCode" id="cb383"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb383-1"><a href="data-structures.html#cb383-1" tabindex="-1"></a><span class="co"># Select specific columns</span></span>
+<span id="cb383-2"><a href="data-structures.html#cb383-2" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="at">select =</span> <span class="fu">c</span>(team, wins, points_per_game))</span></code></pre></div>
 <pre><code>##      team wins points_per_game
 ## 1     UNF   15            78.5
 ## 2    FGCU   18            82.3
 ## 4 Stetson   20            85.1
 ## 5 Liberty   16            76.8</code></pre>
-<div class="sourceCode" id="cb377"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb377-1"><a href="data-structures.html#cb377-1" tabindex="-1"></a><span class="co"># Multiple conditions</span></span>
-<span id="cb377-2"><a href="data-structures.html#cb377-2" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span> <span class="sc">&amp;</span> points_per_game <span class="sc">&gt;</span> <span class="dv">75</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb385"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb385-1"><a href="data-structures.html#cb385-1" tabindex="-1"></a><span class="co"># Multiple conditions</span></span>
+<span id="cb385-2"><a href="data-structures.html#cb385-2" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span> <span class="sc">&amp;</span> points_per_game <span class="sc">&gt;</span> <span class="dv">75</span>)</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1
 ## 5 Liberty   16      9            76.8</code></pre>
-<div class="sourceCode" id="cb379"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb379-1"><a href="data-structures.html#cb379-1" tabindex="-1"></a><span class="co"># Exclude columns with minus</span></span>
-<span id="cb379-2"><a href="data-structures.html#cb379-2" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="at">select =</span> <span class="sc">-</span>losses)</span></code></pre></div>
+<div class="sourceCode" id="cb387"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb387-1"><a href="data-structures.html#cb387-1" tabindex="-1"></a><span class="co"># Exclude columns with minus</span></span>
+<span id="cb387-2"><a href="data-structures.html#cb387-2" tabindex="-1"></a><span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;=</span> <span class="dv">15</span>, <span class="at">select =</span> <span class="sc">-</span>losses)</span></code></pre></div>
 <pre><code>##      team wins points_per_game
 ## 1     UNF   15            78.5
 ## 2    FGCU   18            82.3
@@ -2056,10 +2057,10 @@ Jacksonville,71,45,15</code></pre>
 <h2><span class="header-section-number">3.7</span> Adding and Modifying Columns<a href="data-structures.html#adding-and-modifying-columns" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="creating-new-columns" class="section level3 hasAnchor" number="3.7.1">
 <h3><span class="header-section-number">3.7.1</span> Creating New Columns<a href="data-structures.html#creating-new-columns" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb381"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb381-1"><a href="data-structures.html#cb381-1" tabindex="-1"></a><span class="co"># Add win percentage column</span></span>
-<span id="cb381-2"><a href="data-structures.html#cb381-2" tabindex="-1"></a>team_stats<span class="sc">$</span>win_pct <span class="ot">&lt;-</span> team_stats<span class="sc">$</span>wins <span class="sc">/</span> (team_stats<span class="sc">$</span>wins <span class="sc">+</span> team_stats<span class="sc">$</span>losses)</span>
-<span id="cb381-3"><a href="data-structures.html#cb381-3" tabindex="-1"></a></span>
-<span id="cb381-4"><a href="data-structures.html#cb381-4" tabindex="-1"></a>team_stats</span></code></pre></div>
+<div class="sourceCode" id="cb389"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb389-1"><a href="data-structures.html#cb389-1" tabindex="-1"></a><span class="co"># Add win percentage column</span></span>
+<span id="cb389-2"><a href="data-structures.html#cb389-2" tabindex="-1"></a>team_stats<span class="sc">$</span>win_pct <span class="ot">&lt;-</span> team_stats<span class="sc">$</span>wins <span class="sc">/</span> (team_stats<span class="sc">$</span>wins <span class="sc">+</span> team_stats<span class="sc">$</span>losses)</span>
+<span id="cb389-3"><a href="data-structures.html#cb389-3" tabindex="-1"></a></span>
+<span id="cb389-4"><a href="data-structures.html#cb389-4" tabindex="-1"></a>team_stats</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game win_pct
 ## 1          UNF   15      5            78.5    0.75
 ## 2         FGCU   18      7            82.3    0.72
@@ -2067,13 +2068,13 @@ Jacksonville,71,45,15</code></pre>
 ## 4      Stetson   20      5            85.1    0.80
 ## 5      Liberty   16      9            76.8    0.64
 ## 6     Kennesaw   14     11            74.3    0.56</code></pre>
-<div class="sourceCode" id="cb383"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb383-1"><a href="data-structures.html#cb383-1" tabindex="-1"></a><span class="co"># Add total games</span></span>
-<span id="cb383-2"><a href="data-structures.html#cb383-2" tabindex="-1"></a>team_stats<span class="sc">$</span>games_played <span class="ot">&lt;-</span> team_stats<span class="sc">$</span>wins <span class="sc">+</span> team_stats<span class="sc">$</span>losses</span>
-<span id="cb383-3"><a href="data-structures.html#cb383-3" tabindex="-1"></a></span>
-<span id="cb383-4"><a href="data-structures.html#cb383-4" tabindex="-1"></a><span class="co"># Add categorical variable</span></span>
-<span id="cb383-5"><a href="data-structures.html#cb383-5" tabindex="-1"></a>team_stats<span class="sc">$</span>conference_leader <span class="ot">&lt;-</span> team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">18</span></span>
-<span id="cb383-6"><a href="data-structures.html#cb383-6" tabindex="-1"></a></span>
-<span id="cb383-7"><a href="data-structures.html#cb383-7" tabindex="-1"></a>team_stats</span></code></pre></div>
+<div class="sourceCode" id="cb391"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb391-1"><a href="data-structures.html#cb391-1" tabindex="-1"></a><span class="co"># Add total games</span></span>
+<span id="cb391-2"><a href="data-structures.html#cb391-2" tabindex="-1"></a>team_stats<span class="sc">$</span>games_played <span class="ot">&lt;-</span> team_stats<span class="sc">$</span>wins <span class="sc">+</span> team_stats<span class="sc">$</span>losses</span>
+<span id="cb391-3"><a href="data-structures.html#cb391-3" tabindex="-1"></a></span>
+<span id="cb391-4"><a href="data-structures.html#cb391-4" tabindex="-1"></a><span class="co"># Add categorical variable</span></span>
+<span id="cb391-5"><a href="data-structures.html#cb391-5" tabindex="-1"></a>team_stats<span class="sc">$</span>conference_leader <span class="ot">&lt;-</span> team_stats<span class="sc">$</span>wins <span class="sc">&gt;=</span> <span class="dv">18</span></span>
+<span id="cb391-6"><a href="data-structures.html#cb391-6" tabindex="-1"></a></span>
+<span id="cb391-7"><a href="data-structures.html#cb391-7" tabindex="-1"></a>team_stats</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game win_pct games_played
 ## 1          UNF   15      5            78.5    0.75           20
 ## 2         FGCU   18      7            82.3    0.72           25
@@ -2091,13 +2092,13 @@ Jacksonville,71,45,15</code></pre>
 </div>
 <div id="modifying-existing-columns" class="section level3 hasAnchor" number="3.7.2">
 <h3><span class="header-section-number">3.7.2</span> Modifying Existing Columns<a href="data-structures.html#modifying-existing-columns" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb385"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb385-1"><a href="data-structures.html#cb385-1" tabindex="-1"></a><span class="co"># Round win percentage</span></span>
-<span id="cb385-2"><a href="data-structures.html#cb385-2" tabindex="-1"></a>team_stats<span class="sc">$</span>win_pct <span class="ot">&lt;-</span> <span class="fu">round</span>(team_stats<span class="sc">$</span>win_pct, <span class="dv">3</span>)</span>
-<span id="cb385-3"><a href="data-structures.html#cb385-3" tabindex="-1"></a></span>
-<span id="cb385-4"><a href="data-structures.html#cb385-4" tabindex="-1"></a><span class="co"># Round to one decimal place</span></span>
-<span id="cb385-5"><a href="data-structures.html#cb385-5" tabindex="-1"></a>team_stats<span class="sc">$</span>points_per_game <span class="ot">&lt;-</span> <span class="fu">round</span>(team_stats<span class="sc">$</span>points_per_game, <span class="dv">1</span>)</span>
-<span id="cb385-6"><a href="data-structures.html#cb385-6" tabindex="-1"></a></span>
-<span id="cb385-7"><a href="data-structures.html#cb385-7" tabindex="-1"></a>team_stats</span></code></pre></div>
+<div class="sourceCode" id="cb393"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb393-1"><a href="data-structures.html#cb393-1" tabindex="-1"></a><span class="co"># Round win percentage</span></span>
+<span id="cb393-2"><a href="data-structures.html#cb393-2" tabindex="-1"></a>team_stats<span class="sc">$</span>win_pct <span class="ot">&lt;-</span> <span class="fu">round</span>(team_stats<span class="sc">$</span>win_pct, <span class="dv">3</span>)</span>
+<span id="cb393-3"><a href="data-structures.html#cb393-3" tabindex="-1"></a></span>
+<span id="cb393-4"><a href="data-structures.html#cb393-4" tabindex="-1"></a><span class="co"># Round to one decimal place</span></span>
+<span id="cb393-5"><a href="data-structures.html#cb393-5" tabindex="-1"></a>team_stats<span class="sc">$</span>points_per_game <span class="ot">&lt;-</span> <span class="fu">round</span>(team_stats<span class="sc">$</span>points_per_game, <span class="dv">1</span>)</span>
+<span id="cb393-6"><a href="data-structures.html#cb393-6" tabindex="-1"></a></span>
+<span id="cb393-7"><a href="data-structures.html#cb393-7" tabindex="-1"></a>team_stats</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game win_pct games_played
 ## 1          UNF   15      5            78.5    0.75           20
 ## 2         FGCU   18      7            82.3    0.72           25
@@ -2115,16 +2116,16 @@ Jacksonville,71,45,15</code></pre>
 </div>
 <div id="removing-columns" class="section level3 hasAnchor" number="3.7.3">
 <h3><span class="header-section-number">3.7.3</span> Removing Columns<a href="data-structures.html#removing-columns" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb387"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb387-1"><a href="data-structures.html#cb387-1" tabindex="-1"></a><span class="co"># Method 1: Set to NULL</span></span>
-<span id="cb387-2"><a href="data-structures.html#cb387-2" tabindex="-1"></a>team_stats<span class="sc">$</span>conference_leader <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb387-3"><a href="data-structures.html#cb387-3" tabindex="-1"></a></span>
-<span id="cb387-4"><a href="data-structures.html#cb387-4" tabindex="-1"></a><span class="co"># Method 2: Subset without that column</span></span>
-<span id="cb387-5"><a href="data-structures.html#cb387-5" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> team_stats[, <span class="sc">-</span><span class="fu">which</span>(<span class="fu">names</span>(team_stats) <span class="sc">==</span> <span class="st">&quot;games_played&quot;</span>)]</span>
-<span id="cb387-6"><a href="data-structures.html#cb387-6" tabindex="-1"></a></span>
-<span id="cb387-7"><a href="data-structures.html#cb387-7" tabindex="-1"></a><span class="co"># Method 3: subset()</span></span>
-<span id="cb387-8"><a href="data-structures.html#cb387-8" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">subset</span>(team_stats, <span class="at">select =</span> <span class="sc">-</span>win_pct)</span>
-<span id="cb387-9"><a href="data-structures.html#cb387-9" tabindex="-1"></a></span>
-<span id="cb387-10"><a href="data-structures.html#cb387-10" tabindex="-1"></a>team_stats</span></code></pre></div>
+<div class="sourceCode" id="cb395"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb395-1"><a href="data-structures.html#cb395-1" tabindex="-1"></a><span class="co"># Method 1: Set to NULL</span></span>
+<span id="cb395-2"><a href="data-structures.html#cb395-2" tabindex="-1"></a>team_stats<span class="sc">$</span>conference_leader <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb395-3"><a href="data-structures.html#cb395-3" tabindex="-1"></a></span>
+<span id="cb395-4"><a href="data-structures.html#cb395-4" tabindex="-1"></a><span class="co"># Method 2: Subset without that column</span></span>
+<span id="cb395-5"><a href="data-structures.html#cb395-5" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> team_stats[, <span class="sc">-</span><span class="fu">which</span>(<span class="fu">names</span>(team_stats) <span class="sc">==</span> <span class="st">&quot;games_played&quot;</span>)]</span>
+<span id="cb395-6"><a href="data-structures.html#cb395-6" tabindex="-1"></a></span>
+<span id="cb395-7"><a href="data-structures.html#cb395-7" tabindex="-1"></a><span class="co"># Method 3: subset()</span></span>
+<span id="cb395-8"><a href="data-structures.html#cb395-8" tabindex="-1"></a>team_stats <span class="ot">&lt;-</span> <span class="fu">subset</span>(team_stats, <span class="at">select =</span> <span class="sc">-</span>win_pct)</span>
+<span id="cb395-9"><a href="data-structures.html#cb395-9" tabindex="-1"></a></span>
+<span id="cb395-10"><a href="data-structures.html#cb395-10" tabindex="-1"></a>team_stats</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game
 ## 1          UNF   15      5            78.5
 ## 2         FGCU   18      7            82.3
@@ -2136,13 +2137,13 @@ Jacksonville,71,45,15</code></pre>
 <div id="your-turn-3.5" class="section level3 exercise hasAnchor" number="3.7.4">
 <h3><span class="header-section-number">3.7.4</span> Your Turn 3.5<a href="data-structures.html#your-turn-3.5" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Create a player data frame and add calculated columns:</p>
-<div class="sourceCode" id="cb389"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb389-1"><a href="data-structures.html#cb389-1" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb389-2"><a href="data-structures.html#cb389-2" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>),</span>
-<span id="cb389-3"><a href="data-structures.html#cb389-3" tabindex="-1"></a>  <span class="at">field_goals_made =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>),</span>
-<span id="cb389-4"><a href="data-structures.html#cb389-4" tabindex="-1"></a>  <span class="at">field_goals_attempted =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">12</span>, <span class="dv">18</span>),</span>
-<span id="cb389-5"><a href="data-structures.html#cb389-5" tabindex="-1"></a>  <span class="at">free_throws_made =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
-<span id="cb389-6"><a href="data-structures.html#cb389-6" tabindex="-1"></a>  <span class="at">free_throws_attempted =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
-<span id="cb389-7"><a href="data-structures.html#cb389-7" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb397"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb397-1"><a href="data-structures.html#cb397-1" tabindex="-1"></a>players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb397-2"><a href="data-structures.html#cb397-2" tabindex="-1"></a>  <span class="at">name =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>),</span>
+<span id="cb397-3"><a href="data-structures.html#cb397-3" tabindex="-1"></a>  <span class="at">field_goals_made =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>),</span>
+<span id="cb397-4"><a href="data-structures.html#cb397-4" tabindex="-1"></a>  <span class="at">field_goals_attempted =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">12</span>, <span class="dv">18</span>),</span>
+<span id="cb397-5"><a href="data-structures.html#cb397-5" tabindex="-1"></a>  <span class="at">free_throws_made =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
+<span id="cb397-6"><a href="data-structures.html#cb397-6" tabindex="-1"></a>  <span class="at">free_throws_attempted =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb397-7"><a href="data-structures.html#cb397-7" tabindex="-1"></a>)</span></code></pre></div>
 <p>Add columns for:</p>
 <ol style="list-style-type: lower-alpha">
 <li>Field goal percentage (made / attempted * 100)</li>
@@ -2159,18 +2160,18 @@ Jacksonville,71,45,15</code></pre>
 <h3><span class="header-section-number">3.8.1</span> The Pipe Operator %&gt;%<a href="data-structures.html#the-pipe-operator" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>R 4.1 and later also provide <code>|&gt;</code>. Both <code>1:5 |&gt; mean()</code> and <code>1:5 %&gt;% mean()</code> pass the left side as the first argument here. Load dplyr for <code>%&gt;%</code>. More advanced placeholder syntax differs.</p>
 <p>The pipe <code>%&gt;%</code> passes data from one function to the next:</p>
-<div class="sourceCode" id="cb390"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb390-1"><a href="data-structures.html#cb390-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb390-2"><a href="data-structures.html#cb390-2" tabindex="-1"></a></span>
-<span id="cb390-3"><a href="data-structures.html#cb390-3" tabindex="-1"></a><span class="co"># Without pipe (nested functions - hard to read)</span></span>
-<span id="cb390-4"><a href="data-structures.html#cb390-4" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;</span> <span class="dv">15</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb398"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb398-1"><a href="data-structures.html#cb398-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb398-2"><a href="data-structures.html#cb398-2" tabindex="-1"></a></span>
+<span id="cb398-3"><a href="data-structures.html#cb398-3" tabindex="-1"></a><span class="co"># Without pipe (nested functions - hard to read)</span></span>
+<span id="cb398-4"><a href="data-structures.html#cb398-4" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">subset</span>(team_stats, wins <span class="sc">&gt;</span> <span class="dv">15</span>))</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1
 ## 5 Liberty   16      9            76.8</code></pre>
-<div class="sourceCode" id="cb392"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb392-1"><a href="data-structures.html#cb392-1" tabindex="-1"></a><span class="co"># With pipe (reads left to right - easier!)</span></span>
-<span id="cb392-2"><a href="data-structures.html#cb392-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb392-3"><a href="data-structures.html#cb392-3" tabindex="-1"></a>  <span class="fu">subset</span>(wins <span class="sc">&gt;</span> <span class="dv">15</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb392-4"><a href="data-structures.html#cb392-4" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb400"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb400-1"><a href="data-structures.html#cb400-1" tabindex="-1"></a><span class="co"># With pipe (reads left to right - easier!)</span></span>
+<span id="cb400-2"><a href="data-structures.html#cb400-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb400-3"><a href="data-structures.html#cb400-3" tabindex="-1"></a>  <span class="fu">subset</span>(wins <span class="sc">&gt;</span> <span class="dv">15</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb400-4"><a href="data-structures.html#cb400-4" tabindex="-1"></a>  <span class="fu">head</span>()</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 2    FGCU   18      7            82.3
 ## 4 Stetson   20      5            85.1
@@ -2180,24 +2181,24 @@ Jacksonville,71,45,15</code></pre>
 <div id="key-dplyr-functions" class="section level3 hasAnchor" number="3.8.2">
 <h3><span class="header-section-number">3.8.2</span> Key dplyr Functions<a href="data-structures.html#key-dplyr-functions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>filter()</strong> - Filter rows</p>
-<div class="sourceCode" id="cb394"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb394-1"><a href="data-structures.html#cb394-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb394-2"><a href="data-structures.html#cb394-2" tabindex="-1"></a>  <span class="fu">filter</span>(wins <span class="sc">&gt;=</span> <span class="dv">15</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb402"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb402-1"><a href="data-structures.html#cb402-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb402-2"><a href="data-structures.html#cb402-2" tabindex="-1"></a>  <span class="fu">filter</span>(wins <span class="sc">&gt;=</span> <span class="dv">15</span>)</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 3 Stetson   20      5            85.1
 ## 4 Liberty   16      9            76.8</code></pre>
-<div class="sourceCode" id="cb396"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb396-1"><a href="data-structures.html#cb396-1" tabindex="-1"></a><span class="co"># Multiple conditions</span></span>
-<span id="cb396-2"><a href="data-structures.html#cb396-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb396-3"><a href="data-structures.html#cb396-3" tabindex="-1"></a>  <span class="fu">filter</span>(wins <span class="sc">&gt;=</span> <span class="dv">15</span>, points_per_game <span class="sc">&gt;</span> <span class="dv">75</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb404"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb404-1"><a href="data-structures.html#cb404-1" tabindex="-1"></a><span class="co"># Multiple conditions</span></span>
+<span id="cb404-2"><a href="data-structures.html#cb404-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb404-3"><a href="data-structures.html#cb404-3" tabindex="-1"></a>  <span class="fu">filter</span>(wins <span class="sc">&gt;=</span> <span class="dv">15</span>, points_per_game <span class="sc">&gt;</span> <span class="dv">75</span>)</span></code></pre></div>
 <pre><code>##      team wins losses points_per_game
 ## 1     UNF   15      5            78.5
 ## 2    FGCU   18      7            82.3
 ## 3 Stetson   20      5            85.1
 ## 4 Liberty   16      9            76.8</code></pre>
 <p><strong>select()</strong> - Select columns</p>
-<div class="sourceCode" id="cb398"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb398-1"><a href="data-structures.html#cb398-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb398-2"><a href="data-structures.html#cb398-2" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(team, wins, losses)</span></code></pre></div>
+<div class="sourceCode" id="cb406"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb406-1"><a href="data-structures.html#cb406-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb406-2"><a href="data-structures.html#cb406-2" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(team, wins, losses)</span></code></pre></div>
 <pre><code>##           team wins losses
 ## 1          UNF   15      5
 ## 2         FGCU   18      7
@@ -2205,9 +2206,9 @@ Jacksonville,71,45,15</code></pre>
 ## 4      Stetson   20      5
 ## 5      Liberty   16      9
 ## 6     Kennesaw   14     11</code></pre>
-<div class="sourceCode" id="cb400"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb400-1"><a href="data-structures.html#cb400-1" tabindex="-1"></a><span class="co"># Remove columns with minus</span></span>
-<span id="cb400-2"><a href="data-structures.html#cb400-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb400-3"><a href="data-structures.html#cb400-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>points_per_game)</span></code></pre></div>
+<div class="sourceCode" id="cb408"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb408-1"><a href="data-structures.html#cb408-1" tabindex="-1"></a><span class="co"># Remove columns with minus</span></span>
+<span id="cb408-2"><a href="data-structures.html#cb408-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb408-3"><a href="data-structures.html#cb408-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>points_per_game)</span></code></pre></div>
 <pre><code>##           team wins losses
 ## 1          UNF   15      5
 ## 2         FGCU   18      7
@@ -2215,9 +2216,9 @@ Jacksonville,71,45,15</code></pre>
 ## 4      Stetson   20      5
 ## 5      Liberty   16      9
 ## 6     Kennesaw   14     11</code></pre>
-<div class="sourceCode" id="cb402"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb402-1"><a href="data-structures.html#cb402-1" tabindex="-1"></a><span class="co"># Select range</span></span>
-<span id="cb402-2"><a href="data-structures.html#cb402-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb402-3"><a href="data-structures.html#cb402-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(team<span class="sc">:</span>losses)  <span class="co"># From team to losses</span></span></code></pre></div>
+<div class="sourceCode" id="cb410"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb410-1"><a href="data-structures.html#cb410-1" tabindex="-1"></a><span class="co"># Select range</span></span>
+<span id="cb410-2"><a href="data-structures.html#cb410-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb410-3"><a href="data-structures.html#cb410-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(team<span class="sc">:</span>losses)  <span class="co"># From team to losses</span></span></code></pre></div>
 <pre><code>##           team wins losses
 ## 1          UNF   15      5
 ## 2         FGCU   18      7
@@ -2226,9 +2227,9 @@ Jacksonville,71,45,15</code></pre>
 ## 5      Liberty   16      9
 ## 6     Kennesaw   14     11</code></pre>
 <p><strong>arrange()</strong> - Sort rows</p>
-<div class="sourceCode" id="cb404"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb404-1"><a href="data-structures.html#cb404-1" tabindex="-1"></a><span class="co"># Sort by wins (ascending)</span></span>
-<span id="cb404-2"><a href="data-structures.html#cb404-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb404-3"><a href="data-structures.html#cb404-3" tabindex="-1"></a>  <span class="fu">arrange</span>(wins)</span></code></pre></div>
+<div class="sourceCode" id="cb412"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb412-1"><a href="data-structures.html#cb412-1" tabindex="-1"></a><span class="co"># Sort by wins (ascending)</span></span>
+<span id="cb412-2"><a href="data-structures.html#cb412-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb412-3"><a href="data-structures.html#cb412-3" tabindex="-1"></a>  <span class="fu">arrange</span>(wins)</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game
 ## 1 Jacksonville   12      8            71.2
 ## 2     Kennesaw   14     11            74.3
@@ -2236,9 +2237,9 @@ Jacksonville,71,45,15</code></pre>
 ## 4      Liberty   16      9            76.8
 ## 5         FGCU   18      7            82.3
 ## 6      Stetson   20      5            85.1</code></pre>
-<div class="sourceCode" id="cb406"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb406-1"><a href="data-structures.html#cb406-1" tabindex="-1"></a><span class="co"># Sort descending</span></span>
-<span id="cb406-2"><a href="data-structures.html#cb406-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb406-3"><a href="data-structures.html#cb406-3" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins))</span></code></pre></div>
+<div class="sourceCode" id="cb414"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb414-1"><a href="data-structures.html#cb414-1" tabindex="-1"></a><span class="co"># Sort descending</span></span>
+<span id="cb414-2"><a href="data-structures.html#cb414-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb414-3"><a href="data-structures.html#cb414-3" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins))</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game
 ## 1      Stetson   20      5            85.1
 ## 2         FGCU   18      7            82.3
@@ -2246,9 +2247,9 @@ Jacksonville,71,45,15</code></pre>
 ## 4          UNF   15      5            78.5
 ## 5     Kennesaw   14     11            74.3
 ## 6 Jacksonville   12      8            71.2</code></pre>
-<div class="sourceCode" id="cb408"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb408-1"><a href="data-structures.html#cb408-1" tabindex="-1"></a><span class="co"># Sort by multiple columns</span></span>
-<span id="cb408-2"><a href="data-structures.html#cb408-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb408-3"><a href="data-structures.html#cb408-3" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins), points_per_game)</span></code></pre></div>
+<div class="sourceCode" id="cb416"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb416-1"><a href="data-structures.html#cb416-1" tabindex="-1"></a><span class="co"># Sort by multiple columns</span></span>
+<span id="cb416-2"><a href="data-structures.html#cb416-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb416-3"><a href="data-structures.html#cb416-3" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins), points_per_game)</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game
 ## 1      Stetson   20      5            85.1
 ## 2         FGCU   18      7            82.3
@@ -2257,12 +2258,12 @@ Jacksonville,71,45,15</code></pre>
 ## 5     Kennesaw   14     11            74.3
 ## 6 Jacksonville   12      8            71.2</code></pre>
 <p><strong>mutate()</strong> - Create/modify columns</p>
-<div class="sourceCode" id="cb410"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb410-1"><a href="data-structures.html#cb410-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb410-2"><a href="data-structures.html#cb410-2" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb410-3"><a href="data-structures.html#cb410-3" tabindex="-1"></a>    <span class="at">total_games =</span> wins <span class="sc">+</span> losses,</span>
-<span id="cb410-4"><a href="data-structures.html#cb410-4" tabindex="-1"></a>    <span class="at">win_pct =</span> wins <span class="sc">/</span> total_games,</span>
-<span id="cb410-5"><a href="data-structures.html#cb410-5" tabindex="-1"></a>    <span class="at">elite =</span> wins <span class="sc">&gt;=</span> <span class="dv">18</span></span>
-<span id="cb410-6"><a href="data-structures.html#cb410-6" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb418"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb418-1"><a href="data-structures.html#cb418-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb418-2"><a href="data-structures.html#cb418-2" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb418-3"><a href="data-structures.html#cb418-3" tabindex="-1"></a>    <span class="at">total_games =</span> wins <span class="sc">+</span> losses,</span>
+<span id="cb418-4"><a href="data-structures.html#cb418-4" tabindex="-1"></a>    <span class="at">win_pct =</span> wins <span class="sc">/</span> total_games,</span>
+<span id="cb418-5"><a href="data-structures.html#cb418-5" tabindex="-1"></a>    <span class="at">elite =</span> wins <span class="sc">&gt;=</span> <span class="dv">18</span></span>
+<span id="cb418-6"><a href="data-structures.html#cb418-6" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>##           team wins losses points_per_game total_games win_pct elite
 ## 1          UNF   15      5            78.5          20    0.75 FALSE
 ## 2         FGCU   18      7            82.3          25    0.72  TRUE
@@ -2271,28 +2272,28 @@ Jacksonville,71,45,15</code></pre>
 ## 5      Liberty   16      9            76.8          25    0.64 FALSE
 ## 6     Kennesaw   14     11            74.3          25    0.56 FALSE</code></pre>
 <p><strong>summarise()</strong> - Calculate summaries</p>
-<div class="sourceCode" id="cb412"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb412-1"><a href="data-structures.html#cb412-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb412-2"><a href="data-structures.html#cb412-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb412-3"><a href="data-structures.html#cb412-3" tabindex="-1"></a>    <span class="at">avg_wins =</span> <span class="fu">mean</span>(wins),</span>
-<span id="cb412-4"><a href="data-structures.html#cb412-4" tabindex="-1"></a>    <span class="at">avg_ppg =</span> <span class="fu">mean</span>(points_per_game),</span>
-<span id="cb412-5"><a href="data-structures.html#cb412-5" tabindex="-1"></a>    <span class="at">total_wins =</span> <span class="fu">sum</span>(wins)</span>
-<span id="cb412-6"><a href="data-structures.html#cb412-6" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb420"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb420-1"><a href="data-structures.html#cb420-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb420-2"><a href="data-structures.html#cb420-2" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb420-3"><a href="data-structures.html#cb420-3" tabindex="-1"></a>    <span class="at">avg_wins =</span> <span class="fu">mean</span>(wins),</span>
+<span id="cb420-4"><a href="data-structures.html#cb420-4" tabindex="-1"></a>    <span class="at">avg_ppg =</span> <span class="fu">mean</span>(points_per_game),</span>
+<span id="cb420-5"><a href="data-structures.html#cb420-5" tabindex="-1"></a>    <span class="at">total_wins =</span> <span class="fu">sum</span>(wins)</span>
+<span id="cb420-6"><a href="data-structures.html#cb420-6" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>##   avg_wins  avg_ppg total_wins
 ## 1 15.83333 78.03333         95</code></pre>
 <p><strong>group_by()</strong> - Group for analysis</p>
-<div class="sourceCode" id="cb414"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb414-1"><a href="data-structures.html#cb414-1" tabindex="-1"></a><span class="co"># Create dataset with conference</span></span>
-<span id="cb414-2"><a href="data-structures.html#cb414-2" tabindex="-1"></a>team_stats2 <span class="ot">&lt;-</span> team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb414-3"><a href="data-structures.html#cb414-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb414-4"><a href="data-structures.html#cb414-4" tabindex="-1"></a>    <span class="at">conference =</span> <span class="fu">c</span>(<span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>)</span>
-<span id="cb414-5"><a href="data-structures.html#cb414-5" tabindex="-1"></a>  )</span>
-<span id="cb414-6"><a href="data-structures.html#cb414-6" tabindex="-1"></a></span>
-<span id="cb414-7"><a href="data-structures.html#cb414-7" tabindex="-1"></a><span class="co"># Won&#39;t be useful with all same conference, but here&#39;s how:</span></span>
-<span id="cb414-8"><a href="data-structures.html#cb414-8" tabindex="-1"></a>team_stats2 <span class="sc">%&gt;%</span></span>
-<span id="cb414-9"><a href="data-structures.html#cb414-9" tabindex="-1"></a>  <span class="fu">group_by</span>(conference) <span class="sc">%&gt;%</span></span>
-<span id="cb414-10"><a href="data-structures.html#cb414-10" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb414-11"><a href="data-structures.html#cb414-11" tabindex="-1"></a>    <span class="at">avg_wins =</span> <span class="fu">mean</span>(wins),</span>
-<span id="cb414-12"><a href="data-structures.html#cb414-12" tabindex="-1"></a>    <span class="at">total_teams =</span> <span class="fu">n</span>()</span>
-<span id="cb414-13"><a href="data-structures.html#cb414-13" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb422"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb422-1"><a href="data-structures.html#cb422-1" tabindex="-1"></a><span class="co"># Create dataset with conference</span></span>
+<span id="cb422-2"><a href="data-structures.html#cb422-2" tabindex="-1"></a>team_stats2 <span class="ot">&lt;-</span> team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb422-3"><a href="data-structures.html#cb422-3" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb422-4"><a href="data-structures.html#cb422-4" tabindex="-1"></a>    <span class="at">conference =</span> <span class="fu">c</span>(<span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>, <span class="st">&quot;ASUN&quot;</span>)</span>
+<span id="cb422-5"><a href="data-structures.html#cb422-5" tabindex="-1"></a>  )</span>
+<span id="cb422-6"><a href="data-structures.html#cb422-6" tabindex="-1"></a></span>
+<span id="cb422-7"><a href="data-structures.html#cb422-7" tabindex="-1"></a><span class="co"># Won&#39;t be useful with all same conference, but here&#39;s how:</span></span>
+<span id="cb422-8"><a href="data-structures.html#cb422-8" tabindex="-1"></a>team_stats2 <span class="sc">%&gt;%</span></span>
+<span id="cb422-9"><a href="data-structures.html#cb422-9" tabindex="-1"></a>  <span class="fu">group_by</span>(conference) <span class="sc">%&gt;%</span></span>
+<span id="cb422-10"><a href="data-structures.html#cb422-10" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb422-11"><a href="data-structures.html#cb422-11" tabindex="-1"></a>    <span class="at">avg_wins =</span> <span class="fu">mean</span>(wins),</span>
+<span id="cb422-12"><a href="data-structures.html#cb422-12" tabindex="-1"></a>    <span class="at">total_teams =</span> <span class="fu">n</span>()</span>
+<span id="cb422-13"><a href="data-structures.html#cb422-13" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>## # A tibble: 1 × 3
 ##   conference avg_wins total_teams
 ##   &lt;chr&gt;         &lt;dbl&gt;       &lt;int&gt;
@@ -2301,11 +2302,11 @@ Jacksonville,71,45,15</code></pre>
 <div id="combining-dplyr-functions" class="section level3 hasAnchor" number="3.8.3">
 <h3><span class="header-section-number">3.8.3</span> Combining dplyr Functions<a href="data-structures.html#combining-dplyr-functions" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The real power is chaining functions:</p>
-<div class="sourceCode" id="cb416"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb416-1"><a href="data-structures.html#cb416-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb416-2"><a href="data-structures.html#cb416-2" tabindex="-1"></a>  <span class="fu">filter</span>(wins <span class="sc">&gt;=</span> <span class="dv">15</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb416-3"><a href="data-structures.html#cb416-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(team, wins, points_per_game) <span class="sc">%&gt;%</span></span>
-<span id="cb416-4"><a href="data-structures.html#cb416-4" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins)) <span class="sc">%&gt;%</span></span>
-<span id="cb416-5"><a href="data-structures.html#cb416-5" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">row_number</span>())</span></code></pre></div>
+<div class="sourceCode" id="cb424"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb424-1"><a href="data-structures.html#cb424-1" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb424-2"><a href="data-structures.html#cb424-2" tabindex="-1"></a>  <span class="fu">filter</span>(wins <span class="sc">&gt;=</span> <span class="dv">15</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb424-3"><a href="data-structures.html#cb424-3" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(team, wins, points_per_game) <span class="sc">%&gt;%</span></span>
+<span id="cb424-4"><a href="data-structures.html#cb424-4" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins)) <span class="sc">%&gt;%</span></span>
+<span id="cb424-5"><a href="data-structures.html#cb424-5" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">row_number</span>())</span></code></pre></div>
 <pre><code>##      team wins points_per_game rank
 ## 1 Stetson   20            85.1    1
 ## 2    FGCU   18            82.3    2
@@ -2328,75 +2329,75 @@ Jacksonville,71,45,15</code></pre>
 <p>Real data is messy. Here’s how to clean it.</p>
 <div id="handling-missing-values-1" class="section level3 hasAnchor" number="3.9.1">
 <h3><span class="header-section-number">3.9.1</span> Handling Missing Values<a href="data-structures.html#handling-missing-values-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb418"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb418-1"><a href="data-structures.html#cb418-1" tabindex="-1"></a><span class="co"># Create data with missing values</span></span>
-<span id="cb418-2"><a href="data-structures.html#cb418-2" tabindex="-1"></a>messy_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb418-3"><a href="data-structures.html#cb418-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>, <span class="st">&quot;Brown&quot;</span>),</span>
-<span id="cb418-4"><a href="data-structures.html#cb418-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="cn">NA</span>, <span class="dv">12</span>, <span class="dv">18</span>),</span>
-<span id="cb418-5"><a href="data-structures.html#cb418-5" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="cn">NA</span>, <span class="dv">4</span>)</span>
-<span id="cb418-6"><a href="data-structures.html#cb418-6" tabindex="-1"></a>)</span>
-<span id="cb418-7"><a href="data-structures.html#cb418-7" tabindex="-1"></a></span>
-<span id="cb418-8"><a href="data-structures.html#cb418-8" tabindex="-1"></a>messy_data</span></code></pre></div>
+<div class="sourceCode" id="cb426"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb426-1"><a href="data-structures.html#cb426-1" tabindex="-1"></a><span class="co"># Create data with missing values</span></span>
+<span id="cb426-2"><a href="data-structures.html#cb426-2" tabindex="-1"></a>messy_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb426-3"><a href="data-structures.html#cb426-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>, <span class="st">&quot;Brown&quot;</span>),</span>
+<span id="cb426-4"><a href="data-structures.html#cb426-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">23</span>, <span class="cn">NA</span>, <span class="dv">12</span>, <span class="dv">18</span>),</span>
+<span id="cb426-5"><a href="data-structures.html#cb426-5" tabindex="-1"></a>  <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">8</span>, <span class="cn">NA</span>, <span class="dv">4</span>)</span>
+<span id="cb426-6"><a href="data-structures.html#cb426-6" tabindex="-1"></a>)</span>
+<span id="cb426-7"><a href="data-structures.html#cb426-7" tabindex="-1"></a></span>
+<span id="cb426-8"><a href="data-structures.html#cb426-8" tabindex="-1"></a>messy_data</span></code></pre></div>
 <pre><code>##   player points rebounds
 ## 1  Smith     23        5
 ## 2  Jones     NA        8
 ## 3  Davis     12       NA
 ## 4  Brown     18        4</code></pre>
-<div class="sourceCode" id="cb420"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb420-1"><a href="data-structures.html#cb420-1" tabindex="-1"></a><span class="co"># Check for missing values</span></span>
-<span id="cb420-2"><a href="data-structures.html#cb420-2" tabindex="-1"></a><span class="fu">is.na</span>(messy_data)</span></code></pre></div>
+<div class="sourceCode" id="cb428"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb428-1"><a href="data-structures.html#cb428-1" tabindex="-1"></a><span class="co"># Check for missing values</span></span>
+<span id="cb428-2"><a href="data-structures.html#cb428-2" tabindex="-1"></a><span class="fu">is.na</span>(messy_data)</span></code></pre></div>
 <pre><code>##      player points rebounds
 ## [1,]  FALSE  FALSE    FALSE
 ## [2,]  FALSE   TRUE    FALSE
 ## [3,]  FALSE  FALSE     TRUE
 ## [4,]  FALSE  FALSE    FALSE</code></pre>
-<div class="sourceCode" id="cb422"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb422-1"><a href="data-structures.html#cb422-1" tabindex="-1"></a><span class="co"># Count missing in each column</span></span>
-<span id="cb422-2"><a href="data-structures.html#cb422-2" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(messy_data))</span></code></pre></div>
+<div class="sourceCode" id="cb430"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb430-1"><a href="data-structures.html#cb430-1" tabindex="-1"></a><span class="co"># Count missing in each column</span></span>
+<span id="cb430-2"><a href="data-structures.html#cb430-2" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(messy_data))</span></code></pre></div>
 <pre><code>##   player   points rebounds 
 ##        0        1        1</code></pre>
-<div class="sourceCode" id="cb424"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb424-1"><a href="data-structures.html#cb424-1" tabindex="-1"></a><span class="co"># Remove rows with any NA</span></span>
-<span id="cb424-2"><a href="data-structures.html#cb424-2" tabindex="-1"></a><span class="fu">complete.cases</span>(messy_data)</span></code></pre></div>
+<div class="sourceCode" id="cb432"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb432-1"><a href="data-structures.html#cb432-1" tabindex="-1"></a><span class="co"># Remove rows with any NA</span></span>
+<span id="cb432-2"><a href="data-structures.html#cb432-2" tabindex="-1"></a><span class="fu">complete.cases</span>(messy_data)</span></code></pre></div>
 <pre><code>## [1]  TRUE FALSE FALSE  TRUE</code></pre>
-<div class="sourceCode" id="cb426"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb426-1"><a href="data-structures.html#cb426-1" tabindex="-1"></a>messy_data[<span class="fu">complete.cases</span>(messy_data), ]</span></code></pre></div>
+<div class="sourceCode" id="cb434"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb434-1"><a href="data-structures.html#cb434-1" tabindex="-1"></a>messy_data[<span class="fu">complete.cases</span>(messy_data), ]</span></code></pre></div>
 <pre><code>##   player points rebounds
 ## 1  Smith     23        5
 ## 4  Brown     18        4</code></pre>
-<div class="sourceCode" id="cb428"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb428-1"><a href="data-structures.html#cb428-1" tabindex="-1"></a><span class="co"># Or in a pipe (na.omit() is base R, but works with %&gt;%)</span></span>
-<span id="cb428-2"><a href="data-structures.html#cb428-2" tabindex="-1"></a>messy_data <span class="sc">%&gt;%</span></span>
-<span id="cb428-3"><a href="data-structures.html#cb428-3" tabindex="-1"></a>  <span class="fu">na.omit</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb436"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb436-1"><a href="data-structures.html#cb436-1" tabindex="-1"></a><span class="co"># Or in a pipe (na.omit() is base R, but works with %&gt;%)</span></span>
+<span id="cb436-2"><a href="data-structures.html#cb436-2" tabindex="-1"></a>messy_data <span class="sc">%&gt;%</span></span>
+<span id="cb436-3"><a href="data-structures.html#cb436-3" tabindex="-1"></a>  <span class="fu">na.omit</span>()</span></code></pre></div>
 <pre><code>##   player points rebounds
 ## 1  Smith     23        5
 ## 4  Brown     18        4</code></pre>
-<div class="sourceCode" id="cb430"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb430-1"><a href="data-structures.html#cb430-1" tabindex="-1"></a><span class="co"># Replace NA with a value</span></span>
-<span id="cb430-2"><a href="data-structures.html#cb430-2" tabindex="-1"></a><span class="co"># Zero is appropriate only if the record confirms no points were scored.</span></span>
-<span id="cb430-3"><a href="data-structures.html#cb430-3" tabindex="-1"></a><span class="co"># Compare that assumption with retaining unknown scores as NA.</span></span>
-<span id="cb430-4"><a href="data-structures.html#cb430-4" tabindex="-1"></a>zero_scenario <span class="ot">&lt;-</span> messy_data</span>
-<span id="cb430-5"><a href="data-structures.html#cb430-5" tabindex="-1"></a>zero_scenario<span class="sc">$</span>points[<span class="fu">is.na</span>(zero_scenario<span class="sc">$</span>points)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb430-6"><a href="data-structures.html#cb430-6" tabindex="-1"></a>messy_data</span></code></pre></div>
+<div class="sourceCode" id="cb438"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb438-1"><a href="data-structures.html#cb438-1" tabindex="-1"></a><span class="co"># Replace NA with a value</span></span>
+<span id="cb438-2"><a href="data-structures.html#cb438-2" tabindex="-1"></a><span class="co"># Zero is appropriate only if the record confirms no points were scored.</span></span>
+<span id="cb438-3"><a href="data-structures.html#cb438-3" tabindex="-1"></a><span class="co"># Compare that assumption with retaining unknown scores as NA.</span></span>
+<span id="cb438-4"><a href="data-structures.html#cb438-4" tabindex="-1"></a>zero_scenario <span class="ot">&lt;-</span> messy_data</span>
+<span id="cb438-5"><a href="data-structures.html#cb438-5" tabindex="-1"></a>zero_scenario<span class="sc">$</span>points[<span class="fu">is.na</span>(zero_scenario<span class="sc">$</span>points)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb438-6"><a href="data-structures.html#cb438-6" tabindex="-1"></a>zero_scenario  <span class="co"># Compare with messy_data. Only missing point totals change.</span></span></code></pre></div>
 <pre><code>##   player points rebounds
 ## 1  Smith     23        5
-## 2  Jones     NA        8
+## 2  Jones      0        8
 ## 3  Davis     12       NA
 ## 4  Brown     18        4</code></pre>
 </div>
 <div id="removing-duplicates" class="section level3 hasAnchor" number="3.9.2">
 <h3><span class="header-section-number">3.9.2</span> Removing Duplicates<a href="data-structures.html#removing-duplicates" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb432"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb432-1"><a href="data-structures.html#cb432-1" tabindex="-1"></a><span class="co"># Data with duplicates</span></span>
-<span id="cb432-2"><a href="data-structures.html#cb432-2" tabindex="-1"></a>dupes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb432-3"><a href="data-structures.html#cb432-3" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;Stetson&quot;</span>),</span>
-<span id="cb432-4"><a href="data-structures.html#cb432-4" tabindex="-1"></a>  <span class="at">score =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">78</span>, <span class="dv">88</span>)</span>
-<span id="cb432-5"><a href="data-structures.html#cb432-5" tabindex="-1"></a>)</span>
-<span id="cb432-6"><a href="data-structures.html#cb432-6" tabindex="-1"></a></span>
-<span id="cb432-7"><a href="data-structures.html#cb432-7" tabindex="-1"></a><span class="co"># Find duplicates</span></span>
-<span id="cb432-8"><a href="data-structures.html#cb432-8" tabindex="-1"></a><span class="fu">duplicated</span>(dupes)</span></code></pre></div>
+<div class="sourceCode" id="cb440"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb440-1"><a href="data-structures.html#cb440-1" tabindex="-1"></a><span class="co"># Data with duplicates</span></span>
+<span id="cb440-2"><a href="data-structures.html#cb440-2" tabindex="-1"></a>dupes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb440-3"><a href="data-structures.html#cb440-3" tabindex="-1"></a>  <span class="at">team =</span> <span class="fu">c</span>(<span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;UNF&quot;</span>, <span class="st">&quot;Stetson&quot;</span>),</span>
+<span id="cb440-4"><a href="data-structures.html#cb440-4" tabindex="-1"></a>  <span class="at">score =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">78</span>, <span class="dv">88</span>)</span>
+<span id="cb440-5"><a href="data-structures.html#cb440-5" tabindex="-1"></a>)</span>
+<span id="cb440-6"><a href="data-structures.html#cb440-6" tabindex="-1"></a></span>
+<span id="cb440-7"><a href="data-structures.html#cb440-7" tabindex="-1"></a><span class="co"># Find duplicates</span></span>
+<span id="cb440-8"><a href="data-structures.html#cb440-8" tabindex="-1"></a><span class="fu">duplicated</span>(dupes)</span></code></pre></div>
 <pre><code>## [1] FALSE FALSE  TRUE FALSE</code></pre>
-<div class="sourceCode" id="cb434"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb434-1"><a href="data-structures.html#cb434-1" tabindex="-1"></a><span class="co"># Remove duplicates</span></span>
-<span id="cb434-2"><a href="data-structures.html#cb434-2" tabindex="-1"></a>dupes[<span class="sc">!</span><span class="fu">duplicated</span>(dupes), ]</span></code></pre></div>
+<div class="sourceCode" id="cb442"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb442-1"><a href="data-structures.html#cb442-1" tabindex="-1"></a><span class="co"># Remove duplicates</span></span>
+<span id="cb442-2"><a href="data-structures.html#cb442-2" tabindex="-1"></a>dupes[<span class="sc">!</span><span class="fu">duplicated</span>(dupes), ]</span></code></pre></div>
 <pre><code>##      team score
 ## 1     UNF    78
 ## 2    FGCU    82
 ## 4 Stetson    88</code></pre>
-<div class="sourceCode" id="cb436"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb436-1"><a href="data-structures.html#cb436-1" tabindex="-1"></a><span class="co"># Or with dplyr</span></span>
-<span id="cb436-2"><a href="data-structures.html#cb436-2" tabindex="-1"></a>dupes <span class="sc">%&gt;%</span></span>
-<span id="cb436-3"><a href="data-structures.html#cb436-3" tabindex="-1"></a>  <span class="fu">distinct</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb444"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb444-1"><a href="data-structures.html#cb444-1" tabindex="-1"></a><span class="co"># Or with dplyr</span></span>
+<span id="cb444-2"><a href="data-structures.html#cb444-2" tabindex="-1"></a>dupes <span class="sc">%&gt;%</span></span>
+<span id="cb444-3"><a href="data-structures.html#cb444-3" tabindex="-1"></a>  <span class="fu">distinct</span>()</span></code></pre></div>
 <pre><code>##      team score
 ## 1     UNF    78
 ## 2    FGCU    82
@@ -2404,14 +2405,14 @@ Jacksonville,71,45,15</code></pre>
 </div>
 <div id="renaming-columns" class="section level3 hasAnchor" number="3.9.3">
 <h3><span class="header-section-number">3.9.3</span> Renaming Columns<a href="data-structures.html#renaming-columns" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb438"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb438-1"><a href="data-structures.html#cb438-1" tabindex="-1"></a><span class="co"># Base R - create a copy to modify</span></span>
-<span id="cb438-2"><a href="data-structures.html#cb438-2" tabindex="-1"></a>team_stats_renamed <span class="ot">&lt;-</span> team_stats</span>
-<span id="cb438-3"><a href="data-structures.html#cb438-3" tabindex="-1"></a><span class="fu">names</span>(team_stats_renamed)[<span class="fu">names</span>(team_stats_renamed) <span class="sc">==</span> <span class="st">&quot;points_per_game&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;ppg&quot;</span></span>
-<span id="cb438-4"><a href="data-structures.html#cb438-4" tabindex="-1"></a><span class="fu">names</span>(team_stats_renamed)</span></code></pre></div>
+<div class="sourceCode" id="cb446"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb446-1"><a href="data-structures.html#cb446-1" tabindex="-1"></a><span class="co"># Base R - create a copy to modify</span></span>
+<span id="cb446-2"><a href="data-structures.html#cb446-2" tabindex="-1"></a>team_stats_renamed <span class="ot">&lt;-</span> team_stats</span>
+<span id="cb446-3"><a href="data-structures.html#cb446-3" tabindex="-1"></a><span class="fu">names</span>(team_stats_renamed)[<span class="fu">names</span>(team_stats_renamed) <span class="sc">==</span> <span class="st">&quot;points_per_game&quot;</span>] <span class="ot">&lt;-</span> <span class="st">&quot;ppg&quot;</span></span>
+<span id="cb446-4"><a href="data-structures.html#cb446-4" tabindex="-1"></a><span class="fu">names</span>(team_stats_renamed)</span></code></pre></div>
 <pre><code>## [1] &quot;team&quot;   &quot;wins&quot;   &quot;losses&quot; &quot;ppg&quot;</code></pre>
-<div class="sourceCode" id="cb440"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb440-1"><a href="data-structures.html#cb440-1" tabindex="-1"></a><span class="co"># dplyr - doesn&#39;t modify original unless you assign</span></span>
-<span id="cb440-2"><a href="data-structures.html#cb440-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
-<span id="cb440-3"><a href="data-structures.html#cb440-3" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">ppg =</span> points_per_game, <span class="at">W =</span> wins, <span class="at">L =</span> losses)</span></code></pre></div>
+<div class="sourceCode" id="cb448"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb448-1"><a href="data-structures.html#cb448-1" tabindex="-1"></a><span class="co"># dplyr - doesn&#39;t modify original unless you assign</span></span>
+<span id="cb448-2"><a href="data-structures.html#cb448-2" tabindex="-1"></a>team_stats <span class="sc">%&gt;%</span></span>
+<span id="cb448-3"><a href="data-structures.html#cb448-3" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">ppg =</span> points_per_game, <span class="at">W =</span> wins, <span class="at">L =</span> losses)</span></code></pre></div>
 <pre><code>##           team  W  L  ppg
 ## 1          UNF 15  5 78.5
 ## 2         FGCU 18  7 82.3
@@ -2422,23 +2423,23 @@ Jacksonville,71,45,15</code></pre>
 </div>
 <div id="changing-data-types" class="section level3 hasAnchor" number="3.9.4">
 <h3><span class="header-section-number">3.9.4</span> Changing Data Types<a href="data-structures.html#changing-data-types" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb442"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb442-1"><a href="data-structures.html#cb442-1" tabindex="-1"></a><span class="co"># Create data with wrong types</span></span>
-<span id="cb442-2"><a href="data-structures.html#cb442-2" tabindex="-1"></a>wrong_types <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb442-3"><a href="data-structures.html#cb442-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>),</span>
-<span id="cb442-4"><a href="data-structures.html#cb442-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="st">&quot;23&quot;</span>, <span class="st">&quot;18&quot;</span>, <span class="st">&quot;12&quot;</span>),  <span class="co"># Should be numeric!</span></span>
-<span id="cb442-5"><a href="data-structures.html#cb442-5" tabindex="-1"></a>  <span class="at">starter =</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span>, <span class="st">&quot;0&quot;</span>, <span class="st">&quot;1&quot;</span>)     <span class="co"># Should be logical!</span></span>
-<span id="cb442-6"><a href="data-structures.html#cb442-6" tabindex="-1"></a>)</span>
-<span id="cb442-7"><a href="data-structures.html#cb442-7" tabindex="-1"></a></span>
-<span id="cb442-8"><a href="data-structures.html#cb442-8" tabindex="-1"></a><span class="fu">str</span>(wrong_types)</span></code></pre></div>
+<div class="sourceCode" id="cb450"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb450-1"><a href="data-structures.html#cb450-1" tabindex="-1"></a><span class="co"># Create data with wrong types</span></span>
+<span id="cb450-2"><a href="data-structures.html#cb450-2" tabindex="-1"></a>wrong_types <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb450-3"><a href="data-structures.html#cb450-3" tabindex="-1"></a>  <span class="at">player =</span> <span class="fu">c</span>(<span class="st">&quot;Smith&quot;</span>, <span class="st">&quot;Jones&quot;</span>, <span class="st">&quot;Davis&quot;</span>),</span>
+<span id="cb450-4"><a href="data-structures.html#cb450-4" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="st">&quot;23&quot;</span>, <span class="st">&quot;18&quot;</span>, <span class="st">&quot;12&quot;</span>),  <span class="co"># Should be numeric!</span></span>
+<span id="cb450-5"><a href="data-structures.html#cb450-5" tabindex="-1"></a>  <span class="at">starter =</span> <span class="fu">c</span>(<span class="st">&quot;1&quot;</span>, <span class="st">&quot;0&quot;</span>, <span class="st">&quot;1&quot;</span>)     <span class="co"># Should be logical!</span></span>
+<span id="cb450-6"><a href="data-structures.html#cb450-6" tabindex="-1"></a>)</span>
+<span id="cb450-7"><a href="data-structures.html#cb450-7" tabindex="-1"></a></span>
+<span id="cb450-8"><a href="data-structures.html#cb450-8" tabindex="-1"></a><span class="fu">str</span>(wrong_types)</span></code></pre></div>
 <pre><code>## &#39;data.frame&#39;:    3 obs. of  3 variables:
 ##  $ player : chr  &quot;Smith&quot; &quot;Jones&quot; &quot;Davis&quot;
 ##  $ points : chr  &quot;23&quot; &quot;18&quot; &quot;12&quot;
 ##  $ starter: chr  &quot;1&quot; &quot;0&quot; &quot;1&quot;</code></pre>
-<div class="sourceCode" id="cb444"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb444-1"><a href="data-structures.html#cb444-1" tabindex="-1"></a><span class="co"># Fix data types</span></span>
-<span id="cb444-2"><a href="data-structures.html#cb444-2" tabindex="-1"></a>wrong_types<span class="sc">$</span>points <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(wrong_types<span class="sc">$</span>points)</span>
-<span id="cb444-3"><a href="data-structures.html#cb444-3" tabindex="-1"></a>wrong_types<span class="sc">$</span>starter <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(<span class="fu">as.numeric</span>(wrong_types<span class="sc">$</span>starter))</span>
-<span id="cb444-4"><a href="data-structures.html#cb444-4" tabindex="-1"></a></span>
-<span id="cb444-5"><a href="data-structures.html#cb444-5" tabindex="-1"></a><span class="fu">str</span>(wrong_types)</span></code></pre></div>
+<div class="sourceCode" id="cb452"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb452-1"><a href="data-structures.html#cb452-1" tabindex="-1"></a><span class="co"># Fix data types</span></span>
+<span id="cb452-2"><a href="data-structures.html#cb452-2" tabindex="-1"></a>wrong_types<span class="sc">$</span>points <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(wrong_types<span class="sc">$</span>points)</span>
+<span id="cb452-3"><a href="data-structures.html#cb452-3" tabindex="-1"></a>wrong_types<span class="sc">$</span>starter <span class="ot">&lt;-</span> <span class="fu">as.logical</span>(<span class="fu">as.numeric</span>(wrong_types<span class="sc">$</span>starter))</span>
+<span id="cb452-4"><a href="data-structures.html#cb452-4" tabindex="-1"></a></span>
+<span id="cb452-5"><a href="data-structures.html#cb452-5" tabindex="-1"></a><span class="fu">str</span>(wrong_types)</span></code></pre></div>
 <pre><code>## &#39;data.frame&#39;:    3 obs. of  3 variables:
 ##  $ player : chr  &quot;Smith&quot; &quot;Jones&quot; &quot;Davis&quot;
 ##  $ points : num  23 18 12
@@ -2485,65 +2486,65 @@ Jacksonville,71,45,15</code></pre>
 <div id="real-world-example-season-analysis" class="section level2 hasAnchor" number="3.11">
 <h2><span class="header-section-number">3.11</span> Real-World Example: Season Analysis<a href="data-structures.html#real-world-example-season-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Let’s put it all together:</p>
-<div class="sourceCode" id="cb446"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb446-1"><a href="data-structures.html#cb446-1" tabindex="-1"></a><span class="co"># Create a season dataset</span></span>
-<span id="cb446-2"><a href="data-structures.html#cb446-2" tabindex="-1"></a>season <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb446-3"><a href="data-structures.html#cb446-3" tabindex="-1"></a>  <span class="at">game =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
-<span id="cb446-4"><a href="data-structures.html#cb446-4" tabindex="-1"></a>  <span class="at">opponent =</span> <span class="fu">c</span>(<span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>, <span class="st">&quot;Liberty&quot;</span>,</span>
-<span id="cb446-5"><a href="data-structures.html#cb446-5" tabindex="-1"></a>               <span class="st">&quot;Kennesaw&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>,</span>
-<span id="cb446-6"><a href="data-structures.html#cb446-6" tabindex="-1"></a>               <span class="st">&quot;Liberty&quot;</span>, <span class="st">&quot;Kennesaw&quot;</span>),</span>
-<span id="cb446-7"><a href="data-structures.html#cb446-7" tabindex="-1"></a>  <span class="at">home =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>,</span>
-<span id="cb446-8"><a href="data-structures.html#cb446-8" tabindex="-1"></a>           <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>),</span>
-<span id="cb446-9"><a href="data-structures.html#cb446-9" tabindex="-1"></a>  <span class="at">points_for =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>, <span class="dv">74</span>, <span class="dv">83</span>),</span>
-<span id="cb446-10"><a href="data-structures.html#cb446-10" tabindex="-1"></a>  <span class="at">points_against =</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">80</span>)</span>
-<span id="cb446-11"><a href="data-structures.html#cb446-11" tabindex="-1"></a>)</span>
-<span id="cb446-12"><a href="data-structures.html#cb446-12" tabindex="-1"></a></span>
-<span id="cb446-13"><a href="data-structures.html#cb446-13" tabindex="-1"></a><span class="co"># Analysis using dplyr</span></span>
-<span id="cb446-14"><a href="data-structures.html#cb446-14" tabindex="-1"></a>season_analysis <span class="ot">&lt;-</span> season <span class="sc">%&gt;%</span></span>
-<span id="cb446-15"><a href="data-structures.html#cb446-15" tabindex="-1"></a>  <span class="co"># Calculate win/loss and margin</span></span>
-<span id="cb446-16"><a href="data-structures.html#cb446-16" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb446-17"><a href="data-structures.html#cb446-17" tabindex="-1"></a>    <span class="at">margin =</span> points_for <span class="sc">-</span> points_against,</span>
-<span id="cb446-18"><a href="data-structures.html#cb446-18" tabindex="-1"></a>    <span class="at">result =</span> <span class="fu">ifelse</span>(margin <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;L&quot;</span>),</span>
-<span id="cb446-19"><a href="data-structures.html#cb446-19" tabindex="-1"></a>    <span class="at">close_game =</span> <span class="fu">abs</span>(margin) <span class="sc">&lt;=</span> <span class="dv">5</span></span>
-<span id="cb446-20"><a href="data-structures.html#cb446-20" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb446-21"><a href="data-structures.html#cb446-21" tabindex="-1"></a>  <span class="co"># Add game type</span></span>
-<span id="cb446-22"><a href="data-structures.html#cb446-22" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb446-23"><a href="data-structures.html#cb446-23" tabindex="-1"></a>    <span class="at">game_type =</span> <span class="fu">ifelse</span>(home, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>)</span>
-<span id="cb446-24"><a href="data-structures.html#cb446-24" tabindex="-1"></a>  )</span>
-<span id="cb446-25"><a href="data-structures.html#cb446-25" tabindex="-1"></a></span>
-<span id="cb446-26"><a href="data-structures.html#cb446-26" tabindex="-1"></a><span class="co"># Overall record</span></span>
-<span id="cb446-27"><a href="data-structures.html#cb446-27" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
-<span id="cb446-28"><a href="data-structures.html#cb446-28" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb446-29"><a href="data-structures.html#cb446-29" tabindex="-1"></a>    <span class="at">games =</span> <span class="fu">n</span>(),</span>
-<span id="cb446-30"><a href="data-structures.html#cb446-30" tabindex="-1"></a>    <span class="at">wins =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>),</span>
-<span id="cb446-31"><a href="data-structures.html#cb446-31" tabindex="-1"></a>    <span class="at">losses =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;L&quot;</span>),</span>
-<span id="cb446-32"><a href="data-structures.html#cb446-32" tabindex="-1"></a>    <span class="at">win_pct =</span> <span class="fu">mean</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb446-33"><a href="data-structures.html#cb446-33" tabindex="-1"></a>    <span class="at">avg_margin =</span> <span class="fu">mean</span>(margin)</span>
-<span id="cb446-34"><a href="data-structures.html#cb446-34" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb454"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb454-1"><a href="data-structures.html#cb454-1" tabindex="-1"></a><span class="co"># Create a season dataset</span></span>
+<span id="cb454-2"><a href="data-structures.html#cb454-2" tabindex="-1"></a>season <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb454-3"><a href="data-structures.html#cb454-3" tabindex="-1"></a>  <span class="at">game =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>,</span>
+<span id="cb454-4"><a href="data-structures.html#cb454-4" tabindex="-1"></a>  <span class="at">opponent =</span> <span class="fu">c</span>(<span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>, <span class="st">&quot;Liberty&quot;</span>,</span>
+<span id="cb454-5"><a href="data-structures.html#cb454-5" tabindex="-1"></a>               <span class="st">&quot;Kennesaw&quot;</span>, <span class="st">&quot;FGCU&quot;</span>, <span class="st">&quot;Jacksonville&quot;</span>, <span class="st">&quot;Stetson&quot;</span>,</span>
+<span id="cb454-6"><a href="data-structures.html#cb454-6" tabindex="-1"></a>               <span class="st">&quot;Liberty&quot;</span>, <span class="st">&quot;Kennesaw&quot;</span>),</span>
+<span id="cb454-7"><a href="data-structures.html#cb454-7" tabindex="-1"></a>  <span class="at">home =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>,</span>
+<span id="cb454-8"><a href="data-structures.html#cb454-8" tabindex="-1"></a>           <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>),</span>
+<span id="cb454-9"><a href="data-structures.html#cb454-9" tabindex="-1"></a>  <span class="at">points_for =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>, <span class="dv">74</span>, <span class="dv">83</span>),</span>
+<span id="cb454-10"><a href="data-structures.html#cb454-10" tabindex="-1"></a>  <span class="at">points_against =</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">80</span>)</span>
+<span id="cb454-11"><a href="data-structures.html#cb454-11" tabindex="-1"></a>)</span>
+<span id="cb454-12"><a href="data-structures.html#cb454-12" tabindex="-1"></a></span>
+<span id="cb454-13"><a href="data-structures.html#cb454-13" tabindex="-1"></a><span class="co"># Analysis using dplyr</span></span>
+<span id="cb454-14"><a href="data-structures.html#cb454-14" tabindex="-1"></a>season_analysis <span class="ot">&lt;-</span> season <span class="sc">%&gt;%</span></span>
+<span id="cb454-15"><a href="data-structures.html#cb454-15" tabindex="-1"></a>  <span class="co"># Calculate win/loss and margin</span></span>
+<span id="cb454-16"><a href="data-structures.html#cb454-16" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb454-17"><a href="data-structures.html#cb454-17" tabindex="-1"></a>    <span class="at">margin =</span> points_for <span class="sc">-</span> points_against,</span>
+<span id="cb454-18"><a href="data-structures.html#cb454-18" tabindex="-1"></a>    <span class="at">result =</span> <span class="fu">ifelse</span>(margin <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">&quot;W&quot;</span>, <span class="st">&quot;L&quot;</span>),</span>
+<span id="cb454-19"><a href="data-structures.html#cb454-19" tabindex="-1"></a>    <span class="at">close_game =</span> <span class="fu">abs</span>(margin) <span class="sc">&lt;=</span> <span class="dv">5</span></span>
+<span id="cb454-20"><a href="data-structures.html#cb454-20" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb454-21"><a href="data-structures.html#cb454-21" tabindex="-1"></a>  <span class="co"># Add game type</span></span>
+<span id="cb454-22"><a href="data-structures.html#cb454-22" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb454-23"><a href="data-structures.html#cb454-23" tabindex="-1"></a>    <span class="at">game_type =</span> <span class="fu">ifelse</span>(home, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>)</span>
+<span id="cb454-24"><a href="data-structures.html#cb454-24" tabindex="-1"></a>  )</span>
+<span id="cb454-25"><a href="data-structures.html#cb454-25" tabindex="-1"></a></span>
+<span id="cb454-26"><a href="data-structures.html#cb454-26" tabindex="-1"></a><span class="co"># Overall record</span></span>
+<span id="cb454-27"><a href="data-structures.html#cb454-27" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
+<span id="cb454-28"><a href="data-structures.html#cb454-28" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb454-29"><a href="data-structures.html#cb454-29" tabindex="-1"></a>    <span class="at">games =</span> <span class="fu">n</span>(),</span>
+<span id="cb454-30"><a href="data-structures.html#cb454-30" tabindex="-1"></a>    <span class="at">wins =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>),</span>
+<span id="cb454-31"><a href="data-structures.html#cb454-31" tabindex="-1"></a>    <span class="at">losses =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;L&quot;</span>),</span>
+<span id="cb454-32"><a href="data-structures.html#cb454-32" tabindex="-1"></a>    <span class="at">win_pct =</span> <span class="fu">mean</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb454-33"><a href="data-structures.html#cb454-33" tabindex="-1"></a>    <span class="at">avg_margin =</span> <span class="fu">mean</span>(margin)</span>
+<span id="cb454-34"><a href="data-structures.html#cb454-34" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>##   games wins losses win_pct avg_margin
 ## 1    10    7      3      70          2</code></pre>
-<div class="sourceCode" id="cb448"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb448-1"><a href="data-structures.html#cb448-1" tabindex="-1"></a><span class="co"># Home vs Away splits</span></span>
-<span id="cb448-2"><a href="data-structures.html#cb448-2" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
-<span id="cb448-3"><a href="data-structures.html#cb448-3" tabindex="-1"></a>  <span class="fu">group_by</span>(game_type) <span class="sc">%&gt;%</span></span>
-<span id="cb448-4"><a href="data-structures.html#cb448-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb448-5"><a href="data-structures.html#cb448-5" tabindex="-1"></a>    <span class="at">games =</span> <span class="fu">n</span>(),</span>
-<span id="cb448-6"><a href="data-structures.html#cb448-6" tabindex="-1"></a>    <span class="at">wins =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>),</span>
-<span id="cb448-7"><a href="data-structures.html#cb448-7" tabindex="-1"></a>    <span class="at">avg_points =</span> <span class="fu">mean</span>(points_for),</span>
-<span id="cb448-8"><a href="data-structures.html#cb448-8" tabindex="-1"></a>    <span class="at">avg_allowed =</span> <span class="fu">mean</span>(points_against)</span>
-<span id="cb448-9"><a href="data-structures.html#cb448-9" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb456"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb456-1"><a href="data-structures.html#cb456-1" tabindex="-1"></a><span class="co"># Home vs Away splits</span></span>
+<span id="cb456-2"><a href="data-structures.html#cb456-2" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
+<span id="cb456-3"><a href="data-structures.html#cb456-3" tabindex="-1"></a>  <span class="fu">group_by</span>(game_type) <span class="sc">%&gt;%</span></span>
+<span id="cb456-4"><a href="data-structures.html#cb456-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb456-5"><a href="data-structures.html#cb456-5" tabindex="-1"></a>    <span class="at">games =</span> <span class="fu">n</span>(),</span>
+<span id="cb456-6"><a href="data-structures.html#cb456-6" tabindex="-1"></a>    <span class="at">wins =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>),</span>
+<span id="cb456-7"><a href="data-structures.html#cb456-7" tabindex="-1"></a>    <span class="at">avg_points =</span> <span class="fu">mean</span>(points_for),</span>
+<span id="cb456-8"><a href="data-structures.html#cb456-8" tabindex="-1"></a>    <span class="at">avg_allowed =</span> <span class="fu">mean</span>(points_against)</span>
+<span id="cb456-9"><a href="data-structures.html#cb456-9" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>## # A tibble: 2 × 5
 ##   game_type games  wins avg_points avg_allowed
 ##   &lt;chr&gt;     &lt;int&gt; &lt;int&gt;      &lt;dbl&gt;       &lt;dbl&gt;
 ## 1 Away          5     3       78.8        78.2
 ## 2 Home          5     4       82.6        79.2</code></pre>
-<div class="sourceCode" id="cb450"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb450-1"><a href="data-structures.html#cb450-1" tabindex="-1"></a><span class="co"># Performance by opponent</span></span>
-<span id="cb450-2"><a href="data-structures.html#cb450-2" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
-<span id="cb450-3"><a href="data-structures.html#cb450-3" tabindex="-1"></a>  <span class="fu">group_by</span>(opponent) <span class="sc">%&gt;%</span></span>
-<span id="cb450-4"><a href="data-structures.html#cb450-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb450-5"><a href="data-structures.html#cb450-5" tabindex="-1"></a>    <span class="at">games =</span> <span class="fu">n</span>(),</span>
-<span id="cb450-6"><a href="data-structures.html#cb450-6" tabindex="-1"></a>    <span class="at">wins =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>),</span>
-<span id="cb450-7"><a href="data-structures.html#cb450-7" tabindex="-1"></a>    <span class="at">avg_margin =</span> <span class="fu">mean</span>(margin)</span>
-<span id="cb450-8"><a href="data-structures.html#cb450-8" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
-<span id="cb450-9"><a href="data-structures.html#cb450-9" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins), <span class="fu">desc</span>(avg_margin))</span></code></pre></div>
+<div class="sourceCode" id="cb458"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb458-1"><a href="data-structures.html#cb458-1" tabindex="-1"></a><span class="co"># Performance by opponent</span></span>
+<span id="cb458-2"><a href="data-structures.html#cb458-2" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
+<span id="cb458-3"><a href="data-structures.html#cb458-3" tabindex="-1"></a>  <span class="fu">group_by</span>(opponent) <span class="sc">%&gt;%</span></span>
+<span id="cb458-4"><a href="data-structures.html#cb458-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb458-5"><a href="data-structures.html#cb458-5" tabindex="-1"></a>    <span class="at">games =</span> <span class="fu">n</span>(),</span>
+<span id="cb458-6"><a href="data-structures.html#cb458-6" tabindex="-1"></a>    <span class="at">wins =</span> <span class="fu">sum</span>(result <span class="sc">==</span> <span class="st">&quot;W&quot;</span>),</span>
+<span id="cb458-7"><a href="data-structures.html#cb458-7" tabindex="-1"></a>    <span class="at">avg_margin =</span> <span class="fu">mean</span>(margin)</span>
+<span id="cb458-8"><a href="data-structures.html#cb458-8" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb458-9"><a href="data-structures.html#cb458-9" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(wins), <span class="fu">desc</span>(avg_margin))</span></code></pre></div>
 <pre><code>## # A tibble: 5 × 4
 ##   opponent     games  wins avg_margin
 ##   &lt;chr&gt;        &lt;int&gt; &lt;int&gt;      &lt;dbl&gt;
@@ -2552,10 +2553,10 @@ Jacksonville,71,45,15</code></pre>
 ## 3 Liberty          2     1        2  
 ## 4 Stetson          2     1        0.5
 ## 5 Kennesaw         2     1       -0.5</code></pre>
-<div class="sourceCode" id="cb452"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb452-1"><a href="data-structures.html#cb452-1" tabindex="-1"></a><span class="co"># Close games</span></span>
-<span id="cb452-2"><a href="data-structures.html#cb452-2" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
-<span id="cb452-3"><a href="data-structures.html#cb452-3" tabindex="-1"></a>  <span class="fu">filter</span>(close_game) <span class="sc">%&gt;%</span></span>
-<span id="cb452-4"><a href="data-structures.html#cb452-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(game, opponent, home, margin, result)</span></code></pre></div>
+<div class="sourceCode" id="cb460"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb460-1"><a href="data-structures.html#cb460-1" tabindex="-1"></a><span class="co"># Close games</span></span>
+<span id="cb460-2"><a href="data-structures.html#cb460-2" tabindex="-1"></a>season_analysis <span class="sc">%&gt;%</span></span>
+<span id="cb460-3"><a href="data-structures.html#cb460-3" tabindex="-1"></a>  <span class="fu">filter</span>(close_game) <span class="sc">%&gt;%</span></span>
+<span id="cb460-4"><a href="data-structures.html#cb460-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(game, opponent, home, margin, result)</span></code></pre></div>
 <pre><code>##   game     opponent  home margin result
 ## 1    2 Jacksonville  TRUE      3      W
 ## 2    3      Stetson FALSE     -2      L
@@ -2631,17 +2632,17 @@ a. Display the structure
 b. Get summary statistics
 c. View first 3 rows</p>
 <p><strong>Reference data for Exercises 3.3–3.7.</strong> After trying the exercise, run this block so the later examples use the same names.</p>
-<div class="sourceCode" id="cb454"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb454-1"><a href="data-structures.html#cb454-1" tabindex="-1"></a>games_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb454-2"><a href="data-structures.html#cb454-2" tabindex="-1"></a>  <span class="at">game_num =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>,</span>
-<span id="cb454-3"><a href="data-structures.html#cb454-3" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">c</span>(<span class="st">&quot;2024-01-15&quot;</span>, <span class="st">&quot;2024-01-18&quot;</span>, <span class="st">&quot;2024-01-22&quot;</span>, <span class="st">&quot;2024-01-25&quot;</span>,</span>
-<span id="cb454-4"><a href="data-structures.html#cb454-4" tabindex="-1"></a>           <span class="st">&quot;2024-01-29&quot;</span>, <span class="st">&quot;2024-02-01&quot;</span>, <span class="st">&quot;2024-02-05&quot;</span>, <span class="st">&quot;2024-02-08&quot;</span>),</span>
-<span id="cb454-5"><a href="data-structures.html#cb454-5" tabindex="-1"></a>  <span class="at">location =</span> <span class="fu">c</span>(<span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>, <span class="st">&quot;Home&quot;</span>),</span>
-<span id="cb454-6"><a href="data-structures.html#cb454-6" tabindex="-1"></a>  <span class="at">points_scored =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>),</span>
-<span id="cb454-7"><a href="data-structures.html#cb454-7" tabindex="-1"></a>  <span class="at">points_allowed =</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">88</span>),</span>
-<span id="cb454-8"><a href="data-structures.html#cb454-8" tabindex="-1"></a>  <span class="at">attendance =</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="dv">1567</span>, <span class="dv">876</span>, <span class="dv">1890</span>, <span class="dv">945</span>, <span class="dv">1654</span>, <span class="dv">823</span>, <span class="dv">1765</span>)</span>
-<span id="cb454-9"><a href="data-structures.html#cb454-9" tabindex="-1"></a>)</span>
-<span id="cb454-10"><a href="data-structures.html#cb454-10" tabindex="-1"></a></span>
-<span id="cb454-11"><a href="data-structures.html#cb454-11" tabindex="-1"></a><span class="fu">str</span>(games_data)</span></code></pre></div>
+<div class="sourceCode" id="cb462"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb462-1"><a href="data-structures.html#cb462-1" tabindex="-1"></a>games_data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb462-2"><a href="data-structures.html#cb462-2" tabindex="-1"></a>  <span class="at">game_num =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>,</span>
+<span id="cb462-3"><a href="data-structures.html#cb462-3" tabindex="-1"></a>  <span class="at">date =</span> <span class="fu">c</span>(<span class="st">&quot;2024-01-15&quot;</span>, <span class="st">&quot;2024-01-18&quot;</span>, <span class="st">&quot;2024-01-22&quot;</span>, <span class="st">&quot;2024-01-25&quot;</span>,</span>
+<span id="cb462-4"><a href="data-structures.html#cb462-4" tabindex="-1"></a>           <span class="st">&quot;2024-01-29&quot;</span>, <span class="st">&quot;2024-02-01&quot;</span>, <span class="st">&quot;2024-02-05&quot;</span>, <span class="st">&quot;2024-02-08&quot;</span>),</span>
+<span id="cb462-5"><a href="data-structures.html#cb462-5" tabindex="-1"></a>  <span class="at">location =</span> <span class="fu">c</span>(<span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>, <span class="st">&quot;Home&quot;</span>, <span class="st">&quot;Away&quot;</span>, <span class="st">&quot;Home&quot;</span>),</span>
+<span id="cb462-6"><a href="data-structures.html#cb462-6" tabindex="-1"></a>  <span class="at">points_scored =</span> <span class="fu">c</span>(<span class="dv">78</span>, <span class="dv">82</span>, <span class="dv">71</span>, <span class="dv">88</span>, <span class="dv">76</span>, <span class="dv">85</span>, <span class="dv">79</span>, <span class="dv">91</span>),</span>
+<span id="cb462-7"><a href="data-structures.html#cb462-7" tabindex="-1"></a>  <span class="at">points_allowed =</span> <span class="fu">c</span>(<span class="dv">71</span>, <span class="dv">79</span>, <span class="dv">73</span>, <span class="dv">82</span>, <span class="dv">80</span>, <span class="dv">81</span>, <span class="dv">77</span>, <span class="dv">88</span>),</span>
+<span id="cb462-8"><a href="data-structures.html#cb462-8" tabindex="-1"></a>  <span class="at">attendance =</span> <span class="fu">c</span>(<span class="dv">1234</span>, <span class="dv">1567</span>, <span class="dv">876</span>, <span class="dv">1890</span>, <span class="dv">945</span>, <span class="dv">1654</span>, <span class="dv">823</span>, <span class="dv">1765</span>)</span>
+<span id="cb462-9"><a href="data-structures.html#cb462-9" tabindex="-1"></a>)</span>
+<span id="cb462-10"><a href="data-structures.html#cb462-10" tabindex="-1"></a></span>
+<span id="cb462-11"><a href="data-structures.html#cb462-11" tabindex="-1"></a><span class="fu">str</span>(games_data)</span></code></pre></div>
 <pre><code>## &#39;data.frame&#39;:    8 obs. of  6 variables:
 ##  $ game_num      : int  1 2 3 4 5 6 7 8
 ##  $ date          : chr  &quot;2024-01-15&quot; &quot;2024-01-18&quot; &quot;2024-01-22&quot; &quot;2024-01-25&quot; ...
@@ -2649,7 +2650,7 @@ c. View first 3 rows</p>
 ##  $ points_scored : num  78 82 71 88 76 85 79 91
 ##  $ points_allowed: num  71 79 73 82 80 81 77 88
 ##  $ attendance    : num  1234 1567 876 1890 945 ...</code></pre>
-<div class="sourceCode" id="cb456"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb456-1"><a href="data-structures.html#cb456-1" tabindex="-1"></a><span class="fu">summary</span>(games_data)</span></code></pre></div>
+<div class="sourceCode" id="cb464"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb464-1"><a href="data-structures.html#cb464-1" tabindex="-1"></a><span class="fu">summary</span>(games_data)</span></code></pre></div>
 <pre><code>##     game_num           date         location points_scored   points_allowed 
 ##  Min.   :1.00   Length   : 8   Length   :8   Min.   :71.00   Min.   :71.00  
 ##  1st Qu.:2.75   N.unique : 8   N.unique :2   1st Qu.:77.50   1st Qu.:76.00  
@@ -2664,7 +2665,7 @@ c. View first 3 rows</p>
 ##  Mean   :1344.2  
 ##  3rd Qu.:1681.8  
 ##  Max.   :1890.0</code></pre>
-<div class="sourceCode" id="cb458"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb458-1"><a href="data-structures.html#cb458-1" tabindex="-1"></a><span class="fu">head</span>(games_data, <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb466"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb466-1"><a href="data-structures.html#cb466-1" tabindex="-1"></a><span class="fu">head</span>(games_data, <span class="dv">3</span>)</span></code></pre></div>
 <pre><code>##   game_num       date location points_scored points_allowed attendance
 ## 1        1 2024-01-15     Home            78             71       1234
 ## 2        2 2024-01-18     Home            82             79       1567
@@ -2727,11 +2728,11 @@ c. View first 3 rows</p>
 <div id="exercise-3.7-complete-analysis" class="section level3 hasAnchor" number="3.13.7">
 <h3><span class="header-section-number">3.13.7</span> Exercise 3.7: Complete Analysis<a href="data-structures.html#exercise-3.7-complete-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Create a complete analysis pipeline:</p>
-<div class="sourceCode" id="cb460"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb460-1"><a href="data-structures.html#cb460-1" tabindex="-1"></a>games_data <span class="sc">%&gt;%</span></span>
-<span id="cb460-2"><a href="data-structures.html#cb460-2" tabindex="-1"></a>  <span class="fu">filter</span>() <span class="sc">%&gt;%</span>           <span class="co"># Only home games</span></span>
-<span id="cb460-3"><a href="data-structures.html#cb460-3" tabindex="-1"></a>  <span class="fu">mutate</span>() <span class="sc">%&gt;%</span>          <span class="co"># Add cumulative wins in game order</span></span>
-<span id="cb460-4"><a href="data-structures.html#cb460-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>() <span class="sc">%&gt;%</span>          <span class="co"># Keep relevant columns</span></span>
-<span id="cb460-5"><a href="data-structures.html#cb460-5" tabindex="-1"></a>  <span class="fu">arrange</span>()             <span class="co"># Sort by margin</span></span></code></pre></div>
+<div class="sourceCode" id="cb468"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb468-1"><a href="data-structures.html#cb468-1" tabindex="-1"></a>games_data <span class="sc">%&gt;%</span></span>
+<span id="cb468-2"><a href="data-structures.html#cb468-2" tabindex="-1"></a>  <span class="fu">filter</span>() <span class="sc">%&gt;%</span>           <span class="co"># Only home games</span></span>
+<span id="cb468-3"><a href="data-structures.html#cb468-3" tabindex="-1"></a>  <span class="fu">mutate</span>() <span class="sc">%&gt;%</span>          <span class="co"># Add cumulative wins in game order</span></span>
+<span id="cb468-4"><a href="data-structures.html#cb468-4" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>() <span class="sc">%&gt;%</span>          <span class="co"># Keep relevant columns</span></span>
+<span id="cb468-5"><a href="data-structures.html#cb468-5" tabindex="-1"></a>  <span class="fu">arrange</span>()             <span class="co"># Sort by margin</span></span></code></pre></div>
 <p>Fill in the pipeline to:</p>
 <ul>
 <li>Filter home games only</li>
