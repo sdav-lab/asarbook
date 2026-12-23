@@ -1813,13 +1813,13 @@ For each approach, explain when it&#39;s appropriate and list required packages.
 <li>Are variable names used correctly?</li>
 </ul>
 <p>Example issue:</p>
-<div class="sourceCode" id="cb1816"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1816-1"><a href="ai-integration.html#cb1816-1" tabindex="-1"></a><span class="co"># AI might suggest (WRONG):</span></span>
-<span id="cb1816-2"><a href="ai-integration.html#cb1816-2" tabindex="-1"></a>mean_points <span class="ot">&lt;-</span> <span class="fu">sum</span>(points)  <span class="co"># Missing division!</span></span>
-<span id="cb1816-3"><a href="ai-integration.html#cb1816-3" tabindex="-1"></a></span>
-<span id="cb1816-4"><a href="ai-integration.html#cb1816-4" tabindex="-1"></a><span class="co"># Should be:</span></span>
-<span id="cb1816-5"><a href="ai-integration.html#cb1816-5" tabindex="-1"></a>mean_points <span class="ot">&lt;-</span> <span class="fu">mean</span>(points)</span>
-<span id="cb1816-6"><a href="ai-integration.html#cb1816-6" tabindex="-1"></a><span class="co"># or</span></span>
-<span id="cb1816-7"><a href="ai-integration.html#cb1816-7" tabindex="-1"></a>mean_points <span class="ot">&lt;-</span> <span class="fu">sum</span>(points) <span class="sc">/</span> <span class="fu">length</span>(points)</span></code></pre></div>
+<div class="sourceCode" id="cb1817"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1817-1"><a href="ai-integration.html#cb1817-1" tabindex="-1"></a><span class="co"># AI might suggest (WRONG):</span></span>
+<span id="cb1817-2"><a href="ai-integration.html#cb1817-2" tabindex="-1"></a>mean_points <span class="ot">&lt;-</span> <span class="fu">sum</span>(points)  <span class="co"># Missing division!</span></span>
+<span id="cb1817-3"><a href="ai-integration.html#cb1817-3" tabindex="-1"></a></span>
+<span id="cb1817-4"><a href="ai-integration.html#cb1817-4" tabindex="-1"></a><span class="co"># Should be:</span></span>
+<span id="cb1817-5"><a href="ai-integration.html#cb1817-5" tabindex="-1"></a>mean_points <span class="ot">&lt;-</span> <span class="fu">mean</span>(points)</span>
+<span id="cb1817-6"><a href="ai-integration.html#cb1817-6" tabindex="-1"></a><span class="co"># or</span></span>
+<span id="cb1817-7"><a href="ai-integration.html#cb1817-7" tabindex="-1"></a>mean_points <span class="ot">&lt;-</span> <span class="fu">sum</span>(points) <span class="sc">/</span> <span class="fu">length</span>(points)</span></code></pre></div>
 <p><strong>2. Statistical Validity</strong></p>
 <p>Check:</p>
 <ul>
@@ -1845,8 +1845,8 @@ For each approach, explain when it&#39;s appropriate and list required packages.
 <li>Functions that don’t exist in your version</li>
 </ul>
 <p>Always check documentation:</p>
-<div class="sourceCode" id="cb1817"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1817-1"><a href="ai-integration.html#cb1817-1" tabindex="-1"></a>?function_name  <span class="co"># Check if function exists</span></span>
-<span id="cb1817-2"><a href="ai-integration.html#cb1817-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;packagename&quot;</span>)  <span class="co"># Check version</span></span></code></pre></div>
+<div class="sourceCode" id="cb1818"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1818-1"><a href="ai-integration.html#cb1818-1" tabindex="-1"></a>?function_name  <span class="co"># Check if function exists</span></span>
+<span id="cb1818-2"><a href="ai-integration.html#cb1818-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;packagename&quot;</span>)  <span class="co"># Check version</span></span></code></pre></div>
 <p><strong>5. Edge Cases</strong></p>
 <p>Test with:</p>
 <ul>
@@ -1860,22 +1860,22 @@ For each approach, explain when it&#39;s appropriate and list required packages.
 <div id="testing-strategy" class="section level3 hasAnchor" number="16.7.2">
 <h3><span class="header-section-number">16.7.2</span> Testing Strategy<a href="ai-integration.html#testing-strategy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Predict the answers for 10–0, 0–10 and 0–0 before running this chunk. A proposed solution treats zero losses as division by zero. Which quantity is actually in the denominator?</p>
-<div class="sourceCode" id="cb1818"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1818-1"><a href="ai-integration.html#cb1818-1" tabindex="-1"></a>calculate_win_percentage <span class="ot">&lt;-</span> <span class="cf">function</span>(wins, losses) {</span>
-<span id="cb1818-2"><a href="ai-integration.html#cb1818-2" tabindex="-1"></a>  count <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">is.numeric</span>(x) <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(x) <span class="sc">==</span> <span class="dv">1</span><span class="dt">L</span> <span class="sc">&amp;&amp;</span></span>
-<span id="cb1818-3"><a href="ai-integration.html#cb1818-3" tabindex="-1"></a>    <span class="fu">is.finite</span>(x) <span class="sc">&amp;&amp;</span> x <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> x <span class="sc">==</span> <span class="fu">floor</span>(x)</span>
-<span id="cb1818-4"><a href="ai-integration.html#cb1818-4" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">count</span>(wins) <span class="sc">||</span> <span class="sc">!</span><span class="fu">count</span>(losses)) <span class="fu">stop</span>(<span class="st">&quot;Use two nonnegative whole counts&quot;</span>)</span>
-<span id="cb1818-5"><a href="ai-integration.html#cb1818-5" tabindex="-1"></a>  games <span class="ot">&lt;-</span> <span class="fu">as.double</span>(wins) <span class="sc">+</span> losses</span>
-<span id="cb1818-6"><a href="ai-integration.html#cb1818-6" tabindex="-1"></a>  <span class="cf">if</span> (games <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="cn">NA_real_</span>)</span>
-<span id="cb1818-7"><a href="ai-integration.html#cb1818-7" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> wins <span class="sc">/</span> games</span>
-<span id="cb1818-8"><a href="ai-integration.html#cb1818-8" tabindex="-1"></a>}</span>
-<span id="cb1818-9"><a href="ai-integration.html#cb1818-9" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">calculate_win_percentage</span>(<span class="dv">10</span>, <span class="dv">0</span>) <span class="sc">==</span> <span class="dv">100</span>,</span>
-<span id="cb1818-10"><a href="ai-integration.html#cb1818-10" tabindex="-1"></a>          <span class="fu">calculate_win_percentage</span>(<span class="dv">0</span>, <span class="dv">10</span>) <span class="sc">==</span> <span class="dv">0</span>,</span>
-<span id="cb1818-11"><a href="ai-integration.html#cb1818-11" tabindex="-1"></a>          <span class="fu">is.na</span>(<span class="fu">calculate_win_percentage</span>(<span class="dv">0</span>, <span class="dv">0</span>)),</span>
-<span id="cb1818-12"><a href="ai-integration.html#cb1818-12" tabindex="-1"></a>          <span class="fu">calculate_win_percentage</span>(<span class="dv">3</span>, <span class="dv">1</span>) <span class="sc">==</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)))</span>
-<span id="cb1818-13"><a href="ai-integration.html#cb1818-13" tabindex="-1"></a><span class="cf">for</span> (bad <span class="cf">in</span> <span class="fu">list</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">1.5</span>, <span class="cn">NA</span>, <span class="st">&quot;2&quot;</span>, <span class="cn">Inf</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))) {</span>
-<span id="cb1818-14"><a href="ai-integration.html#cb1818-14" tabindex="-1"></a>  result <span class="ot">&lt;-</span> <span class="fu">try</span>(<span class="fu">calculate_win_percentage</span>(<span class="dv">10</span>, bad), <span class="at">silent =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1818-15"><a href="ai-integration.html#cb1818-15" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">inherits</span>(result, <span class="st">&quot;try-error&quot;</span>))</span>
-<span id="cb1818-16"><a href="ai-integration.html#cb1818-16" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb1819"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1819-1"><a href="ai-integration.html#cb1819-1" tabindex="-1"></a>calculate_win_percentage <span class="ot">&lt;-</span> <span class="cf">function</span>(wins, losses) {</span>
+<span id="cb1819-2"><a href="ai-integration.html#cb1819-2" tabindex="-1"></a>  count <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">is.numeric</span>(x) <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(x) <span class="sc">==</span> <span class="dv">1</span><span class="dt">L</span> <span class="sc">&amp;&amp;</span></span>
+<span id="cb1819-3"><a href="ai-integration.html#cb1819-3" tabindex="-1"></a>    <span class="fu">is.finite</span>(x) <span class="sc">&amp;&amp;</span> x <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> x <span class="sc">==</span> <span class="fu">floor</span>(x)</span>
+<span id="cb1819-4"><a href="ai-integration.html#cb1819-4" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">count</span>(wins) <span class="sc">||</span> <span class="sc">!</span><span class="fu">count</span>(losses)) <span class="fu">stop</span>(<span class="st">&quot;Use two nonnegative whole counts&quot;</span>)</span>
+<span id="cb1819-5"><a href="ai-integration.html#cb1819-5" tabindex="-1"></a>  games <span class="ot">&lt;-</span> <span class="fu">as.double</span>(wins) <span class="sc">+</span> losses</span>
+<span id="cb1819-6"><a href="ai-integration.html#cb1819-6" tabindex="-1"></a>  <span class="cf">if</span> (games <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(<span class="cn">NA_real_</span>)</span>
+<span id="cb1819-7"><a href="ai-integration.html#cb1819-7" tabindex="-1"></a>  <span class="dv">100</span> <span class="sc">*</span> wins <span class="sc">/</span> games</span>
+<span id="cb1819-8"><a href="ai-integration.html#cb1819-8" tabindex="-1"></a>}</span>
+<span id="cb1819-9"><a href="ai-integration.html#cb1819-9" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">calculate_win_percentage</span>(<span class="dv">10</span>, <span class="dv">0</span>) <span class="sc">==</span> <span class="dv">100</span>,</span>
+<span id="cb1819-10"><a href="ai-integration.html#cb1819-10" tabindex="-1"></a>          <span class="fu">calculate_win_percentage</span>(<span class="dv">0</span>, <span class="dv">10</span>) <span class="sc">==</span> <span class="dv">0</span>,</span>
+<span id="cb1819-11"><a href="ai-integration.html#cb1819-11" tabindex="-1"></a>          <span class="fu">is.na</span>(<span class="fu">calculate_win_percentage</span>(<span class="dv">0</span>, <span class="dv">0</span>)),</span>
+<span id="cb1819-12"><a href="ai-integration.html#cb1819-12" tabindex="-1"></a>          <span class="fu">calculate_win_percentage</span>(<span class="dv">3</span>, <span class="dv">1</span>) <span class="sc">==</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>)))</span>
+<span id="cb1819-13"><a href="ai-integration.html#cb1819-13" tabindex="-1"></a><span class="cf">for</span> (bad <span class="cf">in</span> <span class="fu">list</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="fl">1.5</span>, <span class="cn">NA</span>, <span class="st">&quot;2&quot;</span>, <span class="cn">Inf</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))) {</span>
+<span id="cb1819-14"><a href="ai-integration.html#cb1819-14" tabindex="-1"></a>  result <span class="ot">&lt;-</span> <span class="fu">try</span>(<span class="fu">calculate_win_percentage</span>(<span class="dv">10</span>, bad), <span class="at">silent =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1819-15"><a href="ai-integration.html#cb1819-15" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">inherits</span>(result, <span class="st">&quot;try-error&quot;</span>))</span>
+<span id="cb1819-16"><a href="ai-integration.html#cb1819-16" tabindex="-1"></a>}</span></code></pre></div>
 <p>A 3–1 record gives 3/4 or 75%. An undefeated team has 100% when it has played at least once. With no games, the denominator is zero. Log the incorrect suggestion, your correction and the test that distinguishes the cases.</p>
 </div>
 </div>
@@ -2008,55 +2008,55 @@ For each approach, explain when it&#39;s appropriate and list required packages.
 <li>Academic requirements</li>
 </ul>
 <p><strong>Template:</strong></p>
-<div class="sourceCode" id="cb1819"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1819-1"><a href="ai-integration.html#cb1819-1" tabindex="-1"></a><span class="fu"># AI Workflow Log</span></span>
-<span id="cb1819-2"><a href="ai-integration.html#cb1819-2" tabindex="-1"></a></span>
-<span id="cb1819-3"><a href="ai-integration.html#cb1819-3" tabindex="-1"></a><span class="fu">## Project: [Project Name]</span></span>
-<span id="cb1819-4"><a href="ai-integration.html#cb1819-4" tabindex="-1"></a><span class="fu">## Date: [Date]</span></span>
-<span id="cb1819-5"><a href="ai-integration.html#cb1819-5" tabindex="-1"></a><span class="fu">## Author: [Your Name]</span></span>
-<span id="cb1819-6"><a href="ai-integration.html#cb1819-6" tabindex="-1"></a></span>
-<span id="cb1819-7"><a href="ai-integration.html#cb1819-7" tabindex="-1"></a><span class="fu">### Session 1: Initial Data Exploration</span></span>
-<span id="cb1819-8"><a href="ai-integration.html#cb1819-8" tabindex="-1"></a></span>
-<span id="cb1819-9"><a href="ai-integration.html#cb1819-9" tabindex="-1"></a>**Query:** &quot;How do I handle missing values in R when calculating team averages?&quot;</span>
-<span id="cb1819-10"><a href="ai-integration.html#cb1819-10" tabindex="-1"></a></span>
-<span id="cb1819-11"><a href="ai-integration.html#cb1819-11" tabindex="-1"></a>**AI Platform:** chat assistant</span>
-<span id="cb1819-12"><a href="ai-integration.html#cb1819-12" tabindex="-1"></a></span>
-<span id="cb1819-13"><a href="ai-integration.html#cb1819-13" tabindex="-1"></a>**Response Summary:** Suggested three approaches:</span>
-<span id="cb1819-14"><a href="ai-integration.html#cb1819-14" tabindex="-1"></a><span class="ss">1. </span>na.rm = TRUE in mean()</span>
-<span id="cb1819-15"><a href="ai-integration.html#cb1819-15" tabindex="-1"></a><span class="ss">2. </span>na.omit() to remove rows</span>
-<span id="cb1819-16"><a href="ai-integration.html#cb1819-16" tabindex="-1"></a><span class="ss">3. </span>tidyr::drop_na() for tidyverse approach</span>
-<span id="cb1819-17"><a href="ai-integration.html#cb1819-17" tabindex="-1"></a></span>
-<span id="cb1819-18"><a href="ai-integration.html#cb1819-18" tabindex="-1"></a>**Action Taken:** Used na.rm = TRUE as data missingness was random</span>
-<span id="cb1819-19"><a href="ai-integration.html#cb1819-19" tabindex="-1"></a></span>
-<span id="cb1819-20"><a href="ai-integration.html#cb1819-20" tabindex="-1"></a>**Code Used:**</span>
-<span id="cb1819-21"><a href="ai-integration.html#cb1819-21" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb1819-22"><a href="ai-integration.html#cb1819-22" tabindex="-1"></a>team_avg <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
-<span id="cb1819-23"><a href="ai-integration.html#cb1819-23" tabindex="-1"></a>  <span class="fu">group_by</span>(team) <span class="sc">%&gt;%</span></span>
-<span id="cb1819-24"><a href="ai-integration.html#cb1819-24" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_points =</span> <span class="fu">mean</span>(points, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb1819-25"><a href="ai-integration.html#cb1819-25" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1819-26"><a href="ai-integration.html#cb1819-26" tabindex="-1"></a></span>
-<span id="cb1819-27"><a href="ai-integration.html#cb1819-27" tabindex="-1"></a>**Modifications Made:** Added check for minimum sample size</span>
-<span id="cb1819-28"><a href="ai-integration.html#cb1819-28" tabindex="-1"></a></span>
-<span id="cb1819-29"><a href="ai-integration.html#cb1819-29" tabindex="-1"></a>**Validation:** Manually calculated for one team to verify</span></code></pre></div>
+<div class="sourceCode" id="cb1820"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1820-1"><a href="ai-integration.html#cb1820-1" tabindex="-1"></a><span class="fu"># AI Workflow Log</span></span>
+<span id="cb1820-2"><a href="ai-integration.html#cb1820-2" tabindex="-1"></a></span>
+<span id="cb1820-3"><a href="ai-integration.html#cb1820-3" tabindex="-1"></a><span class="fu">## Project: [Project Name]</span></span>
+<span id="cb1820-4"><a href="ai-integration.html#cb1820-4" tabindex="-1"></a><span class="fu">## Date: [Date]</span></span>
+<span id="cb1820-5"><a href="ai-integration.html#cb1820-5" tabindex="-1"></a><span class="fu">## Author: [Your Name]</span></span>
+<span id="cb1820-6"><a href="ai-integration.html#cb1820-6" tabindex="-1"></a></span>
+<span id="cb1820-7"><a href="ai-integration.html#cb1820-7" tabindex="-1"></a><span class="fu">### Session 1: Initial Data Exploration</span></span>
+<span id="cb1820-8"><a href="ai-integration.html#cb1820-8" tabindex="-1"></a></span>
+<span id="cb1820-9"><a href="ai-integration.html#cb1820-9" tabindex="-1"></a>**Query:** &quot;How do I handle missing values in R when calculating team averages?&quot;</span>
+<span id="cb1820-10"><a href="ai-integration.html#cb1820-10" tabindex="-1"></a></span>
+<span id="cb1820-11"><a href="ai-integration.html#cb1820-11" tabindex="-1"></a>**AI Platform:** chat assistant</span>
+<span id="cb1820-12"><a href="ai-integration.html#cb1820-12" tabindex="-1"></a></span>
+<span id="cb1820-13"><a href="ai-integration.html#cb1820-13" tabindex="-1"></a>**Response Summary:** Suggested three approaches:</span>
+<span id="cb1820-14"><a href="ai-integration.html#cb1820-14" tabindex="-1"></a><span class="ss">1. </span>na.rm = TRUE in mean()</span>
+<span id="cb1820-15"><a href="ai-integration.html#cb1820-15" tabindex="-1"></a><span class="ss">2. </span>na.omit() to remove rows</span>
+<span id="cb1820-16"><a href="ai-integration.html#cb1820-16" tabindex="-1"></a><span class="ss">3. </span>tidyr::drop_na() for tidyverse approach</span>
+<span id="cb1820-17"><a href="ai-integration.html#cb1820-17" tabindex="-1"></a></span>
+<span id="cb1820-18"><a href="ai-integration.html#cb1820-18" tabindex="-1"></a>**Action Taken:** Used na.rm = TRUE as data missingness was random</span>
+<span id="cb1820-19"><a href="ai-integration.html#cb1820-19" tabindex="-1"></a></span>
+<span id="cb1820-20"><a href="ai-integration.html#cb1820-20" tabindex="-1"></a>**Code Used:**</span>
+<span id="cb1820-21"><a href="ai-integration.html#cb1820-21" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb1820-22"><a href="ai-integration.html#cb1820-22" tabindex="-1"></a>team_avg <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span></span>
+<span id="cb1820-23"><a href="ai-integration.html#cb1820-23" tabindex="-1"></a>  <span class="fu">group_by</span>(team) <span class="sc">%&gt;%</span></span>
+<span id="cb1820-24"><a href="ai-integration.html#cb1820-24" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_points =</span> <span class="fu">mean</span>(points, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1820-25"><a href="ai-integration.html#cb1820-25" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1820-26"><a href="ai-integration.html#cb1820-26" tabindex="-1"></a></span>
+<span id="cb1820-27"><a href="ai-integration.html#cb1820-27" tabindex="-1"></a>**Modifications Made:** Added check for minimum sample size</span>
+<span id="cb1820-28"><a href="ai-integration.html#cb1820-28" tabindex="-1"></a></span>
+<span id="cb1820-29"><a href="ai-integration.html#cb1820-29" tabindex="-1"></a>**Validation:** Manually calculated for one team to verify</span></code></pre></div>
 </div>
 <div id="version-control-with-ai" class="section level3 hasAnchor" number="16.9.2">
 <h3><span class="header-section-number">16.9.2</span> Version Control with AI<a href="ai-integration.html#version-control-with-ai" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><strong>Best practice with Git:</strong></p>
-<div class="sourceCode" id="cb1820"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1820-1"><a href="ai-integration.html#cb1820-1" tabindex="-1"></a><span class="co"># Commit message format</span></span>
-<span id="cb1820-2"><a href="ai-integration.html#cb1820-2" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add attendance prediction model</span></span>
-<span id="cb1820-3"><a href="ai-integration.html#cb1820-3" tabindex="-1"></a></span>
-<span id="cb1820-4"><a href="ai-integration.html#cb1820-4" tabindex="-1"></a><span class="st">- Fit a linear regression to predict the number of fans per game</span></span>
-<span id="cb1820-5"><a href="ai-integration.html#cb1820-5" tabindex="-1"></a><span class="st">- Used ChatGPT to debug glm syntax error</span></span>
-<span id="cb1820-6"><a href="ai-integration.html#cb1820-6" tabindex="-1"></a><span class="st">- Validated predictions against test set</span></span>
-<span id="cb1820-7"><a href="ai-integration.html#cb1820-7" tabindex="-1"></a><span class="st">- All AI-suggested code reviewed and tested&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb1821"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1821-1"><a href="ai-integration.html#cb1821-1" tabindex="-1"></a><span class="co"># Commit message format</span></span>
+<span id="cb1821-2"><a href="ai-integration.html#cb1821-2" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add attendance prediction model</span></span>
+<span id="cb1821-3"><a href="ai-integration.html#cb1821-3" tabindex="-1"></a></span>
+<span id="cb1821-4"><a href="ai-integration.html#cb1821-4" tabindex="-1"></a><span class="st">- Fit a linear regression to predict the number of fans per game</span></span>
+<span id="cb1821-5"><a href="ai-integration.html#cb1821-5" tabindex="-1"></a><span class="st">- Used ChatGPT to debug glm syntax error</span></span>
+<span id="cb1821-6"><a href="ai-integration.html#cb1821-6" tabindex="-1"></a><span class="st">- Validated predictions against test set</span></span>
+<span id="cb1821-7"><a href="ai-integration.html#cb1821-7" tabindex="-1"></a><span class="st">- All AI-suggested code reviewed and tested&quot;</span></span></code></pre></div>
 <p><strong>Comments in code:</strong></p>
-<div class="sourceCode" id="cb1821"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1821-1"><a href="ai-integration.html#cb1821-1" tabindex="-1"></a><span class="co"># Calculate home court advantage</span></span>
-<span id="cb1821-2"><a href="ai-integration.html#cb1821-2" tabindex="-1"></a><span class="co"># Approach suggested by Claude (2024-01-15)</span></span>
-<span id="cb1821-3"><a href="ai-integration.html#cb1821-3" tabindex="-1"></a><span class="co"># Modified to handle neutral site games</span></span>
-<span id="cb1821-4"><a href="ai-integration.html#cb1821-4" tabindex="-1"></a>home_advantage <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
-<span id="cb1821-5"><a href="ai-integration.html#cb1821-5" tabindex="-1"></a>  location <span class="sc">==</span> <span class="st">&quot;Home&quot;</span>,</span>
-<span id="cb1821-6"><a href="ai-integration.html#cb1821-6" tabindex="-1"></a>  <span class="dv">5</span>,  <span class="co"># Points advantage (literature suggests 3-5)</span></span>
-<span id="cb1821-7"><a href="ai-integration.html#cb1821-7" tabindex="-1"></a>  <span class="fu">ifelse</span>(location <span class="sc">==</span> <span class="st">&quot;Away&quot;</span>, <span class="sc">-</span><span class="dv">5</span>, <span class="dv">0</span>)  <span class="co"># Added neutral site handling</span></span>
-<span id="cb1821-8"><a href="ai-integration.html#cb1821-8" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb1822"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1822-1"><a href="ai-integration.html#cb1822-1" tabindex="-1"></a><span class="co"># Calculate home court advantage</span></span>
+<span id="cb1822-2"><a href="ai-integration.html#cb1822-2" tabindex="-1"></a><span class="co"># Approach suggested by Claude (2024-01-15)</span></span>
+<span id="cb1822-3"><a href="ai-integration.html#cb1822-3" tabindex="-1"></a><span class="co"># Modified to handle neutral site games</span></span>
+<span id="cb1822-4"><a href="ai-integration.html#cb1822-4" tabindex="-1"></a>home_advantage <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb1822-5"><a href="ai-integration.html#cb1822-5" tabindex="-1"></a>  location <span class="sc">==</span> <span class="st">&quot;Home&quot;</span>,</span>
+<span id="cb1822-6"><a href="ai-integration.html#cb1822-6" tabindex="-1"></a>  <span class="dv">5</span>,  <span class="co"># Points advantage (literature suggests 3-5)</span></span>
+<span id="cb1822-7"><a href="ai-integration.html#cb1822-7" tabindex="-1"></a>  <span class="fu">ifelse</span>(location <span class="sc">==</span> <span class="st">&quot;Away&quot;</span>, <span class="sc">-</span><span class="dv">5</span>, <span class="dv">0</span>)  <span class="co"># Added neutral site handling</span></span>
+<span id="cb1822-8"><a href="ai-integration.html#cb1822-8" tabindex="-1"></a>)</span></code></pre></div>
 </div>
 </div>
 <div id="real-world-workflow-examples" class="section level2 hasAnchor" number="16.10">
@@ -2124,11 +2124,11 @@ What&#39;s wrong?&quot;</code></pre>
 <li><p><strong>Understand the explanation</strong> - why is the error occurring?</p></li>
 <li><p><strong>Apply the fix:</strong></p></li>
 </ol>
-<div class="sourceCode" id="cb1826"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1826-1"><a href="ai-integration.html#cb1826-1" tabindex="-1"></a><span class="co"># AI explains: need to calculate total games first</span></span>
-<span id="cb1826-2"><a href="ai-integration.html#cb1826-2" tabindex="-1"></a>data <span class="sc">%&gt;%</span></span>
-<span id="cb1826-3"><a href="ai-integration.html#cb1826-3" tabindex="-1"></a>  <span class="fu">filter</span>(season <span class="sc">==</span> <span class="dv">2023</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1826-4"><a href="ai-integration.html#cb1826-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">games =</span> wins <span class="sc">+</span> losses,</span>
-<span id="cb1826-5"><a href="ai-integration.html#cb1826-5" tabindex="-1"></a>         <span class="at">win_pct =</span> <span class="fu">ifelse</span>(games <span class="sc">&gt;</span> <span class="dv">0</span>, wins <span class="sc">/</span> games, <span class="cn">NA_real_</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb1827"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1827-1"><a href="ai-integration.html#cb1827-1" tabindex="-1"></a><span class="co"># AI explains: need to calculate total games first</span></span>
+<span id="cb1827-2"><a href="ai-integration.html#cb1827-2" tabindex="-1"></a>data <span class="sc">%&gt;%</span></span>
+<span id="cb1827-3"><a href="ai-integration.html#cb1827-3" tabindex="-1"></a>  <span class="fu">filter</span>(season <span class="sc">==</span> <span class="dv">2023</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1827-4"><a href="ai-integration.html#cb1827-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">games =</span> wins <span class="sc">+</span> losses,</span>
+<span id="cb1827-5"><a href="ai-integration.html#cb1827-5" tabindex="-1"></a>         <span class="at">win_pct =</span> <span class="fu">ifelse</span>(games <span class="sc">&gt;</span> <span class="dv">0</span>, wins <span class="sc">/</span> games, <span class="cn">NA_real_</span>))</span></code></pre></div>
 <ol start="4" style="list-style-type: decimal">
 <li><strong>Learn the pattern</strong> - remember for future similar issues</li>
 </ol>
@@ -2352,16 +2352,16 @@ Fourth query: &quot;Style it for publication with custom theme&quot;</code></pre
 <div id="exercise-2-code-review" class="section level3 hasAnchor" number="16.15.2">
 <h3><span class="header-section-number">16.15.2</span> Exercise 2: Code Review<a href="ai-integration.html#exercise-2-code-review" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>An AI generated this code. Identify issues and fix them:</p>
-<div class="sourceCode" id="cb1830"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1830-1"><a href="ai-integration.html#cb1830-1" tabindex="-1"></a><span class="co"># Calculate player efficiency rating</span></span>
-<span id="cb1830-2"><a href="ai-integration.html#cb1830-2" tabindex="-1"></a>data <span class="sc">%&gt;%</span></span>
-<span id="cb1830-3"><a href="ai-integration.html#cb1830-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">PER =</span> (points <span class="sc">+</span> rebounds <span class="sc">+</span> assists) <span class="sc">/</span> games_played)</span></code></pre></div>
+<div class="sourceCode" id="cb1831"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1831-1"><a href="ai-integration.html#cb1831-1" tabindex="-1"></a><span class="co"># Calculate player efficiency rating</span></span>
+<span id="cb1831-2"><a href="ai-integration.html#cb1831-2" tabindex="-1"></a>data <span class="sc">%&gt;%</span></span>
+<span id="cb1831-3"><a href="ai-integration.html#cb1831-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">PER =</span> (points <span class="sc">+</span> rebounds <span class="sc">+</span> assists) <span class="sc">/</span> games_played)</span></code></pre></div>
 <p>What assumptions does this make? What’s missing?</p>
 </div>
 <div id="exercise-3-verification-practice" class="section level3 hasAnchor" number="16.15.3">
 <h3><span class="header-section-number">16.15.3</span> Exercise 3: Verification Practice<a href="ai-integration.html#exercise-3-verification-practice" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>AI suggested this analysis approach. Verify if it’s appropriate:</p>
-<div class="sourceCode" id="cb1831"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1831-1"><a href="ai-integration.html#cb1831-1" tabindex="-1"></a><span class="co"># Compare home vs away performance</span></span>
-<span id="cb1831-2"><a href="ai-integration.html#cb1831-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points)</span></code></pre></div>
+<div class="sourceCode" id="cb1832"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1832-1"><a href="ai-integration.html#cb1832-1" tabindex="-1"></a><span class="co"># Compare home vs away performance</span></span>
+<span id="cb1832-2"><a href="ai-integration.html#cb1832-2" tabindex="-1"></a><span class="fu">t.test</span>(home_points, away_points)</span></code></pre></div>
 <p>What should you check before running this? What assumptions need verification?</p>
 </div>
 <div id="exercise-4-workflow-documentation" class="section level3 hasAnchor" number="16.15.4">
@@ -2456,24 +2456,24 @@ Suggest:
 <li><strong>Meaningfulness:</strong> Simple sum doesn’t account for different stat importance</li>
 </ol>
 <p>A simple per-game total can illustrate missing data. Call it what it measures. Official Player Efficiency Rating uses additional statistics and adjustments for pace and league performance.</p>
-<div class="sourceCode" id="cb1836"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1836-1"><a href="ai-integration.html#cb1836-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1836-2"><a href="ai-integration.html#cb1836-2" tabindex="-1"></a>example_players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb1836-3"><a href="ai-integration.html#cb1836-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="cn">NA</span>, <span class="dv">15</span>), <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">4</span>),</span>
-<span id="cb1836-4"><a href="ai-integration.html#cb1836-4" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">1</span>), <span class="at">games_played =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="cn">NA</span>)</span>
-<span id="cb1836-5"><a href="ai-integration.html#cb1836-5" tabindex="-1"></a>)</span>
-<span id="cb1836-6"><a href="ai-integration.html#cb1836-6" tabindex="-1"></a>checked_players <span class="ot">&lt;-</span> example_players <span class="sc">%&gt;%</span></span>
-<span id="cb1836-7"><a href="ai-integration.html#cb1836-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total_per_game =</span> <span class="fu">if_else</span>(</span>
-<span id="cb1836-8"><a href="ai-integration.html#cb1836-8" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(games_played) <span class="sc">&amp;</span> games_played <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
-<span id="cb1836-9"><a href="ai-integration.html#cb1836-9" tabindex="-1"></a>    (points <span class="sc">+</span> rebounds <span class="sc">+</span> assists) <span class="sc">/</span> games_played,</span>
-<span id="cb1836-10"><a href="ai-integration.html#cb1836-10" tabindex="-1"></a>    <span class="cn">NA_real_</span></span>
-<span id="cb1836-11"><a href="ai-integration.html#cb1836-11" tabindex="-1"></a>  ))</span>
-<span id="cb1836-12"><a href="ai-integration.html#cb1836-12" tabindex="-1"></a>checked_players</span></code></pre></div>
+<div class="sourceCode" id="cb1837"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1837-1"><a href="ai-integration.html#cb1837-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1837-2"><a href="ai-integration.html#cb1837-2" tabindex="-1"></a>example_players <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1837-3"><a href="ai-integration.html#cb1837-3" tabindex="-1"></a>  <span class="at">points =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">0</span>, <span class="cn">NA</span>, <span class="dv">15</span>), <span class="at">rebounds =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">0</span>, <span class="dv">6</span>, <span class="dv">4</span>),</span>
+<span id="cb1837-4"><a href="ai-integration.html#cb1837-4" tabindex="-1"></a>  <span class="at">assists =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">1</span>), <span class="at">games_played =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">2</span>, <span class="cn">NA</span>)</span>
+<span id="cb1837-5"><a href="ai-integration.html#cb1837-5" tabindex="-1"></a>)</span>
+<span id="cb1837-6"><a href="ai-integration.html#cb1837-6" tabindex="-1"></a>checked_players <span class="ot">&lt;-</span> example_players <span class="sc">%&gt;%</span></span>
+<span id="cb1837-7"><a href="ai-integration.html#cb1837-7" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">total_per_game =</span> <span class="fu">if_else</span>(</span>
+<span id="cb1837-8"><a href="ai-integration.html#cb1837-8" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(games_played) <span class="sc">&amp;</span> games_played <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb1837-9"><a href="ai-integration.html#cb1837-9" tabindex="-1"></a>    (points <span class="sc">+</span> rebounds <span class="sc">+</span> assists) <span class="sc">/</span> games_played,</span>
+<span id="cb1837-10"><a href="ai-integration.html#cb1837-10" tabindex="-1"></a>    <span class="cn">NA_real_</span></span>
+<span id="cb1837-11"><a href="ai-integration.html#cb1837-11" tabindex="-1"></a>  ))</span>
+<span id="cb1837-12"><a href="ai-integration.html#cb1837-12" tabindex="-1"></a>checked_players</span></code></pre></div>
 <pre><code>##   points rebounds assists games_played total_per_game
 ## 1     30        8       4            2             21
 ## 2      0        0       0            0             NA
 ## 3     NA        6       3            2             NA
 ## 4     15        4       1           NA             NA</code></pre>
-<div class="sourceCode" id="cb1838"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1838-1"><a href="ai-integration.html#cb1838-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(checked_players<span class="sc">$</span>total_per_game, <span class="fu">c</span>(<span class="dv">21</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>)))</span></code></pre></div>
+<div class="sourceCode" id="cb1839"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1839-1"><a href="ai-integration.html#cb1839-1" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(checked_players<span class="sc">$</span>total_per_game, <span class="fu">c</span>(<span class="dv">21</span>, <span class="cn">NA</span>, <span class="cn">NA</span>, <span class="cn">NA</span>)))</span></code></pre></div>
 <p><strong>Questions to ask:</strong></p>
 <ul>
 <li>Is this the official PER formula? (No)</li>
@@ -2485,12 +2485,12 @@ Suggest:
 <div id="solution-3-verification-practice" class="section level3 hasAnchor" number="16.16.3">
 <h3><span class="header-section-number">16.16.3</span> Solution 3: Verification Practice<a href="ai-integration.html#solution-3-verification-practice" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The same team playing at home and away does not establish a pair. Identify matches by design, such as one home and one away game against each of several distinct opponents. Verify the IDs and the order, then inspect the paired differences. Repeated games within teams may require a model for dependence.</p>
-<div class="sourceCode" id="cb1839"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1839-1"><a href="ai-integration.html#cb1839-1" tabindex="-1"></a>matched <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">opponent =</span> letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="at">home =</span> <span class="fu">c</span>(<span class="dv">72</span>,<span class="dv">88</span>,<span class="dv">66</span>,<span class="dv">91</span>,<span class="dv">78</span>,<span class="dv">83</span>),</span>
-<span id="cb1839-2"><a href="ai-integration.html#cb1839-2" tabindex="-1"></a>                      <span class="at">away =</span> <span class="fu">c</span>(<span class="dv">70</span>,<span class="dv">81</span>,<span class="dv">69</span>,<span class="dv">83</span>,<span class="dv">75</span>,<span class="dv">82</span>))</span>
-<span id="cb1839-3"><a href="ai-integration.html#cb1839-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(matched<span class="sc">$</span>opponent), <span class="sc">!</span><span class="fu">anyNA</span>(matched))</span>
-<span id="cb1839-4"><a href="ai-integration.html#cb1839-4" tabindex="-1"></a>matched<span class="sc">$</span>home <span class="sc">-</span> matched<span class="sc">$</span>away</span></code></pre></div>
+<div class="sourceCode" id="cb1840"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1840-1"><a href="ai-integration.html#cb1840-1" tabindex="-1"></a>matched <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">opponent =</span> letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="at">home =</span> <span class="fu">c</span>(<span class="dv">72</span>,<span class="dv">88</span>,<span class="dv">66</span>,<span class="dv">91</span>,<span class="dv">78</span>,<span class="dv">83</span>),</span>
+<span id="cb1840-2"><a href="ai-integration.html#cb1840-2" tabindex="-1"></a>                      <span class="at">away =</span> <span class="fu">c</span>(<span class="dv">70</span>,<span class="dv">81</span>,<span class="dv">69</span>,<span class="dv">83</span>,<span class="dv">75</span>,<span class="dv">82</span>))</span>
+<span id="cb1840-3"><a href="ai-integration.html#cb1840-3" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(matched<span class="sc">$</span>opponent), <span class="sc">!</span><span class="fu">anyNA</span>(matched))</span>
+<span id="cb1840-4"><a href="ai-integration.html#cb1840-4" tabindex="-1"></a>matched<span class="sc">$</span>home <span class="sc">-</span> matched<span class="sc">$</span>away</span></code></pre></div>
 <pre><code>## [1]  2  7 -3  8  3  1</code></pre>
-<div class="sourceCode" id="cb1841"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1841-1"><a href="ai-integration.html#cb1841-1" tabindex="-1"></a><span class="fu">t.test</span>(matched<span class="sc">$</span>home, matched<span class="sc">$</span>away, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1842"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1842-1"><a href="ai-integration.html#cb1842-1" tabindex="-1"></a><span class="fu">t.test</span>(matched<span class="sc">$</span>home, matched<span class="sc">$</span>away, <span class="at">paired =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 <pre><code>## 
 ##  Paired t-test
 ## 
@@ -2506,63 +2506,64 @@ Suggest:
 </div>
 <div id="solution-4-workflow-documentation" class="section level3 hasAnchor" number="16.16.4">
 <h3><span class="header-section-number">16.16.4</span> Solution 4: Workflow Documentation<a href="ai-integration.html#solution-4-workflow-documentation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p><strong>Example AI Workflow Log Entry:</strong></p>
-<div class="sourceCode" id="cb1843"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1843-1"><a href="ai-integration.html#cb1843-1" tabindex="-1"></a><span class="fu">## Session: Building Attendance Prediction Model</span></span>
-<span id="cb1843-2"><a href="ai-integration.html#cb1843-2" tabindex="-1"></a>**Date:** 2024-01-15</span>
-<span id="cb1843-3"><a href="ai-integration.html#cb1843-3" tabindex="-1"></a>**Project:** UNF Basketball Attendance Analysis</span>
-<span id="cb1843-4"><a href="ai-integration.html#cb1843-4" tabindex="-1"></a>**AI Tool:** chat assistant</span>
-<span id="cb1843-5"><a href="ai-integration.html#cb1843-5" tabindex="-1"></a></span>
-<span id="cb1843-6"><a href="ai-integration.html#cb1843-6" tabindex="-1"></a><span class="fu">### Query 1: Model Selection</span></span>
-<span id="cb1843-7"><a href="ai-integration.html#cb1843-7" tabindex="-1"></a>**Prompt:** &quot;I want to predict basketball game attendance (continuous variable)</span>
-<span id="cb1843-8"><a href="ai-integration.html#cb1843-8" tabindex="-1"></a>based on: day of week, opponent ranking, weather, promotions. What regression</span>
-<span id="cb1843-9"><a href="ai-integration.html#cb1843-9" tabindex="-1"></a>approach should I use and why?&quot;</span>
-<span id="cb1843-10"><a href="ai-integration.html#cb1843-10" tabindex="-1"></a></span>
-<span id="cb1843-11"><a href="ai-integration.html#cb1843-11" tabindex="-1"></a>**Response Summary:**</span>
-<span id="cb1843-12"><a href="ai-integration.html#cb1843-12" tabindex="-1"></a><span class="ss">- </span>Suggested multiple linear regression as starting point</span>
-<span id="cb1843-13"><a href="ai-integration.html#cb1843-13" tabindex="-1"></a><span class="ss">- </span>Mentioned possible alternatives: random forest, gradient boosting</span>
-<span id="cb1843-14"><a href="ai-integration.html#cb1843-14" tabindex="-1"></a><span class="ss">- </span>Recommended checking for non-linear relationships</span>
-<span id="cb1843-15"><a href="ai-integration.html#cb1843-15" tabindex="-1"></a></span>
-<span id="cb1843-16"><a href="ai-integration.html#cb1843-16" tabindex="-1"></a>**Action:** Implemented linear regression first to establish baseline</span>
-<span id="cb1843-17"><a href="ai-integration.html#cb1843-17" tabindex="-1"></a></span>
-<span id="cb1843-18"><a href="ai-integration.html#cb1843-18" tabindex="-1"></a><span class="fu">### Query 2: Feature Engineering</span></span>
-<span id="cb1843-19"><a href="ai-integration.html#cb1843-19" tabindex="-1"></a>**Prompt:** &quot;Should I convert day_of_week to dummy variables or keep as factor?</span>
-<span id="cb1843-20"><a href="ai-integration.html#cb1843-20" tabindex="-1"></a>How should I handle opponent ranking?&quot;</span>
-<span id="cb1843-21"><a href="ai-integration.html#cb1843-21" tabindex="-1"></a></span>
-<span id="cb1843-22"><a href="ai-integration.html#cb1843-22" tabindex="-1"></a>**Response Summary:**</span>
-<span id="cb1843-23"><a href="ai-integration.html#cb1843-23" tabindex="-1"></a><span class="ss">- </span>R handles factors automatically in lm()</span>
-<span id="cb1843-24"><a href="ai-integration.html#cb1843-24" tabindex="-1"></a><span class="ss">- </span>Suggested checking if opponent rank has linear relationship</span>
-<span id="cb1843-25"><a href="ai-integration.html#cb1843-25" tabindex="-1"></a><span class="ss">- </span>Recommended trying polynomial terms if non-linear</span>
-<span id="cb1843-26"><a href="ai-integration.html#cb1843-26" tabindex="-1"></a></span>
-<span id="cb1843-27"><a href="ai-integration.html#cb1843-27" tabindex="-1"></a>**Code Used:**</span>
-<span id="cb1843-28"><a href="ai-integration.html#cb1843-28" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb1843-29"><a href="ai-integration.html#cb1843-29" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(attendance <span class="sc">~</span> day_of_week <span class="sc">+</span> <span class="fu">poly</span>(opponent_rank, <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb1843-30"><a href="ai-integration.html#cb1843-30" tabindex="-1"></a>               weather <span class="sc">+</span> has_promotion,</span>
-<span id="cb1843-31"><a href="ai-integration.html#cb1843-31" tabindex="-1"></a>            <span class="at">data =</span> train_data)</span>
-<span id="cb1843-32"><a href="ai-integration.html#cb1843-32" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1843-33"><a href="ai-integration.html#cb1843-33" tabindex="-1"></a></span>
-<span id="cb1843-34"><a href="ai-integration.html#cb1843-34" tabindex="-1"></a>**Modifications:**</span>
-<span id="cb1843-35"><a href="ai-integration.html#cb1843-35" tabindex="-1"></a><span class="ss">- </span>Added poly() for opponent_rank after seeing curved relationship in scatter plot</span>
-<span id="cb1843-36"><a href="ai-integration.html#cb1843-36" tabindex="-1"></a><span class="ss">- </span>Tested degree 2 vs 3, chose 2 based on AIC</span>
-<span id="cb1843-37"><a href="ai-integration.html#cb1843-37" tabindex="-1"></a></span>
-<span id="cb1843-38"><a href="ai-integration.html#cb1843-38" tabindex="-1"></a>**Validation:**</span>
-<span id="cb1843-39"><a href="ai-integration.html#cb1843-39" tabindex="-1"></a><span class="ss">- </span>Test RMSE: 245 fans</span>
-<span id="cb1843-40"><a href="ai-integration.html#cb1843-40" tabindex="-1"></a><span class="ss">- </span>R-squared: 0.73</span>
-<span id="cb1843-41"><a href="ai-integration.html#cb1843-41" tabindex="-1"></a><span class="ss">- </span>Residuals appear normally distributed</span>
-<span id="cb1843-42"><a href="ai-integration.html#cb1843-42" tabindex="-1"></a></span>
-<span id="cb1843-43"><a href="ai-integration.html#cb1843-43" tabindex="-1"></a><span class="fu">### Query 3: Interpretation Help</span></span>
-<span id="cb1843-44"><a href="ai-integration.html#cb1843-44" tabindex="-1"></a>**Prompt:** &quot;How do I interpret this coefficient for day_of_weekSaturday: 156.3?&quot;</span>
-<span id="cb1843-45"><a href="ai-integration.html#cb1843-45" tabindex="-1"></a></span>
-<span id="cb1843-46"><a href="ai-integration.html#cb1843-46" tabindex="-1"></a>**Response Summary:**</span>
-<span id="cb1843-47"><a href="ai-integration.html#cb1843-47" tabindex="-1"></a><span class="ss">- </span>Interpreted each day relative to Tuesday, the reference day in the attendance case.</span>
-<span id="cb1843-48"><a href="ai-integration.html#cb1843-48" tabindex="-1"></a><span class="ss">- </span>All else equal, Saturday games have ~156 more attendees</span>
-<span id="cb1843-49"><a href="ai-integration.html#cb1843-49" tabindex="-1"></a></span>
-<span id="cb1843-50"><a href="ai-integration.html#cb1843-50" tabindex="-1"></a>**Notes:** Verified this made intuitive sense given our data</span>
-<span id="cb1843-51"><a href="ai-integration.html#cb1843-51" tabindex="-1"></a></span>
-<span id="cb1843-52"><a href="ai-integration.html#cb1843-52" tabindex="-1"></a><span class="fu">### Lessons Learned:</span></span>
-<span id="cb1843-53"><a href="ai-integration.html#cb1843-53" tabindex="-1"></a><span class="ss">1. </span>AI correctly suggested starting simple (linear model)</span>
-<span id="cb1843-54"><a href="ai-integration.html#cb1843-54" tabindex="-1"></a><span class="ss">2. </span>Polynomial suggestion was helpful for non-linear relationship</span>
-<span id="cb1843-55"><a href="ai-integration.html#cb1843-55" tabindex="-1"></a><span class="ss">3. </span>Still needed to verify assumptions myself</span>
-<span id="cb1843-56"><a href="ai-integration.html#cb1843-56" tabindex="-1"></a><span class="ss">4. </span>Interpretation guidance helped communicate results clearly</span></code></pre></div>
+<p>This fictional log uses a separate attendance dataset. It records an opponent ranking (<code>opponent_rank</code>) and a promotion indicator (<code>has_promotion</code>). The coefficients and test results below belong to this example. To reproduce Chapter 15, use that chapter’s data and model formula.</p>
+<div class="sourceCode" id="cb1844"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1844-1"><a href="ai-integration.html#cb1844-1" tabindex="-1"></a><span class="fu">## Session: Building Attendance Prediction Model</span></span>
+<span id="cb1844-2"><a href="ai-integration.html#cb1844-2" tabindex="-1"></a>**Date:** 2024-01-15</span>
+<span id="cb1844-3"><a href="ai-integration.html#cb1844-3" tabindex="-1"></a>**Project:** UNF Basketball Attendance Analysis</span>
+<span id="cb1844-4"><a href="ai-integration.html#cb1844-4" tabindex="-1"></a>**AI Tool:** chat assistant</span>
+<span id="cb1844-5"><a href="ai-integration.html#cb1844-5" tabindex="-1"></a></span>
+<span id="cb1844-6"><a href="ai-integration.html#cb1844-6" tabindex="-1"></a><span class="fu">### Query 1: Model Selection</span></span>
+<span id="cb1844-7"><a href="ai-integration.html#cb1844-7" tabindex="-1"></a>**Prompt:** &quot;I want to predict basketball game attendance (continuous variable)</span>
+<span id="cb1844-8"><a href="ai-integration.html#cb1844-8" tabindex="-1"></a>based on: day of week, opponent ranking, weather, promotions. What regression</span>
+<span id="cb1844-9"><a href="ai-integration.html#cb1844-9" tabindex="-1"></a>approach should I use and why?&quot;</span>
+<span id="cb1844-10"><a href="ai-integration.html#cb1844-10" tabindex="-1"></a></span>
+<span id="cb1844-11"><a href="ai-integration.html#cb1844-11" tabindex="-1"></a>**Response Summary:**</span>
+<span id="cb1844-12"><a href="ai-integration.html#cb1844-12" tabindex="-1"></a><span class="ss">- </span>Suggested multiple linear regression as starting point</span>
+<span id="cb1844-13"><a href="ai-integration.html#cb1844-13" tabindex="-1"></a><span class="ss">- </span>Mentioned possible alternatives: random forest, gradient boosting</span>
+<span id="cb1844-14"><a href="ai-integration.html#cb1844-14" tabindex="-1"></a><span class="ss">- </span>Recommended checking for non-linear relationships</span>
+<span id="cb1844-15"><a href="ai-integration.html#cb1844-15" tabindex="-1"></a></span>
+<span id="cb1844-16"><a href="ai-integration.html#cb1844-16" tabindex="-1"></a>**Action:** Implemented linear regression first to establish baseline</span>
+<span id="cb1844-17"><a href="ai-integration.html#cb1844-17" tabindex="-1"></a></span>
+<span id="cb1844-18"><a href="ai-integration.html#cb1844-18" tabindex="-1"></a><span class="fu">### Query 2: Feature Engineering</span></span>
+<span id="cb1844-19"><a href="ai-integration.html#cb1844-19" tabindex="-1"></a>**Prompt:** &quot;Should I convert day_of_week to dummy variables or keep as factor?</span>
+<span id="cb1844-20"><a href="ai-integration.html#cb1844-20" tabindex="-1"></a>How should I handle opponent ranking?&quot;</span>
+<span id="cb1844-21"><a href="ai-integration.html#cb1844-21" tabindex="-1"></a></span>
+<span id="cb1844-22"><a href="ai-integration.html#cb1844-22" tabindex="-1"></a>**Response Summary:**</span>
+<span id="cb1844-23"><a href="ai-integration.html#cb1844-23" tabindex="-1"></a><span class="ss">- </span>R handles factors automatically in lm()</span>
+<span id="cb1844-24"><a href="ai-integration.html#cb1844-24" tabindex="-1"></a><span class="ss">- </span>Suggested checking if opponent rank has linear relationship</span>
+<span id="cb1844-25"><a href="ai-integration.html#cb1844-25" tabindex="-1"></a><span class="ss">- </span>Recommended trying polynomial terms if non-linear</span>
+<span id="cb1844-26"><a href="ai-integration.html#cb1844-26" tabindex="-1"></a></span>
+<span id="cb1844-27"><a href="ai-integration.html#cb1844-27" tabindex="-1"></a>**Code Used:**</span>
+<span id="cb1844-28"><a href="ai-integration.html#cb1844-28" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb1844-29"><a href="ai-integration.html#cb1844-29" tabindex="-1"></a>train_data<span class="sc">$</span>day_of_week <span class="ot">&lt;-</span> <span class="fu">relevel</span>(<span class="fu">factor</span>(train_data<span class="sc">$</span>day_of_week), <span class="at">ref =</span> <span class="st">&quot;Tuesday&quot;</span>)</span>
+<span id="cb1844-30"><a href="ai-integration.html#cb1844-30" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(attendance <span class="sc">~</span> day_of_week <span class="sc">+</span> <span class="fu">poly</span>(opponent_rank, <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb1844-31"><a href="ai-integration.html#cb1844-31" tabindex="-1"></a>               weather <span class="sc">+</span> has_promotion,</span>
+<span id="cb1844-32"><a href="ai-integration.html#cb1844-32" tabindex="-1"></a>            <span class="at">data =</span> train_data)</span>
+<span id="cb1844-33"><a href="ai-integration.html#cb1844-33" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1844-34"><a href="ai-integration.html#cb1844-34" tabindex="-1"></a></span>
+<span id="cb1844-35"><a href="ai-integration.html#cb1844-35" tabindex="-1"></a>**Modifications:**</span>
+<span id="cb1844-36"><a href="ai-integration.html#cb1844-36" tabindex="-1"></a><span class="ss">- </span>Added poly() for opponent_rank after seeing curved relationship in scatter plot</span>
+<span id="cb1844-37"><a href="ai-integration.html#cb1844-37" tabindex="-1"></a><span class="ss">- </span>Tested degree 2 vs 3, chose 2 based on AIC</span>
+<span id="cb1844-38"><a href="ai-integration.html#cb1844-38" tabindex="-1"></a></span>
+<span id="cb1844-39"><a href="ai-integration.html#cb1844-39" tabindex="-1"></a>**Validation:**</span>
+<span id="cb1844-40"><a href="ai-integration.html#cb1844-40" tabindex="-1"></a><span class="ss">- </span>Test RMSE: 245 fans</span>
+<span id="cb1844-41"><a href="ai-integration.html#cb1844-41" tabindex="-1"></a><span class="ss">- </span>R-squared: 0.73</span>
+<span id="cb1844-42"><a href="ai-integration.html#cb1844-42" tabindex="-1"></a><span class="ss">- </span>Residuals appear normally distributed</span>
+<span id="cb1844-43"><a href="ai-integration.html#cb1844-43" tabindex="-1"></a></span>
+<span id="cb1844-44"><a href="ai-integration.html#cb1844-44" tabindex="-1"></a><span class="fu">### Query 3: Interpretation Help</span></span>
+<span id="cb1844-45"><a href="ai-integration.html#cb1844-45" tabindex="-1"></a>**Prompt:** &quot;How do I interpret this coefficient for day_of_weekSaturday: 156.3?&quot;</span>
+<span id="cb1844-46"><a href="ai-integration.html#cb1844-46" tabindex="-1"></a></span>
+<span id="cb1844-47"><a href="ai-integration.html#cb1844-47" tabindex="-1"></a>**Response Summary:**</span>
+<span id="cb1844-48"><a href="ai-integration.html#cb1844-48" tabindex="-1"></a><span class="ss">- </span>Compared each day with Tuesday, the reference level set in the code above.</span>
+<span id="cb1844-49"><a href="ai-integration.html#cb1844-49" tabindex="-1"></a><span class="ss">- </span>All else equal, Saturday games have ~156 more attendees</span>
+<span id="cb1844-50"><a href="ai-integration.html#cb1844-50" tabindex="-1"></a></span>
+<span id="cb1844-51"><a href="ai-integration.html#cb1844-51" tabindex="-1"></a>**Notes:** Verified this made intuitive sense given our data</span>
+<span id="cb1844-52"><a href="ai-integration.html#cb1844-52" tabindex="-1"></a></span>
+<span id="cb1844-53"><a href="ai-integration.html#cb1844-53" tabindex="-1"></a><span class="fu">### Lessons Learned:</span></span>
+<span id="cb1844-54"><a href="ai-integration.html#cb1844-54" tabindex="-1"></a><span class="ss">1. </span>AI correctly suggested starting simple (linear model)</span>
+<span id="cb1844-55"><a href="ai-integration.html#cb1844-55" tabindex="-1"></a><span class="ss">2. </span>Polynomial suggestion was helpful for non-linear relationship</span>
+<span id="cb1844-56"><a href="ai-integration.html#cb1844-56" tabindex="-1"></a><span class="ss">3. </span>Still needed to verify assumptions myself</span>
+<span id="cb1844-57"><a href="ai-integration.html#cb1844-57" tabindex="-1"></a><span class="ss">4. </span>Interpretation guidance helped communicate results clearly</span></code></pre></div>
 </div>
 <div id="solution-5-ethical-scenario" class="section level3 hasAnchor" number="16.16.5">
 <h3><span class="header-section-number">16.16.5</span> Solution 5: Ethical Scenario<a href="ai-integration.html#solution-5-ethical-scenario" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -2623,20 +2624,20 @@ Suggest:
 <li>Copying can lead to serious errors</li>
 </ul>
 <p><strong>Better Approach:</strong></p>
-<div class="sourceCode" id="cb1844"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1844-1"><a href="ai-integration.html#cb1844-1" tabindex="-1"></a><span class="an">My Analysis Approach:</span></span>
-<span id="cb1844-2"><a href="ai-integration.html#cb1844-2" tabindex="-1"></a></span>
-<span id="cb1844-3"><a href="ai-integration.html#cb1844-3" tabindex="-1"></a><span class="ss">1. </span>Asked ChatGPT to explain the general concept</span>
-<span id="cb1844-4"><a href="ai-integration.html#cb1844-4" tabindex="-1"></a><span class="ss">2. </span>Reviewed course notes and examples</span>
-<span id="cb1844-5"><a href="ai-integration.html#cb1844-5" tabindex="-1"></a><span class="ss">3. </span>Attempted solution independently</span>
-<span id="cb1844-6"><a href="ai-integration.html#cb1844-6" tabindex="-1"></a><span class="ss">4. </span>Used AI to debug specific error</span>
-<span id="cb1844-7"><a href="ai-integration.html#cb1844-7" tabindex="-1"></a><span class="ss">5. </span>Verified results against test cases</span>
-<span id="cb1844-8"><a href="ai-integration.html#cb1844-8" tabindex="-1"></a><span class="ss">6. </span>Discussed concepts (not code) with classmate</span>
-<span id="cb1844-9"><a href="ai-integration.html#cb1844-9" tabindex="-1"></a></span>
-<span id="cb1844-10"><a href="ai-integration.html#cb1844-10" tabindex="-1"></a>AI Assistance Disclosure:</span>
-<span id="cb1844-11"><a href="ai-integration.html#cb1844-11" tabindex="-1"></a><span class="ss">- </span>Used ChatGPT to explain correlation vs causation</span>
-<span id="cb1844-12"><a href="ai-integration.html#cb1844-12" tabindex="-1"></a><span class="ss">- </span>Used Claude to debug &quot;object not found&quot; error</span>
-<span id="cb1844-13"><a href="ai-integration.html#cb1844-13" tabindex="-1"></a><span class="ss">- </span>All analysis logic and code implementation is my own</span>
-<span id="cb1844-14"><a href="ai-integration.html#cb1844-14" tabindex="-1"></a><span class="ss">- </span>Verified all AI suggestions before use</span></code></pre></div>
+<div class="sourceCode" id="cb1845"><pre class="sourceCode markdown"><code class="sourceCode markdown"><span id="cb1845-1"><a href="ai-integration.html#cb1845-1" tabindex="-1"></a><span class="an">My Analysis Approach:</span></span>
+<span id="cb1845-2"><a href="ai-integration.html#cb1845-2" tabindex="-1"></a></span>
+<span id="cb1845-3"><a href="ai-integration.html#cb1845-3" tabindex="-1"></a><span class="ss">1. </span>Asked ChatGPT to explain the general concept</span>
+<span id="cb1845-4"><a href="ai-integration.html#cb1845-4" tabindex="-1"></a><span class="ss">2. </span>Reviewed course notes and examples</span>
+<span id="cb1845-5"><a href="ai-integration.html#cb1845-5" tabindex="-1"></a><span class="ss">3. </span>Attempted solution independently</span>
+<span id="cb1845-6"><a href="ai-integration.html#cb1845-6" tabindex="-1"></a><span class="ss">4. </span>Used AI to debug specific error</span>
+<span id="cb1845-7"><a href="ai-integration.html#cb1845-7" tabindex="-1"></a><span class="ss">5. </span>Verified results against test cases</span>
+<span id="cb1845-8"><a href="ai-integration.html#cb1845-8" tabindex="-1"></a><span class="ss">6. </span>Discussed concepts (not code) with classmate</span>
+<span id="cb1845-9"><a href="ai-integration.html#cb1845-9" tabindex="-1"></a></span>
+<span id="cb1845-10"><a href="ai-integration.html#cb1845-10" tabindex="-1"></a>AI Assistance Disclosure:</span>
+<span id="cb1845-11"><a href="ai-integration.html#cb1845-11" tabindex="-1"></a><span class="ss">- </span>Used ChatGPT to explain correlation vs causation</span>
+<span id="cb1845-12"><a href="ai-integration.html#cb1845-12" tabindex="-1"></a><span class="ss">- </span>Used Claude to debug &quot;object not found&quot; error</span>
+<span id="cb1845-13"><a href="ai-integration.html#cb1845-13" tabindex="-1"></a><span class="ss">- </span>All analysis logic and code implementation is my own</span>
+<span id="cb1845-14"><a href="ai-integration.html#cb1845-14" tabindex="-1"></a><span class="ss">- </span>Verified all AI suggestions before use</span></code></pre></div>
 <p><strong>Key Principle:</strong> Use AI to learn and enhance your work, not to bypass learning.</p>
 </div>
 <div id="solution-6-compare-two-answers" class="section level3 hasAnchor" number="16.16.6">

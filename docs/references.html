@@ -1792,7 +1792,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">18.12</span> Software and Tools<a href="references.html#software-and-tools" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p><strong>Posit team.</strong> (2026). <em>RStudio: Integrated Development Environment for R</em>. Posit Software, PBC. <a href="https://posit.co/" class="uri">https://posit.co/</a></p>
 <p>For your installed release, run <code>RStudio.Version()$citation</code> in RStudio. See the <a href="https://docs.posit.co/ide/user/ide/guide/publish/publishing.html">RStudio citation guide</a>.</p>
-<p><strong>Allaire, J. J.</strong> (2024). <em>Posit Workbench</em> (formerly RStudio Server Pro). Posit, PBC. <a href="https://posit.co/products/enterprise/workbench/" class="uri">https://posit.co/products/enterprise/workbench/</a></p>
+<p><strong>Posit Software, PBC.</strong> (2026). <a href="https://docs.posit.co/ide/server-pro/"><em>Posit Workbench documentation</em></a>, release 2026.12.1.</p>
 <p><strong>Microsoft.</strong> (2024). <em>Visual Studio Code</em>. <a href="https://code.visualstudio.com/" class="uri">https://code.visualstudio.com/</a></p>
 <p><strong>Git.</strong> (2024). <em>Git: Distributed Version Control System</em>. <a href="https://git-scm.com/" class="uri">https://git-scm.com/</a></p>
 <p><strong>GitHub.</strong> (2024). <em>GitHub: Where the World Builds Software</em>. <a href="https://github.com/" class="uri">https://github.com/</a></p>
@@ -1928,16 +1928,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="package-citations-in-r" class="section level2 hasAnchor" number="18.28">
 <h2><span class="header-section-number">18.28</span> Package Citations in R<a href="references.html#package-citations-in-r" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>To generate citations for R packages used in your own work, use:</p>
-<div class="sourceCode" id="cb1870"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1870-1"><a href="references.html#cb1870-1" tabindex="-1"></a><span class="co"># Cite R itself</span></span>
-<span id="cb1870-2"><a href="references.html#cb1870-2" tabindex="-1"></a><span class="fu">citation</span>()</span>
-<span id="cb1870-3"><a href="references.html#cb1870-3" tabindex="-1"></a></span>
-<span id="cb1870-4"><a href="references.html#cb1870-4" tabindex="-1"></a><span class="co"># Cite a specific package</span></span>
-<span id="cb1870-5"><a href="references.html#cb1870-5" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
-<span id="cb1870-6"><a href="references.html#cb1870-6" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;ggplot2&quot;</span>)</span>
-<span id="cb1870-7"><a href="references.html#cb1870-7" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;caret&quot;</span>)</span>
-<span id="cb1870-8"><a href="references.html#cb1870-8" tabindex="-1"></a></span>
-<span id="cb1870-9"><a href="references.html#cb1870-9" tabindex="-1"></a><span class="co"># Generate bibliography for multiple packages</span></span>
-<span id="cb1870-10"><a href="references.html#cb1870-10" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">write_bib</span>(<span class="fu">c</span>(<span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;caret&quot;</span>), <span class="st">&quot;my_packages.bib&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1871"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1871-1"><a href="references.html#cb1871-1" tabindex="-1"></a><span class="co"># Cite R itself</span></span>
+<span id="cb1871-2"><a href="references.html#cb1871-2" tabindex="-1"></a><span class="fu">citation</span>()</span>
+<span id="cb1871-3"><a href="references.html#cb1871-3" tabindex="-1"></a></span>
+<span id="cb1871-4"><a href="references.html#cb1871-4" tabindex="-1"></a><span class="co"># Cite a specific package</span></span>
+<span id="cb1871-5"><a href="references.html#cb1871-5" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
+<span id="cb1871-6"><a href="references.html#cb1871-6" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;ggplot2&quot;</span>)</span>
+<span id="cb1871-7"><a href="references.html#cb1871-7" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">&quot;caret&quot;</span>)</span>
+<span id="cb1871-8"><a href="references.html#cb1871-8" tabindex="-1"></a></span>
+<span id="cb1871-9"><a href="references.html#cb1871-9" tabindex="-1"></a><span class="co"># Generate bibliography for multiple packages</span></span>
+<span id="cb1871-10"><a href="references.html#cb1871-10" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">write_bib</span>(<span class="fu">c</span>(<span class="st">&quot;dplyr&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;caret&quot;</span>), <span class="st">&quot;my_packages.bib&quot;</span>)</span></code></pre></div>
 </div>
 <div id="acknowledgments-1" class="section level2 hasAnchor" number="18.29">
 <h2><span class="header-section-number">18.29</span> Acknowledgments<a href="references.html#acknowledgments-1" class="anchor-section" aria-label="Anchor link to header"></a></h2>

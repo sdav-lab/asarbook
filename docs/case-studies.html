@@ -1785,8 +1785,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1584-16"><a href="case-studies.html#cb1584-16" tabindex="-1"></a>    <span class="at">month =</span> <span class="fu">month</span>(date, <span class="at">label =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1584-17"><a href="case-studies.html#cb1584-17" tabindex="-1"></a>  )</span>
 <span id="cb1584-18"><a href="case-studies.html#cb1584-18" tabindex="-1"></a></span>
-<span id="cb1584-19"><a href="case-studies.html#cb1584-19" tabindex="-1"></a><span class="co"># Create summary statistics</span></span>
-<span id="cb1584-20"><a href="case-studies.html#cb1584-20" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Attendance Summary Statistics:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<span id="cb1584-19"><a href="case-studies.html#cb1584-19" tabindex="-1"></a><span class="co"># Use the same colors in the time series, predictions and dashboard.</span></span>
+<span id="cb1584-20"><a href="case-studies.html#cb1584-20" tabindex="-1"></a>opponent_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Non-Conference&quot;</span> <span class="ot">=</span> <span class="st">&quot;#666666&quot;</span>, <span class="at">Conference =</span> <span class="st">&quot;#0066CC&quot;</span>,</span>
+<span id="cb1584-21"><a href="case-studies.html#cb1584-21" tabindex="-1"></a>                     <span class="st">&quot;Top-Ranked&quot;</span> <span class="ot">=</span> <span class="st">&quot;#B34700&quot;</span>, <span class="at">Rival =</span> <span class="st">&quot;#8C0050&quot;</span>)</span>
+<span id="cb1584-22"><a href="case-studies.html#cb1584-22" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">setequal</span>(<span class="fu">names</span>(opponent_colors), <span class="fu">levels</span>(attendance_data<span class="sc">$</span>opponent)))</span>
+<span id="cb1584-23"><a href="case-studies.html#cb1584-23" tabindex="-1"></a></span>
+<span id="cb1584-24"><a href="case-studies.html#cb1584-24" tabindex="-1"></a><span class="co"># Create summary statistics</span></span>
+<span id="cb1584-25"><a href="case-studies.html#cb1584-25" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Attendance Summary Statistics:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ## Attendance Summary Statistics:</code></pre>
 <div class="sourceCode" id="cb1586"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1586-1"><a href="case-studies.html#cb1586-1" tabindex="-1"></a><span class="fu">summary</span>(attendance_data<span class="sc">$</span>attendance)</span></code></pre></div>
@@ -1810,7 +1815,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1588-12"><a href="case-studies.html#cb1588-12" tabindex="-1"></a><span class="co"># Attendance by opponent type</span></span>
 <span id="cb1588-13"><a href="case-studies.html#cb1588-13" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(attendance_data, <span class="fu">aes</span>(<span class="at">x =</span> opponent, <span class="at">y =</span> attendance, <span class="at">fill =</span> opponent)) <span class="sc">+</span></span>
 <span id="cb1588-14"><a href="case-studies.html#cb1588-14" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb1588-15"><a href="case-studies.html#cb1588-15" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#d9d9d9&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#ff6600&quot;</span>, <span class="st">&quot;#cc0000&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1588-15"><a href="case-studies.html#cb1588-15" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> opponent_colors) <span class="sc">+</span></span>
 <span id="cb1588-16"><a href="case-studies.html#cb1588-16" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Attendance by Opponent Type&quot;</span>,</span>
 <span id="cb1588-17"><a href="case-studies.html#cb1588-17" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Opponent Category&quot;</span>,</span>
 <span id="cb1588-18"><a href="case-studies.html#cb1588-18" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Attendance&quot;</span>) <span class="sc">+</span></span>
@@ -1875,7 +1880,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1590-5"><a href="case-studies.html#cb1590-5" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;loess&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">&quot;#0066cc&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span></span>
 <span id="cb1590-6"><a href="case-studies.html#cb1590-6" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>season, <span class="at">scales =</span> <span class="st">&quot;free_x&quot;</span>) <span class="sc">+</span></span>
 <span id="cb1590-7"><a href="case-studies.html#cb1590-7" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_breaks =</span> <span class="st">&quot;1 month&quot;</span>, <span class="at">date_labels =</span> <span class="st">&quot;%b&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1590-8"><a href="case-studies.html#cb1590-8" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#666666&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#b34700&quot;</span>, <span class="st">&quot;#8c0050&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1590-8"><a href="case-studies.html#cb1590-8" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> opponent_colors) <span class="sc">+</span></span>
 <span id="cb1590-9"><a href="case-studies.html#cb1590-9" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Attendance Over Time by Opponent Type&quot;</span>,</span>
 <span id="cb1590-10"><a href="case-studies.html#cb1590-10" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">&quot;Each dashed line uses games from one season&quot;</span>,</span>
 <span id="cb1590-11"><a href="case-studies.html#cb1590-11" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Game Date&quot;</span>,</span>
@@ -2034,7 +2039,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1629-8"><a href="case-studies.html#cb1629-8" tabindex="-1"></a>p7 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(prediction_df, <span class="fu">aes</span>(<span class="at">x =</span> actual, <span class="at">y =</span> predicted, <span class="at">color =</span> opponent)) <span class="sc">+</span></span>
 <span id="cb1629-9"><a href="case-studies.html#cb1629-9" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
 <span id="cb1629-10"><a href="case-studies.html#cb1629-10" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>, <span class="at">color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1629-11"><a href="case-studies.html#cb1629-11" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#d9d9d9&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#ff6600&quot;</span>, <span class="st">&quot;#cc0000&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1629-11"><a href="case-studies.html#cb1629-11" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> opponent_colors) <span class="sc">+</span></span>
 <span id="cb1629-12"><a href="case-studies.html#cb1629-12" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Predicted vs Actual Attendance&quot;</span>,</span>
 <span id="cb1629-13"><a href="case-studies.html#cb1629-13" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">&quot;Dashed line represents perfect predictions&quot;</span>,</span>
 <span id="cb1629-14"><a href="case-studies.html#cb1629-14" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Actual Attendance&quot;</span>,</span>
@@ -2113,7 +2118,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div class="sourceCode" id="cb1636"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1636-1"><a href="case-studies.html#cb1636-1" tabindex="-1"></a><span class="co"># Create summary dashboard</span></span>
 <span id="cb1636-2"><a href="case-studies.html#cb1636-2" tabindex="-1"></a>summary_p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(attendance_data, <span class="fu">aes</span>(<span class="at">x =</span> opponent, <span class="at">y =</span> attendance, <span class="at">fill =</span> opponent)) <span class="sc">+</span></span>
 <span id="cb1636-3"><a href="case-studies.html#cb1636-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb1636-4"><a href="case-studies.html#cb1636-4" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;#d9d9d9&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#ff6600&quot;</span>, <span class="st">&quot;#cc0000&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1636-4"><a href="case-studies.html#cb1636-4" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> opponent_colors) <span class="sc">+</span></span>
 <span id="cb1636-5"><a href="case-studies.html#cb1636-5" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Attendance by Opponent&quot;</span>,</span>
 <span id="cb1636-6"><a href="case-studies.html#cb1636-6" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">&quot;Attendance&quot;</span>) <span class="sc">+</span></span>
 <span id="cb1636-7"><a href="case-studies.html#cb1636-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
@@ -2368,7 +2373,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 3       3  7.760000 1.580000 9.300000 50.56000  24.54000
 ## 4       4  8.438462 2.369231 7.530769 51.24615  34.74615
 ## 5       5  5.185714 1.857143 3.214286 41.60000  29.84286</code></pre>
-<div class="sourceCode" id="cb1655"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1655-1"><a href="case-studies.html#cb1655-1" tabindex="-1"></a><span class="fu">table</span>(<span class="at">fitted_group =</span> player_data<span class="sc">$</span>cluster, <span class="at">simulated_type =</span> player_data<span class="sc">$</span>true_archetype)</span></code></pre></div>
+<div class="sourceCode" id="cb1655"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1655-1"><a href="case-studies.html#cb1655-1" tabindex="-1"></a>type_counts <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="at">fitted_group =</span> player_data<span class="sc">$</span>cluster,</span>
+<span id="cb1655-2"><a href="case-studies.html#cb1655-2" tabindex="-1"></a>                     <span class="at">simulated_type =</span> player_data<span class="sc">$</span>true_archetype)</span>
+<span id="cb1655-3"><a href="case-studies.html#cb1655-3" tabindex="-1"></a>type_counts</span></code></pre></div>
 <pre><code>##             simulated_type
 ## fitted_group all-around defender facilitator role-player scorer
 ##            1          5        0           0           0     15
@@ -2376,6 +2383,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##            3          0        5           0           0      0
 ##            4          2       10           0           1      0
 ##            5          0        0           0           7      0</code></pre>
+<p>Did five groups recover the five simulated player types? Only partly. Read down each column. All 15 scorers landed in Group 1 and all 12 facilitators in Group 2. The 10 all-around players split across Groups 1, 2 and 4, with five, three and two players respectively.</p>
+<p>Now read across Group 3. All five players are defenders, yet the group captures only a third of the 15 defenders. The other ten are in Group 4. Choosing the same number of groups as simulated types does not guarantee that the groups will recover those types.</p>
 <div class="sourceCode" id="cb1657"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1657-1"><a href="case-studies.html#cb1657-1" tabindex="-1"></a><span class="co"># Visualize clusters</span></span>
 <span id="cb1657-2"><a href="case-studies.html#cb1657-2" tabindex="-1"></a><span class="fu">fviz_cluster</span>(kmeans_result, <span class="at">data =</span> cluster_data_scaled,</span>
 <span id="cb1657-3"><a href="case-studies.html#cb1657-3" tabindex="-1"></a>            <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">&quot;#003366&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#ff6600&quot;</span>, <span class="st">&quot;#cc0000&quot;</span>, <span class="st">&quot;#66cc66&quot;</span>),</span>
@@ -2399,48 +2408,53 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1658-8"><a href="case-studies.html#cb1658-8" tabindex="-1"></a>      fg_pct <span class="sc">==</span> <span class="fu">max</span>(fg_pct) <span class="sc">~</span> <span class="st">&quot;High FG%&quot;</span>,</span>
 <span id="cb1658-9"><a href="case-studies.html#cb1658-9" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;Lower scoring&quot;</span></span>
 <span id="cb1658-10"><a href="case-studies.html#cb1658-10" tabindex="-1"></a>    )</span>
-<span id="cb1658-11"><a href="case-studies.html#cb1658-11" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">paste</span>(cluster, label)) <span class="sc">%&gt;%</span></span>
-<span id="cb1658-12"><a href="case-studies.html#cb1658-12" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(cluster, label)</span>
-<span id="cb1658-13"><a href="case-studies.html#cb1658-13" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(<span class="fu">sub</span>(<span class="st">&quot;^[0-9]+ &quot;</span>, <span class="st">&quot;&quot;</span>, cluster_labels<span class="sc">$</span>label)))</span>
+<span id="cb1658-11"><a href="case-studies.html#cb1658-11" tabindex="-1"></a>  ) <span class="sc">%&gt;%</span></span>
+<span id="cb1658-12"><a href="case-studies.html#cb1658-12" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(cluster, label) <span class="sc">%&gt;%</span></span>
+<span id="cb1658-13"><a href="case-studies.html#cb1658-13" tabindex="-1"></a>  <span class="fu">arrange</span>(cluster)</span>
 <span id="cb1658-14"><a href="case-studies.html#cb1658-14" tabindex="-1"></a></span>
-<span id="cb1658-15"><a href="case-studies.html#cb1658-15" tabindex="-1"></a>player_data <span class="ot">&lt;-</span> player_data <span class="sc">%&gt;%</span></span>
-<span id="cb1658-16"><a href="case-studies.html#cb1658-16" tabindex="-1"></a>  <span class="fu">left_join</span>(cluster_labels, <span class="at">by =</span> <span class="st">&quot;cluster&quot;</span>)</span>
-<span id="cb1658-17"><a href="case-studies.html#cb1658-17" tabindex="-1"></a></span>
-<span id="cb1658-18"><a href="case-studies.html#cb1658-18" tabindex="-1"></a><span class="co"># Create radar chart for each cluster</span></span>
-<span id="cb1658-19"><a href="case-studies.html#cb1658-19" tabindex="-1"></a><span class="fu">library</span>(fmsb)</span>
-<span id="cb1658-20"><a href="case-studies.html#cb1658-20" tabindex="-1"></a></span>
-<span id="cb1658-21"><a href="case-studies.html#cb1658-21" tabindex="-1"></a><span class="co"># Prepare data for radar chart</span></span>
-<span id="cb1658-22"><a href="case-studies.html#cb1658-22" tabindex="-1"></a>radar_data <span class="ot">&lt;-</span> cluster_centers <span class="sc">%&gt;%</span></span>
-<span id="cb1658-23"><a href="case-studies.html#cb1658-23" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>cluster) <span class="sc">%&gt;%</span></span>
-<span id="cb1658-24"><a href="case-studies.html#cb1658-24" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1658-15"><a href="case-studies.html#cb1658-15" tabindex="-1"></a><span class="co"># Check the descriptions before adding the group numbers.</span></span>
+<span id="cb1658-16"><a href="case-studies.html#cb1658-16" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyDuplicated</span>(cluster_labels<span class="sc">$</span>label))</span>
+<span id="cb1658-17"><a href="case-studies.html#cb1658-17" tabindex="-1"></a>cluster_labels <span class="ot">&lt;-</span> cluster_labels <span class="sc">%&gt;%</span></span>
+<span id="cb1658-18"><a href="case-studies.html#cb1658-18" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">&quot;Group &quot;</span>, cluster, <span class="st">&quot;: &quot;</span>, label))</span>
+<span id="cb1658-19"><a href="case-studies.html#cb1658-19" tabindex="-1"></a></span>
+<span id="cb1658-20"><a href="case-studies.html#cb1658-20" tabindex="-1"></a>player_data <span class="ot">&lt;-</span> player_data <span class="sc">%&gt;%</span></span>
+<span id="cb1658-21"><a href="case-studies.html#cb1658-21" tabindex="-1"></a>  <span class="fu">left_join</span>(cluster_labels, <span class="at">by =</span> <span class="st">&quot;cluster&quot;</span>)</span>
+<span id="cb1658-22"><a href="case-studies.html#cb1658-22" tabindex="-1"></a></span>
+<span id="cb1658-23"><a href="case-studies.html#cb1658-23" tabindex="-1"></a><span class="co"># Create radar chart for each cluster</span></span>
+<span id="cb1658-24"><a href="case-studies.html#cb1658-24" tabindex="-1"></a><span class="fu">library</span>(fmsb)</span>
 <span id="cb1658-25"><a href="case-studies.html#cb1658-25" tabindex="-1"></a></span>
-<span id="cb1658-26"><a href="case-studies.html#cb1658-26" tabindex="-1"></a><span class="co"># Add max and min rows</span></span>
-<span id="cb1658-27"><a href="case-studies.html#cb1658-27" tabindex="-1"></a>max_vals <span class="ot">&lt;-</span> <span class="fu">apply</span>(radar_data, <span class="dv">2</span>, max) <span class="sc">*</span> <span class="fl">1.1</span></span>
-<span id="cb1658-28"><a href="case-studies.html#cb1658-28" tabindex="-1"></a>min_vals <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">ncol</span>(radar_data))</span>
-<span id="cb1658-29"><a href="case-studies.html#cb1658-29" tabindex="-1"></a></span>
-<span id="cb1658-30"><a href="case-studies.html#cb1658-30" tabindex="-1"></a>radar_data <span class="ot">&lt;-</span> <span class="fu">rbind</span>(max_vals, min_vals, radar_data)</span>
-<span id="cb1658-31"><a href="case-studies.html#cb1658-31" tabindex="-1"></a></span>
-<span id="cb1658-32"><a href="case-studies.html#cb1658-32" tabindex="-1"></a><span class="co"># Create individual radar charts</span></span>
-<span id="cb1658-33"><a href="case-studies.html#cb1658-33" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb1658-26"><a href="case-studies.html#cb1658-26" tabindex="-1"></a><span class="co"># Prepare data for radar chart</span></span>
+<span id="cb1658-27"><a href="case-studies.html#cb1658-27" tabindex="-1"></a>radar_data <span class="ot">&lt;-</span> cluster_centers <span class="sc">%&gt;%</span></span>
+<span id="cb1658-28"><a href="case-studies.html#cb1658-28" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>cluster) <span class="sc">%&gt;%</span></span>
+<span id="cb1658-29"><a href="case-studies.html#cb1658-29" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1658-30"><a href="case-studies.html#cb1658-30" tabindex="-1"></a></span>
+<span id="cb1658-31"><a href="case-studies.html#cb1658-31" tabindex="-1"></a><span class="co"># Add max and min rows</span></span>
+<span id="cb1658-32"><a href="case-studies.html#cb1658-32" tabindex="-1"></a>max_vals <span class="ot">&lt;-</span> <span class="fu">apply</span>(radar_data, <span class="dv">2</span>, max) <span class="sc">*</span> <span class="fl">1.1</span></span>
+<span id="cb1658-33"><a href="case-studies.html#cb1658-33" tabindex="-1"></a>min_vals <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">ncol</span>(radar_data))</span>
 <span id="cb1658-34"><a href="case-studies.html#cb1658-34" tabindex="-1"></a></span>
-<span id="cb1658-35"><a href="case-studies.html#cb1658-35" tabindex="-1"></a>colors_border <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#003366&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#ff6600&quot;</span>, <span class="st">&quot;#cc0000&quot;</span>, <span class="st">&quot;#66cc66&quot;</span>)</span>
-<span id="cb1658-36"><a href="case-studies.html#cb1658-36" tabindex="-1"></a>colors_in <span class="ot">&lt;-</span> <span class="fu">paste0</span>(colors_border, <span class="st">&quot;40&quot;</span>)</span>
-<span id="cb1658-37"><a href="case-studies.html#cb1658-37" tabindex="-1"></a></span>
-<span id="cb1658-38"><a href="case-studies.html#cb1658-38" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb1658-39"><a href="case-studies.html#cb1658-39" tabindex="-1"></a>  <span class="fu">radarchart</span>(radar_data[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, i<span class="sc">+</span><span class="dv">2</span>), ],</span>
-<span id="cb1658-40"><a href="case-studies.html#cb1658-40" tabindex="-1"></a>            <span class="at">axistype =</span> <span class="dv">0</span>,</span>
-<span id="cb1658-41"><a href="case-studies.html#cb1658-41" tabindex="-1"></a>            <span class="at">pcol =</span> colors_border[i],</span>
-<span id="cb1658-42"><a href="case-studies.html#cb1658-42" tabindex="-1"></a>            <span class="at">pfcol =</span> colors_in[i],</span>
-<span id="cb1658-43"><a href="case-studies.html#cb1658-43" tabindex="-1"></a>            <span class="at">plwd =</span> <span class="dv">3</span>,</span>
-<span id="cb1658-44"><a href="case-studies.html#cb1658-44" tabindex="-1"></a>            <span class="at">plty =</span> <span class="dv">1</span>,</span>
-<span id="cb1658-45"><a href="case-studies.html#cb1658-45" tabindex="-1"></a>            <span class="at">cglcol =</span> <span class="st">&quot;grey&quot;</span>,</span>
-<span id="cb1658-46"><a href="case-studies.html#cb1658-46" tabindex="-1"></a>            <span class="at">cglty =</span> <span class="dv">1</span>,</span>
-<span id="cb1658-47"><a href="case-studies.html#cb1658-47" tabindex="-1"></a>            <span class="at">axislabcol =</span> <span class="st">&quot;black&quot;</span>,</span>
-<span id="cb1658-48"><a href="case-studies.html#cb1658-48" tabindex="-1"></a></span>
-<span id="cb1658-49"><a href="case-studies.html#cb1658-49" tabindex="-1"></a>            <span class="at">cglwd =</span> <span class="fl">0.8</span>,</span>
-<span id="cb1658-50"><a href="case-studies.html#cb1658-50" tabindex="-1"></a>            <span class="at">vlcex =</span> <span class="fl">0.8</span>,</span>
-<span id="cb1658-51"><a href="case-studies.html#cb1658-51" tabindex="-1"></a>            <span class="at">title =</span> <span class="fu">paste</span>(<span class="st">&quot;Group&quot;</span>, cluster_labels<span class="sc">$</span>label[cluster_labels<span class="sc">$</span>cluster <span class="sc">==</span> i]))</span>
-<span id="cb1658-52"><a href="case-studies.html#cb1658-52" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb1658-35"><a href="case-studies.html#cb1658-35" tabindex="-1"></a>radar_data <span class="ot">&lt;-</span> <span class="fu">rbind</span>(max_vals, min_vals, radar_data)</span>
+<span id="cb1658-36"><a href="case-studies.html#cb1658-36" tabindex="-1"></a></span>
+<span id="cb1658-37"><a href="case-studies.html#cb1658-37" tabindex="-1"></a><span class="co"># Create individual radar charts</span></span>
+<span id="cb1658-38"><a href="case-studies.html#cb1658-38" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb1658-39"><a href="case-studies.html#cb1658-39" tabindex="-1"></a></span>
+<span id="cb1658-40"><a href="case-studies.html#cb1658-40" tabindex="-1"></a>colors_border <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#003366&quot;</span>, <span class="st">&quot;#0066cc&quot;</span>, <span class="st">&quot;#ff6600&quot;</span>, <span class="st">&quot;#cc0000&quot;</span>, <span class="st">&quot;#66cc66&quot;</span>)</span>
+<span id="cb1658-41"><a href="case-studies.html#cb1658-41" tabindex="-1"></a>colors_in <span class="ot">&lt;-</span> <span class="fu">paste0</span>(colors_border, <span class="st">&quot;40&quot;</span>)</span>
+<span id="cb1658-42"><a href="case-studies.html#cb1658-42" tabindex="-1"></a></span>
+<span id="cb1658-43"><a href="case-studies.html#cb1658-43" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
+<span id="cb1658-44"><a href="case-studies.html#cb1658-44" tabindex="-1"></a>  <span class="fu">radarchart</span>(radar_data[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, i<span class="sc">+</span><span class="dv">2</span>), ],</span>
+<span id="cb1658-45"><a href="case-studies.html#cb1658-45" tabindex="-1"></a>            <span class="at">axistype =</span> <span class="dv">0</span>,</span>
+<span id="cb1658-46"><a href="case-studies.html#cb1658-46" tabindex="-1"></a>            <span class="at">pcol =</span> colors_border[i],</span>
+<span id="cb1658-47"><a href="case-studies.html#cb1658-47" tabindex="-1"></a>            <span class="at">pfcol =</span> colors_in[i],</span>
+<span id="cb1658-48"><a href="case-studies.html#cb1658-48" tabindex="-1"></a>            <span class="at">plwd =</span> <span class="dv">3</span>,</span>
+<span id="cb1658-49"><a href="case-studies.html#cb1658-49" tabindex="-1"></a>            <span class="at">plty =</span> <span class="dv">1</span>,</span>
+<span id="cb1658-50"><a href="case-studies.html#cb1658-50" tabindex="-1"></a>            <span class="at">cglcol =</span> <span class="st">&quot;grey&quot;</span>,</span>
+<span id="cb1658-51"><a href="case-studies.html#cb1658-51" tabindex="-1"></a>            <span class="at">cglty =</span> <span class="dv">1</span>,</span>
+<span id="cb1658-52"><a href="case-studies.html#cb1658-52" tabindex="-1"></a>            <span class="at">axislabcol =</span> <span class="st">&quot;black&quot;</span>,</span>
+<span id="cb1658-53"><a href="case-studies.html#cb1658-53" tabindex="-1"></a></span>
+<span id="cb1658-54"><a href="case-studies.html#cb1658-54" tabindex="-1"></a>            <span class="at">cglwd =</span> <span class="fl">0.8</span>,</span>
+<span id="cb1658-55"><a href="case-studies.html#cb1658-55" tabindex="-1"></a>            <span class="at">vlcex =</span> <span class="fl">0.8</span>,</span>
+<span id="cb1658-56"><a href="case-studies.html#cb1658-56" tabindex="-1"></a>            <span class="at">title =</span> cluster_labels<span class="sc">$</span>label[cluster_labels<span class="sc">$</span>cluster <span class="sc">==</span> i])</span>
+<span id="cb1658-57"><a href="case-studies.html#cb1658-57" tabindex="-1"></a>}</span></code></pre></div>
 <p><img src="spm4705_analytics_files/figure-html/case2-profiles-1.png" alt="Radar profiles for the five distinct player groups." width="1152" style="display: block; margin: auto;" /></p>
 <div class="sourceCode" id="cb1659"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1659-1"><a href="case-studies.html#cb1659-1" tabindex="-1"></a><span class="co"># Compare clusters across metrics</span></span>
 <span id="cb1659-2"><a href="case-studies.html#cb1659-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
@@ -2541,11 +2555,11 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## PLAYER SEGMENTATION INSIGHTS:</code></pre>
 <div class="sourceCode" id="cb1668"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1668-1"><a href="case-studies.html#cb1668-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">rep</span>(<span class="st">&quot;=&quot;</span>, <span class="dv">60</span>), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span></code></pre></div>
 <pre><code>## ============================================================</code></pre>
-<div class="sourceCode" id="cb1670"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1670-1"><a href="case-studies.html#cb1670-1" tabindex="-1"></a><span class="cf">for</span>(seg <span class="cf">in</span> <span class="fu">unique</span>(player_data<span class="sc">$</span>label)) {</span>
+<div class="sourceCode" id="cb1670"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1670-1"><a href="case-studies.html#cb1670-1" tabindex="-1"></a><span class="cf">for</span> (seg <span class="cf">in</span> cluster_labels<span class="sc">$</span>label) {</span>
 <span id="cb1670-2"><a href="case-studies.html#cb1670-2" tabindex="-1"></a>  segment_players <span class="ot">&lt;-</span> player_data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(label <span class="sc">==</span> seg)</span>
 <span id="cb1670-3"><a href="case-studies.html#cb1670-3" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(segment_players)</span>
 <span id="cb1670-4"><a href="case-studies.html#cb1670-4" tabindex="-1"></a></span>
-<span id="cb1670-5"><a href="case-studies.html#cb1670-5" tabindex="-1"></a>  <span class="fu">cat</span>(seg, <span class="st">&quot;(n =&quot;</span>, n, <span class="st">&quot;players):</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1670-5"><a href="case-studies.html#cb1670-5" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%s (%d players)</span><span class="sc">\n</span><span class="st">&quot;</span>, seg, n))</span>
 <span id="cb1670-6"><a href="case-studies.html#cb1670-6" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Avg PPG:&quot;</span>, <span class="fu">round</span>(<span class="fu">mean</span>(segment_players<span class="sc">$</span>ppg), <span class="dv">1</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb1670-7"><a href="case-studies.html#cb1670-7" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Avg APG:&quot;</span>, <span class="fu">round</span>(<span class="fu">mean</span>(segment_players<span class="sc">$</span>apg), <span class="dv">1</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb1670-8"><a href="case-studies.html#cb1670-8" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Avg RPG:&quot;</span>, <span class="fu">round</span>(<span class="fu">mean</span>(segment_players<span class="sc">$</span>rpg), <span class="dv">1</span>), <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
@@ -2555,7 +2569,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb1670-12"><a href="case-studies.html#cb1670-12" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;  Review minutes and responsibilities with the coach before assigning a role.</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb1670-13"><a href="case-studies.html#cb1670-13" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
 <span id="cb1670-14"><a href="case-studies.html#cb1670-14" tabindex="-1"></a>}</span></code></pre></div>
-<pre><code>## 1 High scoring (n = 20 players):
+<pre><code>## Group 1: High scoring (20 players)
 ##   Avg PPG: 18.6 
 ##   Avg APG: 2.6 
 ##   Avg RPG: 4.3 
@@ -2563,15 +2577,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##   Avg 3PT%: 37.3 
 ##   Review minutes and responsibilities with the coach before assigning a role.
 ## 
-## 4 High FG% (n = 13 players):
-##   Avg PPG: 8.4 
-##   Avg APG: 2.4 
-##   Avg RPG: 7.5 
-##   Avg FG%: 51.2 
-##   Avg 3PT%: 34.7 
-##   Review minutes and responsibilities with the coach before assigning a role.
-## 
-## 2 High assists (n = 15 players):
+## Group 2: High assists (15 players)
 ##   Avg PPG: 11.6 
 ##   Avg APG: 6.3 
 ##   Avg RPG: 3.6 
@@ -2579,33 +2585,41 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##   Avg 3PT%: 35.5 
 ##   Review minutes and responsibilities with the coach before assigning a role.
 ## 
-## 5 Lower scoring (n = 7 players):
-##   Avg PPG: 5.2 
-##   Avg APG: 1.9 
-##   Avg RPG: 3.2 
-##   Avg FG%: 41.6 
-##   Avg 3PT%: 29.8 
-##   Review minutes and responsibilities with the coach before assigning a role.
-## 
-## 3 High rebounds (n = 5 players):
+## Group 3: High rebounds (5 players)
 ##   Avg PPG: 7.8 
 ##   Avg APG: 1.6 
 ##   Avg RPG: 9.3 
 ##   Avg FG%: 50.6 
 ##   Avg 3PT%: 24.5 
+##   Review minutes and responsibilities with the coach before assigning a role.
+## 
+## Group 4: High FG% (13 players)
+##   Avg PPG: 8.4 
+##   Avg APG: 2.4 
+##   Avg RPG: 7.5 
+##   Avg FG%: 51.2 
+##   Avg 3PT%: 34.7 
+##   Review minutes and responsibilities with the coach before assigning a role.
+## 
+## Group 5: Lower scoring (7 players)
+##   Avg PPG: 5.2 
+##   Avg APG: 1.9 
+##   Avg RPG: 3.2 
+##   Avg FG%: 41.6 
+##   Avg 3PT%: 29.8 
 ##   Review minutes and responsibilities with the coach before assigning a role.</code></pre>
 <div class="sourceCode" id="cb1672"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1672-1"><a href="case-studies.html#cb1672-1" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">Share of the simulated player pool in each group:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 <pre><code>## 
 ## Share of the simulated player pool in each group:</code></pre>
-<div class="sourceCode" id="cb1674"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1674-1"><a href="case-studies.html#cb1674-1" tabindex="-1"></a><span class="cf">for</span>(seg <span class="cf">in</span> <span class="fu">unique</span>(player_data<span class="sc">$</span>label)) {</span>
-<span id="cb1674-2"><a href="case-studies.html#cb1674-2" tabindex="-1"></a>  pct <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(player_data<span class="sc">$</span>label <span class="sc">==</span> seg) <span class="sc">/</span> <span class="fu">nrow</span>(player_data), <span class="dv">1</span>)</span>
-<span id="cb1674-3"><a href="case-studies.html#cb1674-3" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">&quot;    *&quot;</span>, seg, <span class="st">&quot;:&quot;</span>, pct, <span class="st">&quot;%</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<div class="sourceCode" id="cb1674"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1674-1"><a href="case-studies.html#cb1674-1" tabindex="-1"></a><span class="cf">for</span> (seg <span class="cf">in</span> cluster_labels<span class="sc">$</span>label) {</span>
+<span id="cb1674-2"><a href="case-studies.html#cb1674-2" tabindex="-1"></a>  pct <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(player_data<span class="sc">$</span>label <span class="sc">==</span> seg)</span>
+<span id="cb1674-3"><a href="case-studies.html#cb1674-3" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;  %s (%0.1f%%)</span><span class="sc">\n</span><span class="st">&quot;</span>, seg, pct))</span>
 <span id="cb1674-4"><a href="case-studies.html#cb1674-4" tabindex="-1"></a>}</span></code></pre></div>
-<pre><code>##     * 1 High scoring : 33.3 %
-##     * 4 High FG% : 21.7 %
-##     * 2 High assists : 25 %
-##     * 5 Lower scoring : 11.7 %
-##     * 3 High rebounds : 8.3 %</code></pre>
+<pre><code>##   Group 1: High scoring (33.3%)
+##   Group 2: High assists (25.0%)
+##   Group 3: High rebounds (8.3%)
+##   Group 4: High FG% (21.7%)
+##   Group 5: Lower scoring (11.7%)</code></pre>
 </div>
 </div>
 <div id="case-study-3-reviewing-a-completed-season" class="section level2 hasAnchor" number="15.5">
@@ -3497,95 +3511,106 @@ select() function. Here&#39;s my code: [paste code]. What&#39;s wrong?&quot;</co
 ## 1      1    18     12   0.6      74.8        73.7          14.0
 ## 2      2    18     12   0.6      75.9        72.7          13.6
 ## 3      3    23      7   0.767    79.2        72.5          13.2</code></pre>
-<div class="sourceCode" id="cb1803"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1803-1"><a href="case-studies.html#cb1803-1" tabindex="-1"></a><span class="co"># Trend visualization</span></span>
-<span id="cb1803-2"><a href="case-studies.html#cb1803-2" tabindex="-1"></a>p_trend1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(season_summary, <span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> win_pct)) <span class="sc">+</span></span>
-<span id="cb1803-3"><a href="case-studies.html#cb1803-3" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;#003366&quot;</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb1803-4"><a href="case-studies.html#cb1803-4" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>, <span class="at">color =</span> <span class="st">&quot;#0066cc&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1803-5"><a href="case-studies.html#cb1803-5" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1803-6"><a href="case-studies.html#cb1803-6" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb1803-7"><a href="case-studies.html#cb1803-7" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Win Percentage Trend&quot;</span>,</span>
-<span id="cb1803-8"><a href="case-studies.html#cb1803-8" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Win %&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1803-9"><a href="case-studies.html#cb1803-9" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb1803-10"><a href="case-studies.html#cb1803-10" tabindex="-1"></a></span>
-<span id="cb1803-11"><a href="case-studies.html#cb1803-11" tabindex="-1"></a>p_trend2 <span class="ot">&lt;-</span> season_summary <span class="sc">%&gt;%</span></span>
-<span id="cb1803-12"><a href="case-studies.html#cb1803-12" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="fu">c</span>(avg_ppg, avg_defense, avg_turnovers),</span>
-<span id="cb1803-13"><a href="case-studies.html#cb1803-13" tabindex="-1"></a>                     <span class="at">names_to =</span> <span class="st">&quot;metric&quot;</span>,</span>
-<span id="cb1803-14"><a href="case-studies.html#cb1803-14" tabindex="-1"></a>                     <span class="at">values_to =</span> <span class="st">&quot;value&quot;</span>) <span class="sc">%&gt;%</span></span>
-<span id="cb1803-15"><a href="case-studies.html#cb1803-15" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">metric =</span> <span class="fu">factor</span>(metric,</span>
-<span id="cb1803-16"><a href="case-studies.html#cb1803-16" tabindex="-1"></a>                        <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;avg_ppg&quot;</span>, <span class="st">&quot;avg_defense&quot;</span>, <span class="st">&quot;avg_turnovers&quot;</span>),</span>
-<span id="cb1803-17"><a href="case-studies.html#cb1803-17" tabindex="-1"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Points Per Game&quot;</span>, <span class="st">&quot;Opp Points&quot;</span>, <span class="st">&quot;Turnovers&quot;</span>))) <span class="sc">%&gt;%</span></span>
-<span id="cb1803-18"><a href="case-studies.html#cb1803-18" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> value)) <span class="sc">+</span></span>
-<span id="cb1803-19"><a href="case-studies.html#cb1803-19" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">&quot;#0A233F&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1803-20"><a href="case-studies.html#cb1803-20" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">&quot;#0A233F&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1803-21"><a href="case-studies.html#cb1803-21" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>metric, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb1803-22"><a href="case-studies.html#cb1803-22" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb1803-23"><a href="case-studies.html#cb1803-23" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Season averages&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Per game&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1803-24"><a href="case-studies.html#cb1803-24" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb1803-25"><a href="case-studies.html#cb1803-25" tabindex="-1"></a></span>
-<span id="cb1803-26"><a href="case-studies.html#cb1803-26" tabindex="-1"></a>p_trend1 <span class="sc">/</span> p_trend2</span></code></pre></div>
-<p><img src="spm4705_analytics_files/figure-html/sol4-viz-1.png" alt="Three season win rates and performance measures." width="1152" style="display: block; margin: auto;" /></p>
-<div class="sourceCode" id="cb1804"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1804-1"><a href="case-studies.html#cb1804-1" tabindex="-1"></a><span class="co"># Three seasons cannot identify an intercept plus four slopes.</span></span>
-<span id="cb1804-2"><a href="case-studies.html#cb1804-2" tabindex="-1"></a><span class="co"># Backtest two simple rules using only earlier seasons.</span></span>
-<span id="cb1804-3"><a href="case-studies.html#cb1804-3" tabindex="-1"></a>w <span class="ot">&lt;-</span> season_summary<span class="sc">$</span>win_pct</span>
-<span id="cb1804-4"><a href="case-studies.html#cb1804-4" tabindex="-1"></a>backtest <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">season =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">observed =</span> w[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>],</span>
-<span id="cb1804-5"><a href="case-studies.html#cb1804-5" tabindex="-1"></a>                       <span class="at">last_season =</span> w[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="at">running_mean =</span> <span class="fu">c</span>(w[<span class="dv">1</span>], <span class="fu">mean</span>(w[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])))</span>
-<span id="cb1804-6"><a href="case-studies.html#cb1804-6" tabindex="-1"></a><span class="fu">print</span>(backtest)</span></code></pre></div>
+<p>Compare the two scoring lines on the same points scale. The turnover panel has a different unit and scale, so compare the values within that panel. The angles of the lines across panels can be misleading.</p>
+<div class="sourceCode" id="cb1803"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1803-1"><a href="case-studies.html#cb1803-1" tabindex="-1"></a>win_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(season_summary, <span class="fu">aes</span>(season, win_pct)) <span class="sc">+</span></span>
+<span id="cb1803-2"><a href="case-studies.html#cb1803-2" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">&quot;#0A233F&quot;</span>, <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb1803-3"><a href="case-studies.html#cb1803-3" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste</span>(wins, <span class="st">&quot;wins&quot;</span>)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb1803-4"><a href="case-studies.html#cb1803-4" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1803-5"><a href="case-studies.html#cb1803-5" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb1803-6"><a href="case-studies.html#cb1803-6" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Win percentage&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1803-7"><a href="case-studies.html#cb1803-7" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb1803-8"><a href="case-studies.html#cb1803-8" tabindex="-1"></a></span>
+<span id="cb1803-9"><a href="case-studies.html#cb1803-9" tabindex="-1"></a>scoring_plot <span class="ot">&lt;-</span> season_summary <span class="sc">%&gt;%</span></span>
+<span id="cb1803-10"><a href="case-studies.html#cb1803-10" tabindex="-1"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="fu">c</span>(avg_ppg, avg_defense), <span class="at">names_to =</span> <span class="st">&quot;side&quot;</span>,</span>
+<span id="cb1803-11"><a href="case-studies.html#cb1803-11" tabindex="-1"></a>                      <span class="at">values_to =</span> <span class="st">&quot;points&quot;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb1803-12"><a href="case-studies.html#cb1803-12" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">side =</span> <span class="fu">if_else</span>(side <span class="sc">==</span> <span class="st">&quot;avg_ppg&quot;</span>, <span class="st">&quot;Scored&quot;</span>, <span class="st">&quot;Allowed&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb1803-13"><a href="case-studies.html#cb1803-13" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(season, points, <span class="at">color =</span> side, <span class="at">linetype =</span> side)) <span class="sc">+</span></span>
+<span id="cb1803-14"><a href="case-studies.html#cb1803-14" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1803-15"><a href="case-studies.html#cb1803-15" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1803-16"><a href="case-studies.html#cb1803-16" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Scored =</span> <span class="st">&quot;#0A233F&quot;</span>, <span class="at">Allowed =</span> <span class="st">&quot;#B34700&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1803-17"><a href="case-studies.html#cb1803-17" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="at">Scored =</span> <span class="st">&quot;solid&quot;</span>, <span class="at">Allowed =</span> <span class="st">&quot;dashed&quot;</span>)) <span class="sc">+</span></span>
+<span id="cb1803-18"><a href="case-studies.html#cb1803-18" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1803-19"><a href="case-studies.html#cb1803-19" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Points per game&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb1803-20"><a href="case-studies.html#cb1803-20" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1803-21"><a href="case-studies.html#cb1803-21" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb1803-22"><a href="case-studies.html#cb1803-22" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;top&quot;</span>)</span>
+<span id="cb1803-23"><a href="case-studies.html#cb1803-23" tabindex="-1"></a></span>
+<span id="cb1803-24"><a href="case-studies.html#cb1803-24" tabindex="-1"></a>turnover_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(season_summary, <span class="fu">aes</span>(season, avg_turnovers)) <span class="sc">+</span></span>
+<span id="cb1803-25"><a href="case-studies.html#cb1803-25" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">&quot;#0A233F&quot;</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb1803-26"><a href="case-studies.html#cb1803-26" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">&quot;#0A233F&quot;</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1803-27"><a href="case-studies.html#cb1803-27" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">&quot;%.2f&quot;</span>, avg_turnovers)), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb1803-28"><a href="case-studies.html#cb1803-28" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1803-29"><a href="case-studies.html#cb1803-29" tabindex="-1"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">15</span>)) <span class="sc">+</span></span>
+<span id="cb1803-30"><a href="case-studies.html#cb1803-30" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">&quot;Turnovers per game&quot;</span>, <span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb1803-31"><a href="case-studies.html#cb1803-31" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb1803-32"><a href="case-studies.html#cb1803-32" tabindex="-1"></a></span>
+<span id="cb1803-33"><a href="case-studies.html#cb1803-33" tabindex="-1"></a>win_plot <span class="sc">/</span> (scoring_plot <span class="sc">|</span> turnover_plot)</span></code></pre></div>
+<p><img src="spm4705_analytics_files/figure-html/sol4-viz-1.png" alt="Wins rise from 18 to 23 in 30 games. Scoring rises faster than opponent scoring falls. Turnovers decline by less than one per game." width="960" style="display: block; margin: auto;" /></p>
+<div class="sourceCode" id="cb1804"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1804-1"><a href="case-studies.html#cb1804-1" tabindex="-1"></a><span class="co"># Subtract the unrounded season means before reporting the changes.</span></span>
+<span id="cb1804-2"><a href="case-studies.html#cb1804-2" tabindex="-1"></a>change_in_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">round</span>(x[<span class="dv">3</span>] <span class="sc">-</span> x[<span class="dv">1</span>], <span class="dv">1</span>)</span></code></pre></div>
+<p>Subtract the original averages before rounding the result. From Season 1 to Season 3, the team scored 4.5 more points, allowed 1.3 fewer points and committed 0.9 fewer turnovers per game. Scoring more accounted for most of the improvement in point margin. The chart alone cannot tell us how much the drop in turnovers contributed.</p>
+<div class="sourceCode" id="cb1805"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1805-1"><a href="case-studies.html#cb1805-1" tabindex="-1"></a><span class="co"># Three seasons cannot identify an intercept plus four slopes.</span></span>
+<span id="cb1805-2"><a href="case-studies.html#cb1805-2" tabindex="-1"></a><span class="co"># Backtest two simple rules using only earlier seasons.</span></span>
+<span id="cb1805-3"><a href="case-studies.html#cb1805-3" tabindex="-1"></a>w <span class="ot">&lt;-</span> season_summary<span class="sc">$</span>win_pct</span>
+<span id="cb1805-4"><a href="case-studies.html#cb1805-4" tabindex="-1"></a>backtest <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">season =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">observed =</span> w[<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>],</span>
+<span id="cb1805-5"><a href="case-studies.html#cb1805-5" tabindex="-1"></a>                       <span class="at">last_season =</span> w[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>], <span class="at">running_mean =</span> <span class="fu">c</span>(w[<span class="dv">1</span>], <span class="fu">mean</span>(w[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>])))</span>
+<span id="cb1805-6"><a href="case-studies.html#cb1805-6" tabindex="-1"></a><span class="fu">print</span>(backtest)</span></code></pre></div>
 <pre><code>##   season  observed last_season running_mean
 ## 1      2 0.6000000         0.6          0.6
 ## 2      3 0.7666667         0.6          0.6</code></pre>
-<div class="sourceCode" id="cb1806"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1806-1"><a href="case-studies.html#cb1806-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">rule =</span> <span class="fu">c</span>(<span class="st">&quot;Last season&quot;</span>, <span class="st">&quot;Historical average&quot;</span>),</span>
-<span id="cb1806-2"><a href="case-studies.html#cb1806-2" tabindex="-1"></a>           <span class="at">season_four_win_rate =</span> <span class="fu">c</span>(w[<span class="dv">3</span>], <span class="fu">mean</span>(w)),</span>
-<span id="cb1806-3"><a href="case-studies.html#cb1806-3" tabindex="-1"></a>           <span class="at">wins_in_30 =</span> <span class="fu">round</span>(<span class="dv">30</span> <span class="sc">*</span> <span class="fu">c</span>(w[<span class="dv">3</span>], <span class="fu">mean</span>(w))))</span></code></pre></div>
+<div class="sourceCode" id="cb1807"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1807-1"><a href="case-studies.html#cb1807-1" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">rule =</span> <span class="fu">c</span>(<span class="st">&quot;Last season&quot;</span>, <span class="st">&quot;Historical average&quot;</span>),</span>
+<span id="cb1807-2"><a href="case-studies.html#cb1807-2" tabindex="-1"></a>           <span class="at">season_four_win_rate =</span> <span class="fu">c</span>(w[<span class="dv">3</span>], <span class="fu">mean</span>(w)),</span>
+<span id="cb1807-3"><a href="case-studies.html#cb1807-3" tabindex="-1"></a>           <span class="at">wins_in_30 =</span> <span class="fu">round</span>(<span class="dv">30</span> <span class="sc">*</span> <span class="fu">c</span>(w[<span class="dv">3</span>], <span class="fu">mean</span>(w))))</span></code></pre></div>
 <pre><code>##                 rule season_four_win_rate wins_in_30
 ## 1        Last season            0.7666667         23
 ## 2 Historical average            0.6555556         20</code></pre>
-<div class="sourceCode" id="cb1808"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1808-1"><a href="case-studies.html#cb1808-1" tabindex="-1"></a><span class="co"># Two backtest errors per rule are insufficient for a precise comparison.</span></span></code></pre></div>
+<div class="sourceCode" id="cb1809"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1809-1"><a href="case-studies.html#cb1809-1" tabindex="-1"></a><span class="co"># Two backtest errors per rule are insufficient for a precise comparison.</span></span></code></pre></div>
 <p><strong>One-page brief for the athletic director</strong></p>
 <p>Lead with a decision. Include a labeled trend plot, the two season-four estimates and one limitation. State which additional games would change your advice. Keep technical output in a supplement.</p>
 </div>
 <div id="solution-5-real-data-application" class="section level3 hasAnchor" number="15.8.5">
 <h3><span class="header-section-number">15.8.5</span> Solution 5: Real Data Application<a href="case-studies.html#solution-5-real-data-application" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb1809"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1809-1"><a href="case-studies.html#cb1809-1" tabindex="-1"></a><span class="co"># This solution provides a template for working with real data</span></span>
-<span id="cb1809-2"><a href="case-studies.html#cb1809-2" tabindex="-1"></a></span>
-<span id="cb1809-3"><a href="case-studies.html#cb1809-3" tabindex="-1"></a><span class="co"># Step 1: Import real data</span></span>
-<span id="cb1809-4"><a href="case-studies.html#cb1809-4" tabindex="-1"></a><span class="co"># real_data &lt;- read.csv(&quot;your_data.csv&quot;)</span></span>
-<span id="cb1809-5"><a href="case-studies.html#cb1809-5" tabindex="-1"></a></span>
-<span id="cb1809-6"><a href="case-studies.html#cb1809-6" tabindex="-1"></a><span class="co"># Step 2: Clean data</span></span>
-<span id="cb1809-7"><a href="case-studies.html#cb1809-7" tabindex="-1"></a><span class="co"># real_data_clean &lt;- real_data %&gt;%</span></span>
-<span id="cb1809-8"><a href="case-studies.html#cb1809-8" tabindex="-1"></a><span class="co">#   filter(!is.na(key_variable)) %&gt;%</span></span>
-<span id="cb1809-9"><a href="case-studies.html#cb1809-9" tabindex="-1"></a><span class="co">#   mutate(date = as.Date(date),</span></span>
-<span id="cb1809-10"><a href="case-studies.html#cb1809-10" tabindex="-1"></a><span class="co">#          numeric_var = as.numeric(numeric_var))</span></span>
-<span id="cb1809-11"><a href="case-studies.html#cb1809-11" tabindex="-1"></a></span>
-<span id="cb1809-12"><a href="case-studies.html#cb1809-12" tabindex="-1"></a><span class="co"># Step 3: Exploratory analysis</span></span>
-<span id="cb1809-13"><a href="case-studies.html#cb1809-13" tabindex="-1"></a><span class="co"># summary(real_data_clean)</span></span>
-<span id="cb1809-14"><a href="case-studies.html#cb1809-14" tabindex="-1"></a><span class="co"># ggplot(real_data_clean, aes(x = variable1, y = variable2)) + geom_point()</span></span>
-<span id="cb1809-15"><a href="case-studies.html#cb1809-15" tabindex="-1"></a></span>
-<span id="cb1809-16"><a href="case-studies.html#cb1809-16" tabindex="-1"></a><span class="co"># Step 4: Statistical tests</span></span>
-<span id="cb1809-17"><a href="case-studies.html#cb1809-17" tabindex="-1"></a><span class="co"># t.test(metric ~ group, data = real_data_clean)</span></span>
-<span id="cb1809-18"><a href="case-studies.html#cb1809-18" tabindex="-1"></a><span class="co"># cor.test(real_data_clean$var1, real_data_clean$var2)</span></span>
-<span id="cb1809-19"><a href="case-studies.html#cb1809-19" tabindex="-1"></a></span>
-<span id="cb1809-20"><a href="case-studies.html#cb1809-20" tabindex="-1"></a><span class="co"># Step 5: Visualizations</span></span>
-<span id="cb1809-21"><a href="case-studies.html#cb1809-21" tabindex="-1"></a><span class="co"># ggplot(real_data_clean, aes(x = category, y = outcome)) +</span></span>
-<span id="cb1809-22"><a href="case-studies.html#cb1809-22" tabindex="-1"></a><span class="co">#   geom_boxplot() +</span></span>
-<span id="cb1809-23"><a href="case-studies.html#cb1809-23" tabindex="-1"></a><span class="co">#   theme_minimal()</span></span>
-<span id="cb1809-24"><a href="case-studies.html#cb1809-24" tabindex="-1"></a></span>
-<span id="cb1809-25"><a href="case-studies.html#cb1809-25" tabindex="-1"></a><span class="co"># Step 6: Brief report</span></span>
-<span id="cb1809-26"><a href="case-studies.html#cb1809-26" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;ANALYSIS REPORT TEMPLATE</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-27"><a href="case-studies.html#cb1809-27" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">rep</span>(<span class="st">&quot;=&quot;</span>, <span class="dv">60</span>), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span>
-<span id="cb1809-28"><a href="case-studies.html#cb1809-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;1. OBJECTIVE:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-29"><a href="case-studies.html#cb1809-29" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   [State the question you&#39;re answering]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-30"><a href="case-studies.html#cb1809-30" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;2. DATA:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-31"><a href="case-studies.html#cb1809-31" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   [Describe your dataset: size, variables, time period]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-32"><a href="case-studies.html#cb1809-32" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;3. KEY FINDINGS:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-33"><a href="case-studies.html#cb1809-33" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Finding 1 with supporting statistic]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-34"><a href="case-studies.html#cb1809-34" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Finding 2 with supporting statistic]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-35"><a href="case-studies.html#cb1809-35" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Finding 3 with supporting statistic]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-36"><a href="case-studies.html#cb1809-36" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;4. RECOMMENDATIONS:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-37"><a href="case-studies.html#cb1809-37" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Actionable recommendation 1]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-38"><a href="case-studies.html#cb1809-38" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Actionable recommendation 2]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-39"><a href="case-studies.html#cb1809-39" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Actionable recommendation 3]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-40"><a href="case-studies.html#cb1809-40" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;5. NEXT STEPS:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
-<span id="cb1809-41"><a href="case-studies.html#cb1809-41" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   [What additional analysis or data would be helpful]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb1810"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1810-1"><a href="case-studies.html#cb1810-1" tabindex="-1"></a><span class="co"># This solution provides a template for working with real data</span></span>
+<span id="cb1810-2"><a href="case-studies.html#cb1810-2" tabindex="-1"></a></span>
+<span id="cb1810-3"><a href="case-studies.html#cb1810-3" tabindex="-1"></a><span class="co"># Step 1: Import real data</span></span>
+<span id="cb1810-4"><a href="case-studies.html#cb1810-4" tabindex="-1"></a><span class="co"># real_data &lt;- read.csv(&quot;your_data.csv&quot;)</span></span>
+<span id="cb1810-5"><a href="case-studies.html#cb1810-5" tabindex="-1"></a></span>
+<span id="cb1810-6"><a href="case-studies.html#cb1810-6" tabindex="-1"></a><span class="co"># Step 2: Clean data</span></span>
+<span id="cb1810-7"><a href="case-studies.html#cb1810-7" tabindex="-1"></a><span class="co"># real_data_clean &lt;- real_data %&gt;%</span></span>
+<span id="cb1810-8"><a href="case-studies.html#cb1810-8" tabindex="-1"></a><span class="co">#   filter(!is.na(key_variable)) %&gt;%</span></span>
+<span id="cb1810-9"><a href="case-studies.html#cb1810-9" tabindex="-1"></a><span class="co">#   mutate(date = as.Date(date),</span></span>
+<span id="cb1810-10"><a href="case-studies.html#cb1810-10" tabindex="-1"></a><span class="co">#          numeric_var = as.numeric(numeric_var))</span></span>
+<span id="cb1810-11"><a href="case-studies.html#cb1810-11" tabindex="-1"></a></span>
+<span id="cb1810-12"><a href="case-studies.html#cb1810-12" tabindex="-1"></a><span class="co"># Step 3: Exploratory analysis</span></span>
+<span id="cb1810-13"><a href="case-studies.html#cb1810-13" tabindex="-1"></a><span class="co"># summary(real_data_clean)</span></span>
+<span id="cb1810-14"><a href="case-studies.html#cb1810-14" tabindex="-1"></a><span class="co"># ggplot(real_data_clean, aes(x = variable1, y = variable2)) + geom_point()</span></span>
+<span id="cb1810-15"><a href="case-studies.html#cb1810-15" tabindex="-1"></a></span>
+<span id="cb1810-16"><a href="case-studies.html#cb1810-16" tabindex="-1"></a><span class="co"># Step 4: Statistical tests</span></span>
+<span id="cb1810-17"><a href="case-studies.html#cb1810-17" tabindex="-1"></a><span class="co"># t.test(metric ~ group, data = real_data_clean)</span></span>
+<span id="cb1810-18"><a href="case-studies.html#cb1810-18" tabindex="-1"></a><span class="co"># cor.test(real_data_clean$var1, real_data_clean$var2)</span></span>
+<span id="cb1810-19"><a href="case-studies.html#cb1810-19" tabindex="-1"></a></span>
+<span id="cb1810-20"><a href="case-studies.html#cb1810-20" tabindex="-1"></a><span class="co"># Step 5: Visualizations</span></span>
+<span id="cb1810-21"><a href="case-studies.html#cb1810-21" tabindex="-1"></a><span class="co"># ggplot(real_data_clean, aes(x = category, y = outcome)) +</span></span>
+<span id="cb1810-22"><a href="case-studies.html#cb1810-22" tabindex="-1"></a><span class="co">#   geom_boxplot() +</span></span>
+<span id="cb1810-23"><a href="case-studies.html#cb1810-23" tabindex="-1"></a><span class="co">#   theme_minimal()</span></span>
+<span id="cb1810-24"><a href="case-studies.html#cb1810-24" tabindex="-1"></a></span>
+<span id="cb1810-25"><a href="case-studies.html#cb1810-25" tabindex="-1"></a><span class="co"># Step 6: Brief report</span></span>
+<span id="cb1810-26"><a href="case-studies.html#cb1810-26" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;ANALYSIS REPORT TEMPLATE</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-27"><a href="case-studies.html#cb1810-27" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">rep</span>(<span class="st">&quot;=&quot;</span>, <span class="dv">60</span>), <span class="st">&quot;</span><span class="sc">\n\n</span><span class="st">&quot;</span>, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb1810-28"><a href="case-studies.html#cb1810-28" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;1. OBJECTIVE:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-29"><a href="case-studies.html#cb1810-29" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   [State the question you&#39;re answering]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-30"><a href="case-studies.html#cb1810-30" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;2. DATA:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-31"><a href="case-studies.html#cb1810-31" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   [Describe your dataset: size, variables, time period]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-32"><a href="case-studies.html#cb1810-32" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;3. KEY FINDINGS:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-33"><a href="case-studies.html#cb1810-33" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Finding 1 with supporting statistic]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-34"><a href="case-studies.html#cb1810-34" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Finding 2 with supporting statistic]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-35"><a href="case-studies.html#cb1810-35" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Finding 3 with supporting statistic]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-36"><a href="case-studies.html#cb1810-36" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;4. RECOMMENDATIONS:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-37"><a href="case-studies.html#cb1810-37" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Actionable recommendation 1]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-38"><a href="case-studies.html#cb1810-38" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Actionable recommendation 2]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-39"><a href="case-studies.html#cb1810-39" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   - [Actionable recommendation 3]</span><span class="sc">\n\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-40"><a href="case-studies.html#cb1810-40" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;5. NEXT STEPS:</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb1810-41"><a href="case-studies.html#cb1810-41" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;   [What additional analysis or data would be helpful]</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code></pre></div>
 </div>
 </div>
 <div id="chapter-summary-14" class="section level2 hasAnchor" number="15.9">
